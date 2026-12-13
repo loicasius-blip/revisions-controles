@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Révision de contrôles</title>
+  <style>
+    :root {
+      --bg-color: #f8fafc;
+      --grid-color: #e2e8f0;
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #1e3a8a;
+      --accent-hover: #1d4ed8;
+      --border: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-color);
+      /* Quadrillage mathématique discret type papier millimétré */
+      background-image:
+        linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+      background-size: 32px 32px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Décor mathématique sobre en arrière-plan */
+    .math-decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .math-symbol {
+      position: absolute;
+      font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+      font-style: italic;
+      color: rgba(30, 58, 138, 0.08);
+      font-weight: 600;
+    }
+
+    .s1 { top: 8%; left: 10%; font-size: 3.5rem; transform: rotate(-12deg); }
+    .s2 { top: 15%; right: 12%; font-size: 3rem; transform: rotate(10deg); }
+    .s3 { bottom: 14%; left: 12%; font-size: 2.8rem; transform: rotate(8deg); }
+    .s4 { bottom: 10%; right: 10%; font-size: 3.6rem; transform: rotate(-15deg); }
+    .s5 { top: 45%; left: 6%; font-size: 2.4rem; }
+    .s6 { top: 52%; right: 7%; font-size: 2.6rem; }
+
+    .geo-svg {
+      position: absolute;
+      stroke: rgba(30, 58, 138, 0.09);
+      fill: none;
+      stroke-width: 1.5;
+    }
+
+    .geo-top-left { top: 22%; left: 18%; width: 140px; height: 140px; }
+    .geo-bottom-right { bottom: 20%; right: 17%; width: 160px; height: 160px; }
+
+    /* Carte centrale */
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 560px;
+      background: var(--card-bg);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.75rem 2.25rem;
+      box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.08);
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: "Cambria Math", Georgia, serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+    }
+
+    h1 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--text-main);
+      margin-bottom: 1rem;
+    }
+
+    .welcome-text {
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+
+    .welcome-text strong {
+      display: block;
+      margin-top: 0.5rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Zone du menu déroulant */
+    .selector-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.9rem;
+      margin-top: 0.5rem;
+    }
+
+    label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-main);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .select-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    select {
+      width: 100%;
+      appearance: none;
+      -webkit-appearance: none;
+      background-color: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem 2.75rem 0.85rem 1rem;
+      font-size: 1rem;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    select:hover {
+      border-color: var(--accent);
+    }
+
+    select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.15);
+    }
+
+    .select-wrapper::after {
+      content: "▾";
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--accent);
+      font-size: 1.1rem;
+      pointer-events: none;
+    }
+
+    .btn-go {
+      margin-top: 0.4rem;
+      width: 100%;
+      max-width: 400px;
+      padding: 0.85rem 1.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #ffffff;
+      background-color: var(--accent);
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    .btn-go:hover:not(:disabled) {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-go:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn-go:disabled {
+      background-color: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 2rem 1.35rem;
+      }
+      h1 {
+        font-size: 1.35rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Décor mathématique sobre -->
+  <div class="math-decor" aria-hidden="true">
+    <span class="math-symbol s1">&int; f(x) dx</span>
+    <span class="math-symbol s2">&pi; &approx; 3,14159</span>
+    <span class="math-symbol s3">&sum; u<sub>n</sub></span>
+    <span class="math-symbol s4">a&sup2; + b&sup2; = c&sup2;</span>
+    <span class="math-symbol s5">&Delta; = b&sup2; &minus; 4ac</span>
+    <span class="math-symbol s6">&forall;x &isin; &Ropf;</span>
+
+    <!-- Repère orthonormé et courbe -->
+    <svg class="geo-svg geo-top-left" viewBox="0 0 120 120">
+      <line x1="10" y1="100" x2="110" y2="100" />
+      <line x1="20" y1="110" x2="20" y2="10" />
+      <path d="M 20 95 Q 55 90, 95 20" stroke-dasharray="3 3" />
+    </svg>
+
+    <!-- Triangle rectangle et cercle -->
+    <svg class="geo-svg geo-bottom-right" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="45" />
+      <polygon points="28,85 92,85 92,35" />
+      <polyline points="82,85 82,75 92,75" />
+    </svg>
+  </div>
+
+  <!-- Contenu central -->
+  <main class="container">
+    <div class="badge">f(x) &bull; Mathématiques</div>
+
+    <h1>Bienvenue sur le site de révision de ton contrôle.</h1>
+
+    <p class="welcome-text">
+      Choisis un contrôle et révise le autant de fois que tu le veux !
+      <strong>Bonnes révisions !</strong>
+    </p>
+
+    <div class="selector-box">
+      <label for="controle-select">Sélectionne ton contrôle</label>
+      <div class="select-wrapper">
+        <select id="controle-select">
+          <option value="" selected disabled>-- Choisir un contrôle --</option>
+          <!-- Ajoute tes futurs contrôles ici sur le modèle ci-dessous -->
+          <option value="controles/controle-du-jour.html">Contrôle n°1 — Révision du jour</option>
+        </select>
+      </div>
+      <button id="btn-ouvrir" class="btn-go" type="button" disabled>Commencer la révision</button>
+    </div>
+  </main>
+
+  <script>
+    const selectElement = document.getElementById("controle-select");
+    const buttonElement = document.getElementById("btn-ouvrir");
+
+    selectElement.addEventListener("change", () => {
+      buttonElement.disabled = !selectElement.value;
+    });
+
+    buttonElement.addEventListener("click", () => {
+      if (selectElement.value) {
+        window.location.href = selectElement.value;
+      }
+    });
+  </script>
+
+</body>
+</html>
