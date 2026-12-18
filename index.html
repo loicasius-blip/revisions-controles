@@ -2,164 +2,246 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Révision de contrôles — 6e</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>MATHASIUS — Révise ton contrôle !</title>
   <style>
     :root {
-      --bg-color: #f8fafc;
-      --grid-color: #e2e8f0;
+      --bg-color: #0b1329;
       --card-bg: rgba(255, 255, 255, 0.94);
+      --card-blur: 12px;
       --text-main: #0f172a;
       --text-muted: #475569;
       --accent: #1e3a8a;
       --accent-hover: #1d4ed8;
+      --accent-gold: #c5a059;
       --border: #cbd5e1;
+      --radius-card: 20px;
+      --radius-control: 12px;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
     }
 
     body {
       min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 1.5rem;
+      padding: clamp(0.75rem, 3vw, 2rem);
+      padding-left: max(clamp(0.75rem, 3vw, 2rem), env(safe-area-inset-left));
+      padding-right: max(clamp(0.75rem, 3vw, 2rem), env(safe-area-inset-right));
+      padding-top: max(clamp(0.75rem, 3vw, 2rem), env(safe-area-inset-top));
+      padding-bottom: max(clamp(0.75rem, 3vw, 2rem), env(safe-area-inset-bottom));
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       color: var(--text-main);
       background-color: var(--bg-color);
-      /* Quadrillage mathématique discret type papier millimétré */
-      background-image:
-        linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
-      background-size: 32px 32px;
       position: relative;
       overflow-x: hidden;
     }
 
-    /* Décor mathématique sobre en arrière-plan */
-    .math-decor {
+    /* Fond d'écran avec la fresque des mathématiciens */
+    .bg-fresco {
       position: fixed;
       inset: 0;
-      pointer-events: none;
       z-index: 0;
-      overflow: hidden;
-      user-select: none;
+      pointer-events: none;
+      background-image: url("fond-mathematiciens.jpg");
+      background-size: cover;
+      background-position: center top;
+      background-repeat: no-repeat;
     }
 
-    .math-symbol {
-      position: absolute;
-      font-family: "Cambria Math", "Times New Roman", Georgia, serif;
-      font-style: italic;
-      color: rgba(30, 58, 138, 0.08);
-      font-weight: 600;
+    /* Voile sombre pour garantir un excellent contraste */
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: rgba(11, 19, 41, 0.42);
     }
-
-    .s1 { top: 8%; left: 10%; font-size: 3.5rem; transform: rotate(-12deg); }
-    .s2 { top: 15%; right: 12%; font-size: 3rem; transform: rotate(10deg); }
-    .s3 { bottom: 14%; left: 12%; font-size: 2.8rem; transform: rotate(8deg); }
-    .s4 { bottom: 10%; right: 10%; font-size: 3.6rem; transform: rotate(-15deg); }
-    .s5 { top: 45%; left: 6%; font-size: 2.4rem; }
-    .s6 { top: 52%; right: 7%; font-size: 2.6rem; }
-
-    .geo-svg {
-      position: absolute;
-      stroke: rgba(30, 58, 138, 0.09);
-      fill: none;
-      stroke-width: 1.5;
-    }
-
-    .geo-top-left { top: 22%; left: 18%; width: 140px; height: 140px; }
-    .geo-bottom-right { bottom: 20%; right: 17%; width: 160px; height: 160px; }
 
     /* Carte centrale */
     .container {
       position: relative;
-      z-index: 1;
+      z-index: 2;
       width: 100%;
-      max-width: 560px;
+      max-width: 620px;
       background: var(--card-bg);
-      backdrop-filter: blur(6px);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 2.75rem 2.25rem;
-      box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.08);
+      backdrop-filter: blur(var(--card-blur));
+      -webkit-backdrop-filter: blur(var(--card-blur));
+      border: 1.5px solid rgba(197, 160, 89, 0.4);
+      border-radius: var(--radius-card);
+      padding: clamp(1.5rem, 4.5vw, 2.75rem) clamp(1.15rem, 4vw, 2.25rem);
+      box-shadow: 0 20px 50px -10px rgba(11, 19, 41, 0.45);
       text-align: center;
     }
 
     .badge {
       display: inline-block;
       font-family: "Cambria Math", Georgia, serif;
-      font-size: 0.9rem;
-      letter-spacing: 0.04em;
+      font-size: clamp(0.85rem, 2.4vw, 0.98rem);
+      font-weight: 700;
+      letter-spacing: 0.1em;
       color: var(--accent);
       background: #eff6ff;
       border: 1px solid #bfdbfe;
-      padding: 0.3rem 0.85rem;
+      padding: 0.4rem 1.15rem;
       border-radius: 999px;
-      margin-bottom: 1.25rem;
+      margin-bottom: clamp(0.9rem, 2.5vw, 1.25rem);
     }
 
     h1 {
-      font-size: 1.55rem;
+      font-size: clamp(1.35rem, 4.5vw, 1.7rem);
       font-weight: 700;
-      line-height: 1.35;
+      line-height: 1.3;
       color: var(--text-main);
-      margin-bottom: 1rem;
+      margin-bottom: 0.75rem;
+      overflow-wrap: break-word;
     }
 
     .welcome-text {
-      font-size: 1.05rem;
-      line-height: 1.65;
+      font-size: clamp(0.95rem, 2.7vw, 1.05rem);
+      line-height: 1.6;
       color: var(--text-muted);
-      margin-bottom: 2rem;
+      margin-bottom: clamp(1.5rem, 4vw, 2.25rem);
+      overflow-wrap: break-word;
     }
 
     .welcome-text strong {
       display: block;
-      margin-top: 0.5rem;
+      margin-top: 0.45rem;
       color: var(--accent);
       font-weight: 600;
+      font-size: clamp(1rem, 2.8vw, 1.1rem);
     }
 
-    /* Zone du menu déroulant */
-    .selector-box {
+    /* Grille des 4 zones cliquables (6e, 5e, 4e, 3e) */
+    .level-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: clamp(0.5rem, 2vw, 1rem);
+      margin-bottom: 1.5rem;
+    }
+
+    .level-btn {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.9rem;
+      justify-content: center;
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: clamp(0.75rem, 2vw, 1.25rem) 0.5rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      touch-action: manipulation;
+    }
+
+    .level-circle {
+      width: clamp(44px, 10vw, 62px);
+      height: clamp(44px, 10vw, 62px);
+      border-radius: 50%;
+      background: #f1f5f9;
+      border: 2px solid var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: clamp(1.1rem, 3.5vw, 1.35rem);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.5rem;
+      transition: all 0.25s ease;
+    }
+
+    .level-name {
+      font-size: clamp(0.8rem, 2.2vw, 0.95rem);
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: color 0.25s ease;
+    }
+
+    /* États au survol et actif */
+    .level-btn:hover {
+      border-color: var(--accent-gold);
+      background: #f8fafc;
+      transform: translateY(-2px);
+    }
+
+    .level-btn.active {
+      border-color: var(--accent);
+      background: #eff6ff;
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.12);
+    }
+
+    .level-btn.active .level-circle {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(30, 58, 138, 0.15);
+    }
+
+    .level-btn.active .level-name {
+      color: var(--accent);
+    }
+
+    /* Zone dynamique de sélection du contrôle */
+    .dropdown-container {
+      display: none;
+      animation: fadeIn 0.3s ease forwards;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: clamp(1rem, 3vw, 1.5rem);
       margin-top: 0.5rem;
     }
 
-    label {
-      font-size: 0.9rem;
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .dropdown-container label {
+      display: block;
+      font-size: clamp(0.82rem, 2.3vw, 0.9rem);
       font-weight: 600;
       color: var(--text-main);
       text-transform: uppercase;
       letter-spacing: 0.05em;
+      margin-bottom: 0.75rem;
+      text-align: left;
     }
 
     .select-wrapper {
       position: relative;
       width: 100%;
-      max-width: 400px;
+      margin-bottom: 0.85rem;
     }
 
     select {
       width: 100%;
+      min-height: 48px;
       appearance: none;
       -webkit-appearance: none;
       background-color: #ffffff;
       border: 1.5px solid var(--border);
-      border-radius: 10px;
+      border-radius: var(--radius-control);
       padding: 0.85rem 2.75rem 0.85rem 1rem;
       font-size: 1rem;
+      line-height: 1.4;
       color: var(--text-main);
       cursor: pointer;
       transition: border-color 0.2s, box-shadow 0.2s;
+      text-overflow: ellipsis;
     }
 
     select:hover {
@@ -179,49 +261,171 @@
       top: 50%;
       transform: translateY(-50%);
       color: var(--accent);
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       pointer-events: none;
     }
 
     .btn-go {
-      margin-top: 0.4rem;
       width: 100%;
-      max-width: 400px;
-      padding: 0.85rem 1.5rem;
-      font-size: 1rem;
+      min-height: 50px;
+      padding: 0.9rem 1.5rem;
+      font-size: 1.02rem;
       font-weight: 600;
+      line-height: 1.3;
       color: #ffffff;
       background-color: var(--accent);
       border: none;
-      border-radius: 10px;
+      border-radius: var(--radius-control);
       cursor: pointer;
+      touch-action: manipulation;
       transition: background-color 0.2s, transform 0.1s;
     }
 
-    .btn-go:hover:not(:disabled) {
+    .btn-go:hover {
       background-color: var(--accent-hover);
     }
 
-    .btn-go:active:not(:disabled) {
+    .btn-go:active {
       transform: translateY(1px);
     }
 
-    .btn-go:disabled {
-      background-color: #94a3b8;
-      cursor: not-allowed;
+    /* Smartphones */
+    @media (max-width: 520px) {
+      .level-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0.4rem;
+      }
+      .level-btn {
+        padding: 0.65rem 0.25rem;
+        border-radius: 12px;
+      }
+      .container {
+        padding: 1.5rem 1rem;
+        border-radius: 16px;
+      }
     }
 
-    @media (max-width: 480px) {
-      .container {
-        padding: 2rem 1.35rem;
+    /* Mode paysage compact */
+    @media (max-height: 540px) and (orientation: landscape) {
+      body {
+        align-items: flex-start;
+        padding: 1rem;
       }
-      h1 {
-        font-size: 1.35rem;
+      .container {
+        padding: 1.25rem;
+      }
+      .welcome-text {
+        margin-bottom: 1rem;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- Décor mathématique sobre -->
-  <div class="math
+  <!-- Fond fresque des mathématiciens -->
+  <div class="bg-fresco" aria-hidden="true"></div>
+  <div class="bg-overlay" aria-hidden="true"></div>
+
+  <!-- Contenu central -->
+  <main class="container">
+    <div class="badge">MATHASIUS</div>
+
+    <h1>Bienvenue sur "Révise ton contrôle !"</h1>
+
+    <p class="welcome-text">
+      Choisis ta classe et révise autant de fois que tu le veux !
+      <strong>Bonnes révisions !</strong>
+    </p>
+
+    <!-- Les 4 zones cliquables -->
+    <div class="level-grid" role="radiogroup" aria-label="Choix du niveau">
+      <button class="level-btn" onclick="selectLevel('6e', this)" aria-checked="false" type="button">
+        <div class="level-circle">6è</div>
+        <span class="level-name">Sixième</span>
+      </button>
+      <button class="level-btn" onclick="selectLevel('5e', this)" aria-checked="false" type="button">
+        <div class="level-circle">5è</div>
+        <span class="level-name">Cinquième</span>
+      </button>
+      <button class="level-btn" onclick="selectLevel('4e', this)" aria-checked="false" type="button">
+        <div class="level-circle">4è</div>
+        <span class="level-name">Quatrième</span>
+      </button>
+      <button class="level-btn" onclick="selectLevel('3e', this)" aria-checked="false" type="button">
+        <div class="level-circle">3è</div>
+        <span class="level-name">Troisième</span>
+      </button>
+    </div>
+
+    <!-- Zone de menu déroulant dynamique -->
+    <div id="dropdown-box" class="dropdown-container">
+      <label id="dropdown-label" for="controle-select">Choisir un contrôle</label>
+      <div class="select-wrapper">
+        <select id="controle-select">
+          <!-- Rempli dynamiquement -->
+        </select>
+      </div>
+      <button id="btn-ouvrir" class="btn-go" type="button" onclick="ouvrirControle()">Commencer la révision</button>
+    </div>
+  </main>
+
+  <script>
+    // Liste des contrôles par niveau
+    const controlesParNiveau = {
+      '6e': [
+        { value: 'controle-fraction-decimaux-6e.html', text: '6e — Fractions et décimaux' }
+      ],
+      '5e': [
+        { value: '', text: '-- Aucun contrôle disponible pour le moment --', disabled: true }
+      ],
+      '4e': [
+        { value: '', text: '-- Aucun contrôle disponible pour le moment --', disabled: true }
+      ],
+      '3e': [
+        { value: '', text: '-- Aucun contrôle disponible pour le moment --', disabled: true }
+      ]
+    };
+
+    function selectLevel(level, btnElement) {
+      document.querySelectorAll('.level-btn').forEach(btn => {
+        btn.classList.remove('active');
+        btn.setAttribute('aria-checked', 'false');
+      });
+
+      btnElement.classList.add('active');
+      btnElement.setAttribute('aria-checked', 'true');
+
+      const label = document.getElementById('dropdown-label');
+      const select = document.getElementById('controle-select');
+      const box = document.getElementById('dropdown-box');
+      const btnOuvrir = document.getElementById('btn-ouvrir');
+
+      label.textContent = `Sélectionne ton contrôle de ${level}`;
+      select.innerHTML = '';
+
+      const options = controlesParNiveau[level];
+      options.forEach(opt => {
+        const option = document.createElement('option');
+        option.value = opt.value;
+        option.textContent = opt.text;
+        if (opt.disabled) {
+          option.disabled = true;
+          option.selected = true;
+        }
+        select.appendChild(option);
+      });
+
+      btnOuvrir.disabled = !select.value;
+      box.style.display = 'block';
+    }
+
+    function ouvrirControle() {
+      const select = document.getElementById('controle-select');
+      if (select.value) {
+        window.location.href = select.value;
+      }
+    }
+  </script>
+
+</body>
+</html>
