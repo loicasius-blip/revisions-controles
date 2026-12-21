@@ -372,19 +372,13 @@
   <script>
     // Liste des contrôles par niveau
     const controlesParNiveau = {
-      '6e': [
-        { value: 'controle-fraction-decimaux-6e.html', text: '6e — Fractions et décimaux' }
-      ],
-      '5e': [
-        { value: '', text: '-- Aucun contrôle disponible pour le moment --', disabled: true }
-      ],
-      '4e': [
-        { value: '', text: '-- Aucun contrôle disponible pour le moment --', disabled: true }
-      ],
-      '3e': [
-        { value: '', text: '-- Aucun contrôle disponible pour le moment --', disabled: true }
-      ]
-    };
+  '6e': [
+    { value: 'controles/6e/controle-fraction-decimaux-6e.html', text: '6e — Fractions et décimaux' }
+  ],
+  '5e': [],
+  '4e': [],
+  '3e': []
+};
 
     function selectLevel(level, btnElement) {
       document.querySelectorAll('.level-btn').forEach(btn => {
