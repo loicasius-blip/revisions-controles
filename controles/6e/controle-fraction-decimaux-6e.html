@@ -1,1 +1,625 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>MATHASIUS — 6e : Fractions et décimaux</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #1e3a8a;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --border: #cbd5e1;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --ok-text: #065f46;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --warn-text: #92400e;
+      --err-bg: #fef2f2;
+      --err-border: #ef4444;
+      --err-text: #991b1b;
+      --radius: 14px;
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100dvh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: clamp(0.75rem, 3vw, 1.5rem);
+      padding-bottom: max(clamp(1rem, 3vw, 2rem), env(safe-area-inset-bottom));
+      line-height: 1.5;
+    }
+
+    .app {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    .topbar-left {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .back-link {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    h1 {
+      font-size: clamp(1.2rem, 3.8vw, 1.55rem);
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .subtitle {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .level-pills {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      background: #f1f5f9;
+    }
+
+    .level-pill {
+      border: none;
+      background: transparent;
+      padding: 0.55rem 0.9rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      min-height: 40px;
+    }
+
+    .level-pill.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: 0.65rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.9rem;
+    }
+
+    .exercise-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(1rem, 3.5vw, 1.5rem);
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .exercise-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .exercise-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .competence-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #bfdbfe;
+      border-radius: 999px;
+      padding: 0.25rem 0.7rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: help;
+    }
+
+    .question-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      padding: 0.85rem 0;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+
+    .question-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .prompt {
+      font-size: 1rem;
+      color: var(--text);
+      overflow-wrap: break-word;
+    }
+
+    .inputs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.6rem;
+      align-items: center;
+    }
+
+    input[type="text"],
+    select {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.6rem 0.8rem;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      color: var(--text);
+      background: #fff;
+    }
+
+    input[type="text"]:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.15);
+    }
+
+    .feedback {
+      font-size: 0.9rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+      border-left: 4px solid transparent;
+      display: none;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .feedback.ok {
+      background: var(--ok-bg);
+      border-left-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .feedback.warn {
+      background: var(--warn-bg);
+      border-left-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .feedback.err {
+      background: var(--err-bg);
+      border-left-color: var(--err-border);
+      color: var(--err-text);
+    }
+
+    .summary-card {
+      background: var(--card);
+      border: 1.5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      margin-top: 1.25rem;
+      display: none;
+    }
+
+    .summary-card.show {
+      display: block;
+    }
+
+    .score-big {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .summary-list {
+      margin-top: 0.65rem;
+      padding-left: 1.2rem;
+      color: var(--muted);
+    }
+
+    .hint-text {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="topbar-left">
+        <a class="back-link" href="../../index.html">← Retour à l’accueil MATHASIUS</a>
+        <h1>6e — Fractions et décimaux</h1>
+        <p class="subtitle">2 essais par question • Justification guidée • Valeurs aléatoires</p>
+      </div>
+      <div class="controls-bar">
+        <div class="level-pills" role="group" aria-label="Niveau de difficulté">
+          <button type="button" class="level-pill active" data-level="1">Niveau 1</button>
+          <button type="button" class="level-pill" data-level="2">Niveau 2</button>
+          <button type="button" class="level-pill" data-level="3">Niveau 3</button>
+        </div>
+        <button type="button" class="btn btn-sm" id="btn-regen">Nouvelles valeurs</button>
+      </div>
+    </header>
+
+    <main id="exercises-container"></main>
+
+    <section class="exercise-card" style="text-align:center;">
+      <button type="button" class="btn btn-primary" id="btn-bilan">Afficher le bilan final</button>
+      <p class="hint-text" style="margin-top:0.5rem;">
+        Astuce : utilisez le point ou la virgule pour les décimaux (ex. <code>3,4</code> ou <code>3.4</code>), et <code>a/b</code> pour les fractions.
+      </p>
+    </section>
+
+    <section class="summary-card" id="summary-card" aria-live="polite">
+      <div class="score-big" id="score-text"></div>
+      <p id="score-comment"></p>
+      <ul class="summary-list" id="summary-details"></ul>
+    </section>
+  </div>
+
+  <script>
+    const COMPETENCES = {
+      CHER: {
+        code: "CHER",
+        label: "Chercher",
+        tip: "Prélever des informations et tester une écriture fractionnaire ou décimale."
+      },
+      CALC: {
+        code: "CALC",
+        label: "Calculer",
+        tip: "Convertir, décomposer et effectuer des opérations exactes."
+      },
+      RAIS: {
+        code: "RAIS",
+        label: "Raisonner",
+        tip: "Justifier une égalité, un rang ou un encadrement."
+      }
+    };
+
+    const JUSTIFICATIONS = [
+      { value: "", label: "-- Choisir une justification --" },
+      { value: "dixiemes", label: "Le dénominateur est 10 : c’est un nombre de dixièmes." },
+      { value: "centiemes", label: "Le dénominateur est 100 : on décale la virgule de 2 rangs vers la gauche." },
+      { value: "division", label: "Une fraction a/b est le quotient exact a ÷ b." },
+      { value: "denom-commun", label: "On met les fractions au même dénominateur pour comparer." }
+    ];
+
+    let currentLevel = 1;
+    let state = {};
+
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function parseNumber(str) {
+      if (!str) return NaN;
+      const cleaned = str.trim().replace(/\s+/g, "").replace(",", ".");
+      if (/^-?\d+\/-?\d+$/.test(cleaned)) {
+        const [a, b] = cleaned.split("/").map(Number);
+        return b === 0 ? NaN : a / b;
+      }
+      const n = Number(cleaned);
+      return Number.isFinite(n) ? n : NaN;
+    }
+
+    function formatFr(n) {
+      return String(n).replace(".", ",");
+    }
+
+    function competenceIcon(compKey) {
+      const c = COMPETENCES[compKey];
+      return `
+        <span class="competence-badge" title="${c.label} : ${c.tip}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 8v4l2.5 2.5"></path>
+          </svg>
+          ${c.code} • ${c.label}
+        </span>
+      `;
+    }
+
+    function buildExercises(level) {
+      const factor = level === 1 ? 10 : level === 2 ? 100 : 100;
+      const baseNum = randInt(level === 1 ? 12 : 105, level === 1 ? 98 : 940);
+      const q1Val = Number((baseNum / factor).toFixed(level === 1 ? 1 : 2));
+
+      const part = randInt(2, level === 1 ? 5 : 9);
+      const whole = level === 1 ? 10 : (level === 2 ? 100 : 4);
+      const q2Val = Number((part / whole).toFixed(4));
+
+      const startInt = randInt(3, 18);
+      const step = level === 1 ? 0.1 : 0.01;
+      const q3Val = Number((startInt + randInt(1, 8) * step).toFixed(2));
+
+      const compA = randInt(1, 7);
+      const compB = compA + randInt(1, 5);
+      const denom = level === 1 ? 10 : (level === 2 ? 20 : 8);
+
+      return [
+        {
+          id: "ex1",
+          title: "Exercice 1 — Écritures fractionnaires et décimales",
+          comp: "CALC",
+          questions: [
+            {
+              id: "q1",
+              prompt: `Écris sous forme décimale la fraction <strong>${baseNum}/${factor}</strong>.`,
+              expected: q1Val,
+              expectedJustif: factor === 10 ? "dixiemes" : "centiemes",
+              hint: "Compte le nombre de zéros au dénominateur pour placer la virgule.",
+              solution: `${formatFr(q1Val)}`
+            },
+            {
+              id: "q2",
+              prompt: `Donne l’écriture décimale de <strong>${part}/${whole}</strong>.`,
+              expected: q2Val,
+              expectedJustif: whole === 10 ? "dixiemes" : (whole === 100 ? "centiemes" : "division"),
+              hint: "Effectue la division du numérateur par le dénominateur.",
+              solution: `${formatFr(q2Val)}`
+            }
+          ]
+        },
+        {
+          id: "ex2",
+          title: "Exercice 2 — Repérage et comparaison",
+          comp: "RAIS",
+          questions: [
+            {
+              id: "q3",
+              prompt: `Quel nombre décimal se situe exactement à mi-chemin entre <strong>${startInt}</strong> et <strong>${startInt + 1}</strong> ?`,
+              expected: startInt + 0.5,
+              expectedJustif: "division",
+              hint: "La moyenne de deux nombres est (a + b) ÷ 2.",
+              solution: `${formatFr(startInt + 0.5)}`
+            },
+            {
+              id: "q4",
+              prompt: `Compare <strong>${compA}/${denom}</strong> et <strong>${compB}/${denom}</strong> : écris la valeur décimale de la plus grande.`,
+              expected: Number((compB / denom).toFixed(4)),
+              expectedJustif: "denom-commun",
+              hint: "À dénominateur égal, la plus grande fraction a le plus grand numérateur.",
+              solution: `${formatFr(Number((compB / denom).toFixed(4)))}`
+            }
+          ]
+        },
+        {
+          id: "ex3",
+          title: "Exercice 3 — Problème de partage",
+          comp: "CHER",
+          questions: [
+            {
+              id: "q5",
+              prompt: `Une corde de <strong>${q3Val} m</strong> est coupée en 2 morceaux égaux. Quelle est la longueur d’un morceau (en m) ?`,
+              expected: Number((q3Val / 2).toFixed(4)),
+              expectedJustif: "division",
+              hint: "Divise la longueur totale par 2.",
+              solution: `${formatFr(Number((q3Val / 2).toFixed(4)))} m`
+            }
+          ]
+        }
+      ];
+    }
+
+    function render() {
+      const exercises = buildExercises(currentLevel);
+      state = {};
+      const container = document.getElementById("exercises-container");
+      container.innerHTML = "";
+
+      exercises.forEach((ex) => {
+        const card = document.createElement("article");
+        card.className = "exercise-card";
+        card.innerHTML = `
+          <div class="exercise-header">
+            <h2 class="exercise-title">${ex.title}</h2>
+            ${competenceIcon(ex.comp)}
+          </div>
+        `;
+
+        ex.questions.forEach((q) => {
+          state[q.id] = {
+            attempts: 0,
+            status: "pending",
+            comp: ex.comp,
+            expected: q.expected,
+            expectedJustif: q.expectedJustif,
+            solution: q.solution
+          };
+
+          const justifOptions = JUSTIFICATIONS.map(
+            (opt) => `<option value="${opt.value}">${opt.label}</option>`
+          ).join("");
+
+          const row = document.createElement("div");
+          row.className = "question-row";
+          row.innerHTML = `
+            <div class="prompt">${q.prompt}</div>
+            <div class="inputs-grid">
+              <input type="text" id="ans-${q.id}" placeholder="Ta réponse..." autocomplete="off">
+              <select id="just-${q.id}" aria-label="Justification">${justifOptions}</select>
+              <button type="button" class="btn btn-sm btn-primary" onclick="checkQuestion('${q.id}')">Valider</button>
+            </div>
+            <div class="feedback" id="fb-${q.id}"></div>
+          `;
+          card.appendChild(row);
+        });
+
+        container.appendChild(card);
+      });
+
+      document.getElementById("summary-card").classList.remove("show");
+    }
+
+    window.checkQuestion = function (qid) {
+      const item = state[qid];
+      const ansEl = document.getElementById(`ans-${qid}`);
+      const justEl = document.getElementById(`just-${qid}`);
+      const fbEl = document.getElementById(`fb-${qid}`);
+
+      const userVal = parseNumber(ansEl.value);
+      const userJust = justEl.value;
+
+      if (Number.isNaN(userVal)) {
+        fbEl.className = "feedback show warn";
+        fbEl.textContent = "Saisis un nombre valide (ex. 3,5 ou 1/2) avant de valider.";
+        return;
+      }
+
+      item.attempts += 1;
+      const valOk = Math.abs(userVal - item.expected) < 1e-4;
+      const justOk = userJust === item.expectedJustif;
+
+      if (valOk && justOk) {
+        item.status = "ok";
+        fbEl.className = "feedback show ok";
+        fbEl.textContent = "Bravo ! Réponse et justification correctes.";
+        ansEl.disabled = true;
+        justEl.disabled = true;
+        return;
+      }
+
+      if (item.attempts === 1) {
+        item.status = "retry";
+        fbEl.className = "feedback show warn";
+        const parts = [];
+        if (!valOk) parts.push("la valeur est à revoir");
+        if (!justOk) parts.push("la justification ne correspond pas encore");
+        fbEl.textContent = `1er essai : ${parts.join(" et ")}. Il te reste 1 essai.`;
+      } else {
+        item.status = "err";
+        fbEl.className = "feedback show err";
+        const justLabel = JUSTIFICATIONS.find((j) => j.value === item.expectedJustif)?.label || "";
+        fbEl.textContent = `Correction : ${item.solution} — Justification : ${justLabel}`;
+        ansEl.disabled = true;
+        justEl.disabled = true;
+      }
+    };
+
+    document.getElementById("btn-bilan").addEventListener("click", () => {
+      const keys = Object.keys(state);
+      const total = keys.length;
+      const okCount = keys.filter((k) => state[k].status === "ok").length;
+      const summary = document.getElementById("summary-card");
+      const scoreText = document.getElementById("score-text");
+      const comment = document.getElementById("score-comment");
+      const details = document.getElementById("summary-details");
+
+      scoreText.textContent = `Bilan : ${okCount} / ${total} validés (Niveau ${currentLevel})`;
+      comment.textContent =
+        okCount === total
+          ? "Excellent travail, toutes les compétences du contrôle sont maîtrisées."
+          : "Poursuis l’entraînement avec « Nouvelles valeurs » pour consolider les points à revoir.";
+
+      const byComp = {};
+      keys.forEach((k) => {
+        const comp = state[k].comp;
+        if (!byComp[comp]) byComp[comp] = { ok: 0, total: 0 };
+        byComp[comp].total += 1;
+        if (state[k].status === "ok") byComp[comp].ok += 1;
+      });
+
+      details.innerHTML = Object.entries(byComp)
+        .map(([code, s]) => `<li><strong>${COMPETENCES[code].label} (${code})</strong> : ${s.ok} / ${s.total}</li>`)
+        .join("");
+
+      summary.classList.add("show");
+      summary.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    document.querySelectorAll(".level-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll(".level-pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        currentLevel = Number(pill.dataset.level);
+        render();
+      });
+    });
+
+    document.getElementById("btn-regen").addEventListener("click", render);
+
+    render();
+  </script>
+</body>
+</html>
