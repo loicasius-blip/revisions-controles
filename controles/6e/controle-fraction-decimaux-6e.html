@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -1313,10 +1312,13 @@ function renderAllPages() {
     <div id="bilan-content"></div>
     <div class="page-nav">
       <button class="btn btn-outline" onclick="goPage(11)">← Exercice 11</button>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <button class="btn btn-primary" id="btn-send-copy" onclick="envoyerResultats()">📤 Envoyer ma copie</button>
         <button class="btn btn-success" onclick="exportCSV()">📥 Exporter les résultats (CSV / Excel)</button>
         <button class="btn btn-light" onclick="window.print()" style="border:1px solid var(--border);">🖨️ Exporter en PDF / Imprimer</button>
       </div>
+    </div>
+    <div id="send-status" style="margin-top:10px;font-size:0.9rem;"></div>
     </div>
   </div>`;
 
@@ -1716,6 +1718,72 @@ function calcEval() {
   });
   document.addEventListener('mouseup', () => dragging = false);
 })();
+
+
+// ================= ENVOI AUTOMATIQUE VERS GOOGLE APPS SCRIPT =================
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxORCIItm7Q-TWXALHBpKMVSI2pMXD1IX6TJfT9Sq5Vb6M4wC7K-volOdaBXqzaCx6Z/exec';
+state.submitted = false;
+
+function buildPayload() {
+  const nom = (val('st-nom') || '').trim();
+  const prenom = (val('st-prenom') || '').trim();
+  const classe = (val('st-classe') || '').trim();
+  const date = (val('st-date') || '').trim();
+  const total = Math.round(Object.values(state.scores).reduce((a,b) => a+b, 0) * 100) / 100;
+  const calcList = EXO_META.filter(e => state.calcUsedOn[e.id]).map(e => `Ex ${e.id}`).join(' ');
+  const scoresDetail = {};
+  EXO_META.forEach(ex => {
+    scoresDetail[`ex${ex.id}`] = state.scores[ex.id] !== undefined ? state.scores[ex.id] : null;
+  });
+  return {
+    nom,
+    prenom,
+    classe,
+    date,
+    noteGlobale: fmtFR(total),
+    calculatrice: calcList || 'Non utilisée',
+    scores: scoresDetail
+  };
+}
+
+async function envoyerResultats(force = false) {
+  const statusEl = document.getElementById('send-status');
+  const btnEl = document.getElementById('btn-send-copy');
+  if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes('COLLE_TON_URL_WEB_APP_ICI')) {
+    if (statusEl) statusEl.innerHTML = '<span style="color:#b91c1c;font-weight:bold;">⚠️ URL Apps Script non configurée dans le fichier HTML.</span>';
+    return;
+  }
+  const nom = (val('st-nom') || '').trim();
+  const prenom = (val('st-prenom') || '').trim();
+  if (!nom || !prenom) {
+    if (statusEl) statusEl.innerHTML = '<span style="color:#b45309;font-weight:bold;">⚠️ Renseigne au moins le Nom et le Prénom avant l’envoi.</span>';
+    return;
+  }
+  if (state.submitted && !force) {
+    if (statusEl) statusEl.innerHTML = '<span style="color:#15803d;font-weight:bold;">✓ Copie déjà envoyée pour cette session.</span>';
+    return;
+  }
+  const payload = buildPayload();
+  if (btnEl) { btnEl.disabled = true; btnEl.textContent = '⏳ Envoi en cours...'; }
+  try {
+    await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+    state.submitted = true;
+    if (btnEl) { btnEl.textContent = '✓ Copie envoyée'; }
+    if (statusEl) {
+      statusEl.innerHTML = '<span style="color:#15803d;font-weight:bold;">✓ Réponses transmises à la Google Sheet (vérifie la ligne côté professeur).</span>';
+    }
+  } catch (err) {
+    if (btnEl) { btnEl.disabled = false; btnEl.textContent = '📤 Envoyer ma copie'; }
+    if (statusEl) {
+      statusEl.innerHTML = '<span style="color:#b91c1c;font-weight:bold;">✗ Échec de l’envoi : utilise l’export CSV / PDF en secours.</span>';
+    }
+  }
+}
 
 // ================= INITIALISATION =================
 setTodayDate();
