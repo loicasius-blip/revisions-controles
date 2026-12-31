@@ -1015,7 +1015,8 @@ async function envoyerResultats(force = false) {
 }
 
 setTodayDate();
-state.data = buildData(false);
+state.data = buildData(true);
+fixDynamicVals(state.data);
 renderLegend();
 renderAllPages();
 renderTabs();
