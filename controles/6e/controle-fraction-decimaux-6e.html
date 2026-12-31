@@ -32,7 +32,6 @@
     padding-bottom: 60px;
   }
 
-  /* Barre supérieure */
   .topbar {
     background: var(--primary);
     color: #fff;
@@ -48,14 +47,8 @@
     z-index: 100;
   }
 
-  .topbar-title h1 {
-    font-size: 1.15rem;
-    font-weight: bold;
-  }
-  .topbar-title p {
-    font-size: 0.8rem;
-    opacity: 0.85;
-  }
+  .topbar-title h1 { font-size: 1.15rem; font-weight: bold; }
+  .topbar-title p { font-size: 0.8rem; opacity: 0.85; }
 
   .topbar-actions {
     display: flex;
@@ -84,20 +77,10 @@
   .btn-accent { background: #0d9488; color: #fff; }
   .btn-warn { background: #d97706; color: #fff; }
   .btn-primary { background: var(--primary-light); color: #fff; }
-  .btn-outline {
-    background: #fff;
-    color: var(--text);
-    border: 1px solid var(--border);
-  }
+  .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
   .btn-success { background: var(--success); color: #fff; }
-  .btn-sm { padding: 5px 10px; font-size: 0.8rem; }
 
-  /* Barre d'infos élève compacte */
-  .student-bar {
-    max-width: 1000px;
-    margin: 14px auto 0;
-    padding: 0 16px;
-  }
+  .student-bar { max-width: 1000px; margin: 14px auto 0; padding: 0 16px; }
   .student-card {
     background: var(--card);
     border: 1px solid var(--border);
@@ -110,12 +93,7 @@
     justify-content: space-between;
     font-size: 0.9rem;
   }
-  .student-fields {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: center;
-  }
+  .student-fields { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
   .student-fields label { font-weight: 600; color: var(--muted); font-size: 0.82rem; }
   .student-fields input {
     border: 1px solid var(--border);
@@ -134,15 +112,7 @@
     font-size: 0.95rem;
   }
 
-  /* Navigation par onglets */
-  .nav-tabs {
-    max-width: 1000px;
-    margin: 12px auto 0;
-    padding: 0 16px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
+  .nav-tabs { max-width: 1000px; margin: 12px auto 0; padding: 0 16px; display: flex; flex-wrap: wrap; gap: 6px; }
   .tab-btn {
     background: #fff;
     border: 1px solid var(--border);
@@ -158,30 +128,12 @@
     transition: all 0.15s;
   }
   .tab-btn:hover { background: #e2e8f0; }
-  .tab-btn.active {
-    background: var(--primary);
-    color: #fff;
-    border-color: var(--primary);
-  }
-  .tab-btn.done {
-    border-color: var(--success);
-    background: #f0fdf4;
-    color: var(--success);
-  }
-  .tab-btn.done.active {
-    background: var(--success);
-    color: #fff;
-  }
-  .calc-dot {
-    font-size: 0.78rem;
-  }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .tab-btn.done { border-color: var(--success); background: #f0fdf4; color: var(--success); }
+  .tab-btn.done.active { background: var(--success); color: #fff; }
+  .calc-dot { font-size: 0.78rem; }
 
-  /* Contenu principal */
-  .container {
-    max-width: 1000px;
-    margin: 14px auto;
-    padding: 0 16px;
-  }
+  .container { max-width: 1000px; margin: 14px auto; padding: 0 16px; }
 
   .exo-page {
     display: none;
@@ -210,27 +162,10 @@
     text-decoration: underline;
     text-underline-offset: 4px;
   }
-  .exo-meta {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-  .comp-tags {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .comp-icon {
-    width: 28px;
-    height: 28px;
-    vertical-align: middle;
-  }
-  .comp-icon-sm {
-    width: 20px;
-    height: 20px;
-    vertical-align: middle;
-  }
+  .exo-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .comp-tags { display: inline-flex; align-items: center; gap: 6px; }
+  .comp-icon { width: 28px; height: 28px; vertical-align: middle; }
+  .comp-icon-sm { width: 20px; height: 20px; vertical-align: middle; }
 
   .calc-used-badge {
     display: none;
@@ -246,7 +181,6 @@
   }
   .calc-used-badge.show { display: inline-flex; }
 
-  /* Légende compétences */
   .legend-bar {
     display: flex;
     flex-wrap: wrap;
@@ -268,10 +202,7 @@
     border-radius: 999px;
   }
 
-  /* Questions */
-  .q-block {
-    margin-bottom: 20px;
-  }
+  .q-block { margin-bottom: 20px; }
   .q-title {
     font-weight: bold;
     margin-bottom: 8px;
@@ -280,21 +211,9 @@
     align-items: baseline;
     gap: 10px;
   }
-  .pts-label {
-    font-style: italic;
-    font-weight: normal;
-    font-size: 0.85rem;
-    color: var(--muted);
-    white-space: nowrap;
-  }
+  .pts-label { font-style: italic; font-weight: normal; font-size: 0.85rem; color: var(--muted); white-space: nowrap; }
 
-  .inline-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 18px;
-    margin-top: 8px;
-    align-items: center;
-  }
+  .inline-grid { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 8px; align-items: center; }
   .inline-item {
     background: #f8fafc;
     border: 1px solid #e2e8f0;
@@ -306,48 +225,12 @@
     flex-wrap: wrap;
   }
 
-  /* Vraies fractions style LaTeX */
-  .frac {
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-    vertical-align: middle;
-    margin: 0 3px;
-    font-size: 0.95em;
-    line-height: 1.05;
-  }
-  .frac .num {
-    border-bottom: 1.5px solid currentColor;
-    padding: 0 4px 1px;
-    text-align: center;
-    min-width: 18px;
-  }
-  .frac .den {
-    padding: 1px 4px 0;
-    text-align: center;
-    min-width: 18px;
-  }
-  .frac-input {
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-    vertical-align: middle;
-    margin: 0 4px;
-  }
-  .frac-input input {
-    width: 48px;
-    text-align: center;
-    padding: 2px 4px;
-    font-size: 0.9rem;
-    border: 1px solid var(--border);
-    border-radius: 4px;
-  }
-  .frac-input .bar {
-    width: 100%;
-    height: 2px;
-    background: var(--text);
-    margin: 2px 0;
-  }
+  .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 3px; font-size: 0.95em; line-height: 1.05; }
+  .frac .num { border-bottom: 1.5px solid currentColor; padding: 0 4px 1px; text-align: center; min-width: 18px; }
+  .frac .den { padding: 1px 4px 0; text-align: center; min-width: 18px; }
+  .frac-input { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 4px; }
+  .frac-input input { width: 48px; text-align: center; padding: 2px 4px; font-size: 0.9rem; border: 1px solid var(--border); border-radius: 4px; }
+  .frac-input .bar { width: 100%; height: 2px; background: var(--text); margin: 2px 0; }
 
   input[type="text"], input[type="number"], textarea, select {
     font-family: inherit;
@@ -366,267 +249,72 @@
   .inp-sm { width: 68px; text-align: center; }
   .inp-md { width: 110px; text-align: center; }
   .inp-lg { width: 180px; }
-  textarea.work-area {
-    width: 100%;
-    min-height: 62px;
-    margin-top: 6px;
-    resize: vertical;
-    background: #fcfdff;
-  }
+  textarea.work-area { width: 100%; min-height: 62px; margin-top: 6px; resize: vertical; background: #fcfdff; }
 
-  /* Demi-droite graduée SVG */
-  .numberline-wrap {
-    margin: 12px 0;
-    overflow-x: auto;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
-    padding: 10px;
-  }
-  .clickable-svg {
-    cursor: crosshair;
-  }
+  .numberline-wrap { margin: 12px 0; overflow-x: auto; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; }
+  .clickable-svg { cursor: crosshair; }
 
-  /* Drag and Drop classement */
-  .dnd-pool {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    min-height: 54px;
-    padding: 10px;
-    background: #f8fafc;
-    border: 2px dashed var(--border);
-    border-radius: 8px;
-    margin: 8px 0 12px;
-    align-items: center;
-  }
-  .dnd-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
-    margin: 8px 0;
-  }
-  .dnd-slot {
-    min-width: 78px;
-    min-height: 48px;
-    border: 2px dashed #94a3b8;
-    border-radius: 8px;
-    background: #fff;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 4px;
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-  .dnd-slot.over {
-    background: #dbeafe;
-    border-color: var(--primary-light);
-  }
-  .dnd-tile {
-    background: #1e40af;
-    color: #fff;
-    border-radius: 7px;
-    padding: 6px 11px;
-    font-weight: bold;
-    cursor: grab;
-    user-select: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.12);
-    font-size: 0.95rem;
-  }
-  .dnd-tile.selected {
-    outline: 3px solid #f59e0b;
-    background: #2563eb;
-  }
+  .dnd-pool { display: flex; flex-wrap: wrap; gap: 10px; min-height: 54px; padding: 10px; background: #f8fafc; border: 2px dashed var(--border); border-radius: 8px; margin: 8px 0 12px; align-items: center; }
+  .dnd-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0; }
+  .dnd-slot { min-width: 78px; min-height: 48px; border: 2px dashed #94a3b8; border-radius: 8px; background: #fff; display: inline-flex; align-items: center; justify-content: center; padding: 4px; cursor: pointer; transition: all 0.15s; }
+  .dnd-slot.over { background: #dbeafe; border-color: var(--primary-light); }
+  .dnd-tile { background: #1e40af; color: #fff; border-radius: 7px; padding: 6px 11px; font-weight: bold; cursor: grab; user-select: none; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 2px 4px rgba(0,0,0,0.12); font-size: 0.95rem; }
+  .dnd-tile.selected { outline: 3px solid #f59e0b; background: #2563eb; }
   .dnd-tile .frac .num { border-bottom-color: #fff; }
-  .dnd-op {
-    font-weight: bold;
-    font-size: 1.25rem;
-    color: var(--primary);
-    padding: 0 2px;
-  }
+  .dnd-op { font-weight: bold; font-size: 1.25rem; color: var(--primary); padding: 0 2px; }
 
-  /* Feedback & Correction */
-  .exo-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 18px;
-    padding-top: 14px;
-    border-top: 1px solid #e2e8f0;
-    align-items: center;
-  }
-  .feedback {
-    margin-top: 12px;
-    padding: 12px 16px;
-    border-radius: 8px;
-    font-size: 0.92rem;
-    display: none;
-  }
+  .exo-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; padding-top: 14px; border-top: 1px solid #e2e8f0; align-items: center; }
+  .feedback { margin-top: 12px; padding: 12px 16px; border-radius: 8px; font-size: 0.92rem; display: none; }
   .feedback.show { display: block; }
   .feedback.ok { background: var(--success-bg); border: 1px solid #86efac; color: var(--success); }
   .feedback.warn { background: var(--warn-bg); border: 1px solid #fcd34d; color: var(--warn); }
   .feedback.err { background: var(--error-bg); border: 1px solid #fca5a5; color: var(--error); }
-  .correction-box {
-    margin-top: 10px;
-    padding: 14px 18px;
-    background: #f0f9ff;
-    border-left: 4px solid var(--primary-light);
-    border-radius: 6px;
-    font-size: 0.9rem;
-    display: none;
-    line-height: 1.7;
-  }
+  .correction-box { margin-top: 10px; padding: 14px 18px; background: #f0f9ff; border-left: 4px solid var(--primary-light); border-radius: 6px; font-size: 0.9rem; display: none; line-height: 1.7; }
   .correction-box.show { display: block; }
   .correction-box ul { margin: 6px 0 6px 20px; }
 
-  .page-nav {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 22px;
-    padding-top: 14px;
-    border-top: 1px solid #e2e8f0;
-  }
+  .page-nav { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 22px; padding-top: 14px; border-top: 1px solid #e2e8f0; }
 
-  /* Bilan */
-  .bilan-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 14px 0;
-    font-size: 0.9rem;
-  }
-  .bilan-table th, .bilan-table td {
-    border: 1px solid var(--border);
-    padding: 8px 10px;
-    text-align: left;
-  }
-  .bilan-table th {
-    background: #f1f5f9;
-    color: var(--primary);
-  }
-  .bilan-summary {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 12px;
-    margin-bottom: 18px;
-  }
-  .stat-box {
-    background: #f8fafc;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 14px;
-    text-align: center;
-  }
-  .stat-box .big {
-    font-size: 1.5rem;
-    font-weight: bold;
-    color: var(--primary);
-  }
-  .send-status-box {
-    margin-top: 12px;
-    padding: 10px 14px;
-    border-radius: 8px;
-    font-size: 0.9rem;
-    display: none;
-  }
+  .bilan-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.9rem; }
+  .bilan-table th, .bilan-table td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+  .bilan-table th { background: #f1f5f9; color: var(--primary); }
+  .bilan-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .stat-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 14px; text-align: center; }
+  .stat-box .big { font-size: 1.5rem; font-weight: bold; color: var(--primary); }
+  .send-status-box { margin-top: 12px; padding: 10px 14px; border-radius: 8px; font-size: 0.9rem; display: none; }
   .send-status-box.show { display: block; }
   .send-status-box.ok { background: var(--success-bg); border: 1px solid #86efac; color: var(--success); }
   .send-status-box.warn { background: var(--warn-bg); border: 1px solid #fcd34d; color: var(--warn); }
   .send-status-box.err { background: var(--error-bg); border: 1px solid #fca5a5; color: var(--error); }
 
-  /* Calculatrice flottante */
-  .calc-modal {
-    display: none;
-    position: fixed;
-    right: 22px;
-    bottom: 22px;
-    width: 260px;
-    background: #1e293b;
-    color: #fff;
-    border-radius: 14px;
-    box-shadow: 0 12px 32px rgba(0,0,0,0.35);
-    z-index: 999;
-    overflow: hidden;
-    border: 1px solid #475569;
-  }
+  .corr-warning { margin-top: 8px; font-size: 0.82rem; color: var(--warn); font-weight: 600; }
+  .exo-locked-badge { display: none; background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; border-radius: 999px; padding: 3px 10px; font-size: 0.78rem; font-weight: 700; }
+  .exo-locked-badge.show { display: inline-flex; }
+  .submitted-banner { display: none; max-width: 1000px; margin: 12px auto 0; padding: 12px 18px; background: #dcfce7; border: 1px solid #86efac; color: #14532d; border-radius: 10px; font-weight: 600; font-size: 0.92rem; }
+  .submitted-banner.show { display: block; }
+  .exo-page.is-locked input, .exo-page.is-locked textarea, .exo-page.is-locked select { background: #f1f5f9 !important; color: #475569 !important; cursor: not-allowed !important; }
+  .exo-page.is-locked .clickable-svg { pointer-events: none; opacity: 0.75; }
+  .exo-page.is-locked .dnd-tile { cursor: not-allowed !important; opacity: 0.8; }
+
+  .calc-modal { display: none; position: fixed; right: 22px; bottom: 22px; width: 260px; background: #1e293b; color: #fff; border-radius: 14px; box-shadow: 0 12px 32px rgba(0,0,0,0.35); z-index: 999; overflow: hidden; border: 1px solid #475569; }
   .calc-modal.open { display: block; }
-  .calc-header {
-    background: #0f172a;
-    padding: 8px 12px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    cursor: move;
-    font-size: 0.85rem;
-    font-weight: bold;
-    user-select: none;
-  }
-  .calc-close {
-    background: none;
-    border: none;
-    color: #cbd5e1;
-    font-size: 1.1rem;
-    cursor: pointer;
-    line-height: 1;
-  }
-  .calc-display {
-    background: #334155;
-    padding: 12px;
-    text-align: right;
-    font-family: "Courier New", monospace;
-    font-size: 1.35rem;
-    min-height: 52px;
-    word-break: break-all;
-  }
-  .calc-keys {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 6px;
-    padding: 10px;
-  }
-  .calc-keys button {
-    border: none;
-    border-radius: 7px;
-    padding: 11px 0;
-    font-size: 1rem;
-    font-weight: bold;
-    cursor: pointer;
-    background: #475569;
-    color: #fff;
-    transition: background 0.1s;
-  }
+  .calc-header { background: #0f172a; padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; cursor: move; font-size: 0.85rem; font-weight: bold; user-select: none; }
+  .calc-close { background: none; border: none; color: #cbd5e1; font-size: 1.1rem; cursor: pointer; line-height: 1; }
+  .calc-display { background: #334155; padding: 12px; text-align: right; font-family: "Courier New", monospace; font-size: 1.35rem; min-height: 52px; word-break: break-all; }
+  .calc-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 10px; }
+  .calc-keys button { border: none; border-radius: 7px; padding: 11px 0; font-size: 1rem; font-weight: bold; cursor: pointer; background: #475569; color: #fff; transition: background 0.1s; }
   .calc-keys button:hover { background: #64748b; }
   .calc-keys button.op { background: #2563eb; }
   .calc-keys button.op:hover { background: #3b82f6; }
   .calc-keys button.eq { background: #16a34a; grid-column: span 2; }
   .calc-keys button.clr { background: #dc2626; }
-  .calc-note {
-    font-size: 0.72rem;
-    color: #fcd34d;
-    background: #0f172a;
-    text-align: center;
-    padding: 5px 8px;
-  }
+  .calc-note { font-size: 0.72rem; color: #fcd34d; background: #0f172a; text-align: center; padding: 5px 8px; }
 
-  /* Mode impression / Export PDF */
   @media print {
     body { background: #fff; padding: 0; font-size: 10.5pt; }
     .topbar, .nav-tabs, .exo-actions, .page-nav, .calc-modal, .no-print, .send-status-box { display: none !important; }
     .container { max-width: 100%; margin: 0; padding: 0; }
-    .exo-page {
-      display: block !important;
-      box-shadow: none;
-      border: 1px solid #999;
-      margin-bottom: 14px;
-      page-break-inside: avoid;
-      padding: 14px;
-    }
+    .exo-page { display: block !important; box-shadow: none; border: 1px solid #999; margin-bottom: 14px; page-break-inside: avoid; padding: 14px; }
     .legend-bar { margin-bottom: 10px; }
     .student-bar { margin: 0 0 10px; padding: 0; }
     .calc-used-badge.show { display: inline-flex !important; border: 1px solid #b45309; }
@@ -661,13 +349,14 @@
   </div>
 </div>
 
+<div class="submitted-banner" id="submitted-banner">
+  🔒 Copie envoyée et verrouillée : vous ne pouvez plus modifier vos réponses ni re-vérifier les exercices.
+</div>
+
 <div class="legend-bar" id="legend-bar"></div>
-
 <div class="nav-tabs" id="nav-tabs"></div>
-
 <div class="container" id="exo-container"></div>
 
-<!-- Calculatrice simple flottante -->
 <div class="calc-modal" id="calc-modal">
   <div class="calc-header" id="calc-drag">
     <span>🖩 Calculatrice simple</span>
@@ -702,12 +391,9 @@
 </div>
 
 <script>
-// ================= CONFIGURATION ENSEIGNANT =================
-// Modifie simplement ces deux lignes si tu réutilises ce modèle pour un autre contrôle :
 const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwwlMzFz0llZ0ev0mrGWRlmrVXZuxWaACQPJm5_lz_5WHPt6EvPE71IT3FdO0IqK5ys/exec';
-const CONTROLE_ID = '6e_Fractions_Decimaux'; // Nom de l'onglet créé automatiquement dans la Google Sheet
+const CONTROLE_ID = '6e_Fractions_Decimaux';
 
-// ================= PICTOGRAMMES SVG DES COMPÉTENCES =================
 const PICTOS = {
   calculer: `<svg class="comp-icon" viewBox="0 0 100 100" title="Calculer"><circle cx="50" cy="50" r="48" fill="#f5820d"/><rect x="26" y="18" width="48" height="64" rx="5" fill="#f5820d" stroke="#111" stroke-width="3"/><rect x="31" y="24" width="38" height="14" rx="2" fill="none" stroke="#111" stroke-width="2.5"/><g fill="none" stroke="#111" stroke-width="2.2"><rect x="31" y="43" width="8" height="7" rx="1"/><rect x="42" y="43" width="8" height="7" rx="1"/><rect x="53" y="43" width="8" height="7" rx="1"/><rect x="64" y="43" width="6" height="7" rx="1"/><rect x="31" y="53" width="8" height="7" rx="1"/><rect x="42" y="53" width="8" height="7" rx="1"/><rect x="53" y="53" width="8" height="7" rx="1"/><rect x="64" y="53" width="6" height="7" rx="1"/><rect x="31" y="63" width="8" height="7" rx="1"/><rect x="42" y="63" width="8" height="7" rx="1"/><rect x="53" y="63" width="8" height="7" rx="1"/><rect x="31" y="72" width="19" height="6" rx="1"/><rect x="53" y="72" width="8" height="6" rx="1"/><rect x="64" y="63" width="6" height="15" rx="1"/></g></svg>`,
   chercher: `<svg class="comp-icon" viewBox="0 0 100 100" title="Chercher"><circle cx="50" cy="50" r="48" fill="#facc15"/><circle cx="42" cy="40" r="21" fill="#fde047" stroke="#f05a3e" stroke-width="6"/><path d="M29 33 A16 16 0 0 1 42 25" fill="none" stroke="#7dd3fc" stroke-width="3.5" stroke-linecap="round"/><line x1="57" y1="56" x2="73" y2="78" stroke="#0d9488" stroke-width="9" stroke-linecap="round"/></svg>`,
@@ -726,7 +412,6 @@ const COMP_LABELS = {
   communiquer: "Communiquer"
 };
 
-// ================= UTILITAIRES MATH & TEMPS =================
 function frac(n, d) {
   return `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`;
 }
@@ -753,38 +438,33 @@ function formatDuration(totalSec) {
   return `${sec} s`;
 }
 
-// ================= DATE DU JOUR AUTOMATIQUE =================
 function setTodayDate() {
   const now = new Date();
   const dd = String(now.getDate()).padStart(2, '0');
   const mm = String(now.getMonth() + 1).padStart(2, '0');
   const yyyy = now.getFullYear();
   const dateInput = document.getElementById('st-date');
-  if (dateInput && !dateInput.value) {
-    dateInput.value = `${dd}/${mm}/${yyyy}`;
-  }
+  if (dateInput && !dateInput.value) dateInput.value = `${dd}/${mm}/${yyyy}`;
 }
 
-// ================= ÉTAT GLOBAL & CHRONOMÈTRE INVISIBLE =================
 const state = {
-  currentPage: 1,      // 1..11 ou 12 pour Bilan
-  scores: {},          // exoNum -> points obtenus
-  attempts: {},        // exoNum -> nb essais
-  calcUsedOn: {},      // exoNum -> boolean
-  data: {},            // valeurs des exercices
-  mPlaced: null,       // abscisse placée pour point M (Ex 3)
+  currentPage: 1,
+  scores: {},
+  attempts: {},
+  calcUsedOn: {},
+  data: {},
+  mPlaced: null,
   dndSelected: null,
   submitted: false,
+  correctionViewed: {},
+  lockedExos: {},
   startedAt: Date.now(),
   activeSeconds: 0,
-  submittedDuration: null // figé au moment de l'envoi réussi
+  submittedDuration: null
 };
 
-// Incrémente le temps actif uniquement quand l'onglet est visible
 setInterval(() => {
-  if (!state.submitted && !document.hidden) {
-    state.activeSeconds += 1;
-  }
+  if (!state.submitted && !document.hidden) state.activeSeconds += 1;
 }, 1000);
 
 function getDurationStats() {
@@ -792,15 +472,8 @@ function getDurationStats() {
   const totalSec = Math.max(1, Math.round((Date.now() - state.startedAt) / 1000));
   const activeSec = Math.min(totalSec, Math.max(1, state.activeSeconds));
   let lisible = formatDuration(totalSec);
-  // Si l'élève a laissé l'onglet en arrière-plan plus de 20 secondes, on indique aussi le temps actif
-  if (totalSec - activeSec > 20) {
-    lisible += ` (actif : ${formatDuration(activeSec)})`;
-  }
-  return {
-    dureeSecondes: totalSec,
-    dureeActiveSecondes: activeSec,
-    dureeLisible: lisible
-  };
+  if (totalSec - activeSec > 20) lisible += ` (actif : ${formatDuration(activeSec)})`;
+  return { dureeSecondes: totalSec, dureeActiveSecondes: activeSec, dureeLisible: lisible };
 }
 
 const EXO_META = [
@@ -817,24 +490,13 @@ const EXO_META = [
   { id: 11, title: "Encadrer entre deux entiers", maxPts: 1, comps: ["calculer","representer"] }
 ];
 
-// ================= GÉNÉRATION DES DONNÉES =================
 function buildData(random = false) {
   if (!random) {
     return {
-      ex1: {
-        a: { n: 3, d: 4, total: 32 },
-        b: { n: 2, d: 5, total: 45 },
-        c: { n: 5, d: 6, total: 42 },
-        pb: { n: 3, d: 7, total: 28 }
-      },
+      ex1: { a: { n: 3, d: 4, total: 32 }, b: { n: 2, d: 5, total: 45 }, c: { n: 5, d: 6, total: 42 }, pb: { n: 3, d: 7, total: 28 } },
       ex2: { p50: 86, p25: 48, p20: 35, p75: 60 },
       ex3: { sub: 4, aPos: 5, bPos: 11, d1: 2.4, d2: 2.5, mVal: 2.47 },
-      ex4: {
-        num: "253,847", centieme: 4, nbDix: 2538,
-        lettres: "six-cents unités et cent-six millièmes", lettresAns: 600.106,
-        f1Num: 253, f1Ent: 2, f1Rem: 53,
-        f2Ent: 4, f2Num: 7, f2Ans: 47
-      },
+      ex4: { num: "253,847", centieme: 4, nbDix: 2538, lettres: "six-cents unités et cent-six millièmes", lettresAns: 600.106, f1Num: 253, f1Ent: 2, f1Rem: 53, f2Ent: 4, f2Num: 7, f2Ans: 47 },
       ex5: {
         pairs: [
           { lHtml: "3,4", lVal: 3.4, rHtml: "7,1", rVal: 7.1 },
@@ -849,34 +511,20 @@ function buildData(random = false) {
       },
       ex6: {
         desc: [
-          { id: "d1", html: "22,34", val: 22.34 },
-          { id: "d2", html: "101,4", val: 101.4 },
-          { id: "d3", html: "23,45", val: 23.45 },
-          { id: "d4", html: "101,09", val: 101.09 },
-          { id: "d5", html: "102,1", val: 102.1 },
-          { id: "d6", html: "22,037", val: 22.037 }
+          { id: "d1", html: "22,34", val: 22.34 }, { id: "d2", html: "101,4", val: 101.4 },
+          { id: "d3", html: "23,45", val: 23.45 }, { id: "d4", html: "101,09", val: 101.09 },
+          { id: "d5", html: "102,1", val: 102.1 }, { id: "d6", html: "22,037", val: 22.037 }
         ],
         asc: [
-          { id: "a1", html: "8,03", val: 8.03 },
-          { id: "a2", html: frac(803,10), val: 80.3 },
-          { id: "a3", html: "3,8", val: 3.8 },
-          { id: "a4", html: frac(83,10), val: 8.3 },
-          { id: "a5", html: frac(308,1000), val: 0.308 },
-          { id: "a6", html: frac(83,100), val: 0.83 },
+          { id: "a1", html: "8,03", val: 8.03 }, { id: "a2", html: frac(803,10), val: 80.3 },
+          { id: "a3", html: "3,8", val: 3.8 }, { id: "a4", html: frac(83,10), val: 8.3 },
+          { id: "a5", html: frac(308,1000), val: 0.308 }, { id: "a6", html: frac(83,100), val: 0.83 },
           { id: "a7", html: "0,803", val: 0.803 }
         ]
       },
       ex7: {
-        u: [
-          { html: "13,12", val: 13.12 },
-          { html: "0,3", val: 0.3 },
-          { html: "2,999 9", val: 2.9999 },
-          { html: frac(143,10), val: 14.3 }
-        ],
-        d: [
-          { html: "7,64", val: 7.64 },
-          { html: "12,045", val: 12.045 }
-        ]
+        u: [{ html: "13,12", val: 13.12 }, { html: "0,3", val: 0.3 }, { html: "2,999 9", val: 2.9999 }, { html: frac(143,10), val: 14.3 }],
+        d: [{ html: "7,64", val: 7.64 }, { html: "12,045", val: 12.045 }]
       },
       ex8: {
         a: { l: 6.1, r: 8.2, lHtml: "6,1", rHtml: "8,2" },
@@ -887,40 +535,29 @@ function buildData(random = false) {
       ex9: { ent: 24, d: 3, c: 5, ch: 8, ans: 24.358 },
       ex10: { total: 60, n: 2, d: 5, pct: 25 },
       ex11: [
-        { html: frac(567,10), val: 56.7 },
-        { html: "8,9", val: 8.9 },
-        { html: frac("32 009","1 000"), val: 32.009 },
-        { html: `7 + ${frac(789,100)}`, val: 14.89 }
+        { html: frac(567,10), val: 56.7 }, { html: "8,9", val: 8.9 },
+        { html: frac("32 009","1 000"), val: 32.009 }, { html: `7 + ${frac(789,100)}`, val: 14.89 }
       ]
     };
   }
 
-  // Version aléatoire cohérente
   const k1 = rndInt(5, 11), k2 = rndInt(5, 11), k3 = rndInt(5, 10), k4 = rndInt(4, 9);
   const aPos = rndInt(2, 6), bPos = rndInt(8, 11);
-  const d1Base = rndInt(1, 7) + rndInt(1, 8) / 10;
-  const d1 = Math.round(d1Base * 10) / 10;
+  const d1 = Math.round((rndInt(1, 7) + rndInt(1, 8) / 10) * 10) / 10;
   const d2 = Math.round((d1 + 0.1) * 10) / 10;
   const mVal = Math.round((d1 + rndInt(2, 8) / 100) * 100) / 100;
-
   const cent = rndInt(1, 9);
   const e4a = rndInt(1, 5), e4b = rndInt(2, 9), e4c = rndInt(1, 9);
   const e4NumStr = `${e4a}${e4b}${e4c},${rndInt(1,9)}${cent}${rndInt(1,9)}`;
   const e4NbDix = Number(`${e4a}${e4b}${e4c}${e4NumStr.split(',')[1][0]}`);
   const f1Ent = rndInt(2, 6), f1Rem = rndInt(11, 89);
   const f2Ent = rndInt(2, 8), f2Num = rndInt(1, 9);
-
   const linaBase = rnd([40, 60, 80, 100, 120]);
   const e10Pct = rnd([25, 20, 50]);
-
   const ent9 = rndInt(12, 48), d9 = rndInt(1, 8), c9 = rndInt(1, 8), ch9 = rndInt(1, 9);
-
   const baseDesc = rndInt(20, 60);
-  const descArr = [
-    baseDesc + 0.34, baseDesc + 79.4, baseDesc + 1.45,
-    baseDesc + 79.09, baseDesc + 80.1, baseDesc + 0.037
-  ].map((v, i) => ({ id: "d"+i, html: fmtFR(v), val: v }));
-
+  const descArr = [baseDesc + 0.34, baseDesc + 79.4, baseDesc + 1.45, baseDesc + 79.09, baseDesc + 80.1, baseDesc + 0.037]
+    .map((v, i) => ({ id: "d"+i, html: fmtFR(v), val: v }));
   const baseAsc = rndInt(2, 6);
   const ascArr = [
     { id: "a1", html: fmtFR(baseAsc + 0.03), val: baseAsc + 0.03 },
@@ -931,28 +568,13 @@ function buildData(random = false) {
     { id: "a6", html: frac(baseAsc*10 + 3, 100), val: (baseAsc*10 + 3)/100 },
     { id: "a7", html: fmtFR(0.803), val: 0.803 }
   ];
-
-  const ex11a = rndInt(234, 789);
-  const ex11b = rndInt(3, 18) + rndInt(1, 9)/10;
-  const ex11c = rndInt(12001, 45099);
-  const ex11d = rndInt(2, 8);
-  const ex11dNum = rndInt(215, 789);
+  const ex11a = rndInt(234, 789), ex11b = rndInt(3, 18) + rndInt(1, 9)/10, ex11c = rndInt(12001, 45099), ex11d = rndInt(2, 8), ex11dNum = rndInt(215, 789);
 
   return {
-    ex1: {
-      a: { n: 3, d: 4, total: 4 * k1 },
-      b: { n: 2, d: 5, total: 5 * k2 },
-      c: { n: 5, d: 6, total: 6 * k3 },
-      pb: { n: 3, d: 7, total: 7 * k4 }
-    },
+    ex1: { a: { n: 3, d: 4, total: 4 * k1 }, b: { n: 2, d: 5, total: 5 * k2 }, c: { n: 5, d: 6, total: 6 * k3 }, pb: { n: 3, d: 7, total: 7 * k4 } },
     ex2: { p50: 2 * rndInt(18, 49), p25: 4 * rndInt(8, 22), p20: 5 * rndInt(5, 15), p75: 4 * rndInt(9, 20) },
     ex3: { sub: 4, aPos, bPos, d1, d2, mVal },
-    ex4: {
-      num: e4NumStr, centieme: cent, nbDix: e4NbDix,
-      lettres: "six-cents unités et cent-six millièmes", lettresAns: 600.106,
-      f1Num: f1Ent * 100 + f1Rem, f1Ent, f1Rem,
-      f2Ent, f2Num, f2Ans: f2Ent * 10 + f2Num
-    },
+    ex4: { num: e4NumStr, centieme: cent, nbDix: e4NbDix, lettres: "six-cents unités et cent-six millièmes", lettresAns: 600.106, f1Num: f1Ent * 100 + f1Rem, f1Ent, f1Rem, f2Ent, f2Num, f2Ans: f2Ent * 10 + f2Num },
     ex5: {
       pairs: [
         { lHtml: fmtFR(rndInt(2,5)+0.4), lVal: 3.4, rHtml: fmtFR(rndInt(6,9)+0.1), rVal: 7.1 },
@@ -967,30 +589,15 @@ function buildData(random = false) {
     },
     ex6: { desc: descArr, asc: ascArr },
     ex7: {
-      u: [
-        { html: fmtFR(rndInt(10, 29) + rndInt(11, 89)/100), val: 0 },
-        { html: fmtFR(rndInt(1, 9)/10), val: 0 },
-        { html: fmtFR(rndInt(2, 9) + 0.9999), val: 0 },
-        { html: frac(rndInt(112, 198), 10), val: 0 }
-      ],
-      d: [
-        { html: fmtFR(rndInt(4, 9) + rndInt(11, 89)/100), val: 0 },
-        { html: fmtFR(rndInt(11, 18) + rndInt(11, 89)/1000), val: 0 }
-      ]
+      u: [{ html: fmtFR(rndInt(10, 29) + rndInt(11, 89)/100), val: 0 }, { html: fmtFR(rndInt(1, 9)/10), val: 0 }, { html: fmtFR(rndInt(2, 9) + 0.9999), val: 0 }, { html: frac(rndInt(112, 198), 10), val: 0 }],
+      d: [{ html: fmtFR(rndInt(4, 9) + rndInt(11, 89)/100), val: 0 }, { html: fmtFR(rndInt(11, 18) + rndInt(11, 89)/1000), val: 0 }]
     },
-    ex8: {
-      a: { l: 6.1, r: 8.2, lHtml: "6,1", rHtml: "8,2" },
-      b: { l: 5.1, r: 5.2, lHtml: "5,1", rHtml: "5,2" },
-      c: { l: 0.17, r: 0.18, lHtml: "0,17", rHtml: "0,18" },
-      d: { l: 3, r: 3.01, lHtml: "3", rHtml: `3 + ${frac(1,100)}` }
-    },
+    ex8: { a: { l: 6.1, r: 8.2, lHtml: "6,1", rHtml: "8,2" }, b: { l: 5.1, r: 5.2, lHtml: "5,1", rHtml: "5,2" }, c: { l: 0.17, r: 0.18, lHtml: "0,17", rHtml: "0,18" }, d: { l: 3, r: 3.01, lHtml: "3", rHtml: `3 + ${frac(1,100)}` } },
     ex9: { ent: ent9, d: d9, c: c9, ch: ch9, ans: Number(`${ent9}.${d9}${c9}${ch9}`) },
     ex10: { total: linaBase, n: 2, d: 5, pct: e10Pct },
     ex11: [
-      { html: frac(ex11a, 10), val: ex11a / 10 },
-      { html: fmtFR(ex11b), val: ex11b },
-      { html: frac(ex11c, 1000), val: ex11c / 1000 },
-      { html: `${ex11d} + ${frac(ex11dNum, 100)}`, val: ex11d + ex11dNum / 100 }
+      { html: frac(ex11a, 10), val: ex11a / 10 }, { html: fmtFR(ex11b), val: ex11b },
+      { html: frac(ex11c, 1000), val: ex11c / 1000 }, { html: `${ex11d} + ${frac(ex11dNum, 100)}`, val: ex11d + ex11dNum / 100 }
     ]
   };
 }
@@ -1002,23 +609,17 @@ function fixDynamicVals(d) {
     if (item.html.includes('frac')) {
       const m = item.html.match(/num">([^<]+)<.*?den">([^<]+)</);
       if (m) item.val = parseFR(m[1]) / parseFR(m[2]);
-    } else {
-      item.val = parseFR(item.html);
-    }
+    } else item.val = parseFR(item.html);
   });
   d.ex7.d.forEach(item => { item.val = parseFR(item.html); });
 }
 
-// ================= RENDU LÉGENDE & ONGLETS =================
 function renderLegend() {
-  const bar = document.getElementById('legend-bar');
-  bar.innerHTML = Object.keys(COMP_LABELS).map(k =>
-    `<span class="legend-item">${PICTOS[k].replace('comp-icon','comp-icon-sm')} ${COMP_LABELS[k]}</span>`
-  ).join('');
+  document.getElementById('legend-bar').innerHTML = Object.keys(COMP_LABELS)
+    .map(k => `<span class="legend-item">${PICTOS[k].replace('comp-icon','comp-icon-sm')} ${COMP_LABELS[k]}</span>`).join('');
 }
 
 function renderTabs() {
-  const tabs = document.getElementById('nav-tabs');
   let html = '';
   EXO_META.forEach(ex => {
     const active = state.currentPage === ex.id ? 'active' : '';
@@ -1027,7 +628,7 @@ function renderTabs() {
     html += `<button class="tab-btn ${active} ${done}" onclick="goPage(${ex.id})">Ex ${ex.id} ${calcIcon}</button>`;
   });
   html += `<button class="tab-btn ${state.currentPage === 12 ? 'active' : ''}" onclick="goPage(12)">📊 Bilan</button>`;
-  tabs.innerHTML = html;
+  document.getElementById('nav-tabs').innerHTML = html;
 }
 
 function goPage(p) {
@@ -1035,420 +636,179 @@ function goPage(p) {
   document.querySelectorAll('.exo-page').forEach(el => el.classList.remove('active'));
   const target = document.getElementById(`page-${p}`);
   if (target) target.classList.add('active');
+  if (p >= 1 && p <= 11 && (state.lockedExos[p] || state.submitted)) {
+    applyExerciseLockUI(p, state.submitted ? 'submitted' : 'correction');
+  }
   renderTabs();
   if (p === 12) renderBilan();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-// ================= SVG DEMI-DROITE GRADUÉE =================
 function svgNumberLine1(sub, aPos, bPos) {
   const w = 680, h = 88, unit = 190, x0 = 30, y = 48;
-  let s = `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">`;
-  s += `<line x1="${x0-10}" y1="${y}" x2="${x0+3*unit+26}" y2="${y}" stroke="#1e293b" stroke-width="2.5"/>`;
-  s += `<polygon points="${x0+3*unit+26},${y} ${x0+3*unit+16},${y-5} ${x0+3*unit+16},${y+5}" fill="#1e293b"/>`;
-  for (let j = 1; j <= 3*sub; j++) {
-    const x = x0 + j * unit / sub;
-    s += `<line x1="${x}" y1="${y-6}" x2="${x}" y2="${y+6}" stroke="#475569" stroke-width="1.5"/>`;
-  }
-  for (let i = 0; i <= 3; i++) {
-    const x = x0 + i * unit;
-    s += `<line x1="${x}" y1="${y-11}" x2="${x}" y2="${y+11}" stroke="#0f172a" stroke-width="2.8"/>`;
-    s += `<text x="${x}" y="${y+28}" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">${i}</text>`;
-  }
+  let s = `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><line x1="${x0-10}" y1="${y}" x2="${x0+3*unit+26}" y2="${y}" stroke="#1e293b" stroke-width="2.5"/><polygon points="${x0+3*unit+26},${y} ${x0+3*unit+16},${y-5} ${x0+3*unit+16},${y+5}" fill="#1e293b"/>`;
+  for (let j = 1; j <= 3*sub; j++) { const x = x0 + j * unit / sub; s += `<line x1="${x}" y1="${y-6}" x2="${x}" y2="${y+6}" stroke="#475569" stroke-width="1.5"/>`; }
+  for (let i = 0; i <= 3; i++) { const x = x0 + i * unit; s += `<line x1="${x}" y1="${y-11}" x2="${x}" y2="${y+11}" stroke="#0f172a" stroke-width="2.8"/><text x="${x}" y="${y+28}" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">${i}</text>`; }
   const drawCross = (pos, label) => {
     const x = x0 + pos * unit / sub;
-    return `<g stroke="#dc2626" stroke-width="2.8" stroke-linecap="round">
-      <line x1="${x-6}" y1="${y-6}" x2="${x+6}" y2="${y+6}"/>
-      <line x1="${x-6}" y1="${y+6}" x2="${x+6}" y2="${y-6}"/>
-    </g>
-    <text x="${x}" y="${y-16}" text-anchor="middle" font-size="15" font-weight="bold" fill="#dc2626">${label}</text>`;
+    return `<g stroke="#dc2626" stroke-width="2.8" stroke-linecap="round"><line x1="${x-6}" y1="${y-6}" x2="${x+6}" y2="${y+6}"/><line x1="${x-6}" y1="${y+6}" x2="${x+6}" y2="${y-6}"/></g><text x="${x}" y="${y-16}" text-anchor="middle" font-size="15" font-weight="bold" fill="#dc2626">${label}</text>`;
   };
-  s += drawCross(aPos, 'A');
-  s += drawCross(bPos, 'B');
-  s += `</svg>`;
-  return s;
+  return s + drawCross(aPos, 'A') + drawCross(bPos, 'B') + `</svg>`;
 }
 
 function svgNumberLine2(d1, d2) {
-  const w = 680, h = 92, xStart = 130, xEnd = 530, y = 50;
-  const step = (xEnd - xStart) / 10;
-  let s = `<svg id="svg-nl2" class="clickable-svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" onclick="placePointM(event)">`;
-  s += `<line x1="20" y1="${y}" x2="655" y2="${y}" stroke="#1e293b" stroke-width="2.5"/>`;
-  s += `<polygon points="655,${y} 645,${y-5} 645,${y+5}" fill="#1e293b"/>`;
-  for (let j = -2; j <= 12; j++) {
-    const x = xStart + j * step;
-    const isMajor = (j === 0 || j === 10);
-    s += `<line x1="${x}" y1="${y-(isMajor?12:6)}" x2="${x}" y2="${y+(isMajor?12:6)}" stroke="#1e293b" stroke-width="${isMajor?2.8:1.5}"/>`;
-  }
-  s += `<text x="${xStart}" y="${y+30}" text-anchor="middle" font-size="14" font-weight="bold">${fmtFR(d1,1)}</text>`;
-  s += `<text x="${xEnd}" y="${y+30}" text-anchor="middle" font-size="14" font-weight="bold">${fmtFR(d2,1)}</text>`;
+  const w = 680, h = 92, xStart = 130, xEnd = 530, y = 50, step = (xEnd - xStart) / 10;
+  let s = `<svg id="svg-nl2" class="clickable-svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" onclick="placePointM(event)"><line x1="20" y1="${y}" x2="655" y2="${y}" stroke="#1e293b" stroke-width="2.5"/><polygon points="655,${y} 645,${y-5} 645,${y+5}" fill="#1e293b"/>`;
+  for (let j = -2; j <= 12; j++) { const x = xStart + j * step; const isMajor = (j === 0 || j === 10); s += `<line x1="${x}" y1="${y-(isMajor?12:6)}" x2="${x}" y2="${y+(isMajor?12:6)}" stroke="#1e293b" stroke-width="${isMajor?2.8:1.5}"/>`; }
+  s += `<text x="${xStart}" y="${y+30}" text-anchor="middle" font-size="14" font-weight="bold">${fmtFR(d1,1)}</text><text x="${xEnd}" y="${y+30}" text-anchor="middle" font-size="14" font-weight="bold">${fmtFR(d2,1)}</text>`;
   if (state.mPlaced !== null) {
-    const idx = Math.round((state.mPlaced - d1) * 100);
-    const xm = xStart + idx * step;
-    s += `<g stroke="#dc2626" stroke-width="3" stroke-linecap="round">
-      <line x1="${xm-7}" y1="${y-7}" x2="${xm+7}" y2="${y+7}"/>
-      <line x1="${xm-7}" y1="${y+7}" x2="${xm+7}" y2="${y-7}"/>
-    </g>
-    <text x="${xm}" y="${y-18}" text-anchor="middle" font-size="15" font-weight="bold" fill="#dc2626">M</text>`;
+    const xm = xStart + Math.round((state.mPlaced - d1) * 100) * step;
+    s += `<g stroke="#dc2626" stroke-width="3" stroke-linecap="round"><line x1="${xm-7}" y1="${y-7}" x2="${xm+7}" y2="${y+7}"/><line x1="${xm-7}" y1="${y+7}" x2="${xm+7}" y2="${y-7}"/></g><text x="${xm}" y="${y-18}" text-anchor="middle" font-size="15" font-weight="bold" fill="#dc2626">M</text>`;
   }
-  s += `</svg>`;
-  return s;
+  return s + `</svg>`;
 }
 
 function placePointM(event) {
   const svg = document.getElementById('svg-nl2');
   const rect = svg.getBoundingClientRect();
   const xClick = (event.clientX - rect.left) * (680 / rect.width);
-  const xStart = 130, xEnd = 530;
-  const step = (xEnd - xStart) / 10;
-  let idx = Math.round((xClick - xStart) / step);
-  idx = Math.max(-2, Math.min(12, idx));
+  const xStart = 130, xEnd = 530, step = (xEnd - xStart) / 10;
+  const idx = Math.max(-2, Math.min(12, Math.round((xClick - xStart) / step)));
   const d1 = state.data.ex3.d1;
   state.mPlaced = Math.round((d1 + idx / 100) * 100) / 100;
   document.getElementById('nl2-container').innerHTML = svgNumberLine2(d1, state.data.ex3.d2);
   document.getElementById('m-placed-label').textContent = `Point M placé sur : ${fmtFR(state.mPlaced, 2)}`;
 }
 
-// ================= CONSTRUCTION DES 11 PAGES + BILAN =================
 function exoHeaderHtml(ex) {
   const tags = ex.comps.map(c => PICTOS[c]).join('');
   const badgeClass = state.calcUsedOn[ex.id] ? 'show' : '';
-  return `<div class="exo-header">
-    <div class="exo-title">Exercice ${ex.id} – ${ex.title} – (${fmtFR(ex.maxPts)} point${ex.maxPts>1?'s':''})</div>
-    <div class="exo-meta">
-      <span class="calc-used-badge ${badgeClass}" id="calc-badge-${ex.id}">🖩 Outil calculatrice consulté</span>
-      <span class="comp-tags">${tags}</span>
-    </div>
-  </div>`;
+  const lockedClass = (state.lockedExos[ex.id] || state.submitted) ? 'show' : '';
+  const lockedText = state.submitted ? '🔒 Copie envoyée (verrouillé)' : '🔒 Exercice verrouillé';
+  return `<div class="exo-header"><div class="exo-title">Exercice ${ex.id} – ${ex.title} – (${fmtFR(ex.maxPts)} point${ex.maxPts>1?'s':''})</div><div class="exo-meta"><span class="exo-locked-badge ${lockedClass}" id="locked-badge-${ex.id}">${lockedText}</span><span class="calc-used-badge ${badgeClass}" id="calc-badge-${ex.id}">🖩 Outil calculatrice consulté</span><span class="comp-tags">${tags}</span></div></div>`;
 }
 
 function exoFooterHtml(id) {
-  return `<div class="exo-actions">
-    <button class="btn btn-primary" onclick="checkExo(${id})">✓ Vérifier mes réponses</button>
-    <button class="btn btn-outline" onclick="toggleCorrection(${id})">💡 Voir la correction détaillée</button>
-  </div>
-  <div class="feedback" id="fb-${id}"></div>
-  <div class="correction-box" id="corr-${id}"></div>
-  <div class="page-nav">
-    ${id > 1 ? `<button class="btn btn-outline" onclick="goPage(${id-1})">← Exercice ${id-1}</button>` : `<span></span>`}
-    ${id < 11 ? `<button class="btn btn-primary" onclick="goPage(${id+1})">Exercice ${id+1} →</button>` : `<button class="btn btn-success" onclick="goPage(12)">Voir le Bilan →</button>`}
-  </div>`;
+  const isLocked = !!(state.lockedExos[id] || state.submitted);
+  const disAttr = isLocked ? 'disabled' : '';
+  return `<div class="exo-actions"><button class="btn btn-primary" id="btn-check-${id}" ${disAttr} onclick="checkExo(${id})">✓ Vérifier mes réponses</button><button class="btn btn-outline" id="btn-corr-${id}" onclick="openCorrection(${id})">💡 Voir la correction détaillée</button></div><div class="corr-warning" id="corr-warn-${id}">⚠️ Attention : si vous consultez la correction détaillée, vous ne pourrez plus répondre ni vérifier cet exercice (2 essais maximum autorisés avant affichage).</div><div class="feedback" id="fb-${id}"></div><div class="correction-box" id="corr-${id}"></div><div class="page-nav">${id > 1 ? `<button class="btn btn-outline" onclick="goPage(${id-1})">← Exercice ${id-1}</button>` : `<span></span>`}${id < 11 ? `<button class="btn btn-primary" onclick="goPage(${id+1})">Exercice ${id+1} →</button>` : `<button class="btn btn-success" onclick="goPage(12)">Voir le Bilan →</button>`}</div>`;
 }
 
 function renderAllPages() {
   const d = state.data;
-  const cont = document.getElementById('exo-container');
   let html = '';
-
-  // EX 1
-  html += `<div class="exo-page ${state.currentPage===1?'active':''}" id="page-1">
-    ${exoHeaderHtml(EXO_META[0])}
-    <div class="q-block">
-      <div class="q-title"><span>1) Calculer en détaillant.</span><span class="pts-label">(1 pt)</span></div>
-      <div class="inline-grid">
-        <div class="inline-item"><b>a)</b> ${frac(d.ex1.a.n, d.ex1.a.d)} de ${d.ex1.a.total} = <input type="text" class="inp-sm" id="ex1-a"></div>
-        <div class="inline-item"><b>b)</b> ${frac(d.ex1.b.n, d.ex1.b.d)} de ${d.ex1.b.total} = <input type="text" class="inp-sm" id="ex1-b"></div>
-        <div class="inline-item"><b>c)</b> ${frac(d.ex1.c.n, d.ex1.c.d)} de ${d.ex1.c.total} = <input type="text" class="inp-sm" id="ex1-c"></div>
-      </div>
-      <textarea class="work-area" id="work-ex1-1" placeholder="Écris ici tes calculs détaillés..."></textarea>
-    </div>
-    <div class="q-block">
-      <div class="q-title"><span>2) Dans une classe de ${d.ex1.pb.total} élèves, ${frac(d.ex1.pb.n, d.ex1.pb.d)} des élèves viennent à vélo. Combien d’élèves viennent à vélo ?</span><span class="pts-label">(1 pt)</span></div>
-      <div class="inline-item">Réponse : <input type="text" class="inp-sm" id="ex1-pb"> élèves viennent à vélo.</div>
-      <textarea class="work-area" id="work-ex1-2" placeholder="Écris ici ton calcul et ta phrase réponse..."></textarea>
-    </div>
-    ${exoFooterHtml(1)}
-  </div>`;
-
-  // EX 2
-  html += `<div class="exo-page ${state.currentPage===2?'active':''}" id="page-2">
-    ${exoHeaderHtml(EXO_META[1])}
-    <div class="q-block">
-      <div class="q-title"><span>Calculer en détaillant.</span><span class="pts-label">(2 pts)</span></div>
-      <div class="inline-grid">
-        <div class="inline-item"><b>a)</b> 50 % de ${d.ex2.p50} = <input type="text" class="inp-sm" id="ex2-a"></div>
-        <div class="inline-item"><b>b)</b> 25 % de ${d.ex2.p25} = <input type="text" class="inp-sm" id="ex2-b"></div>
-        <div class="inline-item"><b>c)</b> 20 % de ${d.ex2.p20} = <input type="text" class="inp-sm" id="ex2-c"></div>
-        <div class="inline-item"><b>d)</b> 75 % de ${d.ex2.p75} = <input type="text" class="inp-sm" id="ex2-d"></div>
-      </div>
-      <textarea class="work-area" id="work-ex2" placeholder="Écris ici tes calculs détaillés..."></textarea>
-    </div>
-    ${exoFooterHtml(2)}
-  </div>`;
-
-  // EX 3
-  html += `<div class="exo-page ${state.currentPage===3?'active':''}" id="page-3">
-    ${exoHeaderHtml(EXO_META[2])}
-    <div class="q-block">
-      <div class="q-title"><span>1) Donner l’abscisse des points A et B sous la forme d’une fraction.</span><span class="pts-label">(1 pt)</span></div>
-      <div class="numberline-wrap">${svgNumberLine1(d.ex3.sub, d.ex3.aPos, d.ex3.bPos)}</div>
-      <div class="inline-grid">
-        <div class="inline-item"><b>A</b> (<span class="frac-input"><input type="text" id="ex3-an" placeholder="num"><span class="bar"></span><input type="text" id="ex3-ad" placeholder="dén"></span>)</div>
-        <div class="inline-item"><b>B</b> (<span class="frac-input"><input type="text" id="ex3-bn" placeholder="num"><span class="bar"></span><input type="text" id="ex3-bd" placeholder="dén"></span>)</div>
-      </div>
-    </div>
-    <div class="q-block">
-      <div class="q-title"><span>2) Placer le point M d’abscisse ${fmtFR(d.ex3.mVal,2)} (clique sur la graduation).</span><span class="pts-label">(0,5 pt)</span></div>
-      <div class="numberline-wrap" id="nl2-container">${svgNumberLine2(d.ex3.d1, d.ex3.d2)}</div>
-      <div id="m-placed-label" style="font-size:0.88rem;color:var(--muted);">Aucun point M placé pour le moment.</div>
-    </div>
-    <div class="q-block">
-      <div class="q-title"><span>3) Donner l’encadrement au dixième de ${fmtFR(d.ex3.mVal,2)} :</span><span class="pts-label">(0,5 pt)</span></div>
-      <div class="inline-item">
-        <input type="text" class="inp-sm" id="ex3-enc1" placeholder="..."> &lt; <b>${fmtFR(d.ex3.mVal,2)}</b> &lt; <input type="text" class="inp-sm" id="ex3-enc2" placeholder="...">
-      </div>
-    </div>
-    ${exoFooterHtml(3)}
-  </div>`;
-
-  // EX 4
-  html += `<div class="exo-page ${state.currentPage===4?'active':''}" id="page-4">
-    ${exoHeaderHtml(EXO_META[3])}
-    <div class="q-block">
-      <div class="q-title"><span>1) Compléter. Dans le nombre <b>${d.ex4.num}</b> :</span><span class="pts-label">(0,5 pt)</span></div>
-      <div class="inline-item">
-        le chiffre des centièmes est <input type="text" class="inp-sm" id="ex4-c"> ; le nombre de dixièmes est <input type="text" class="inp-md" id="ex4-d">
-      </div>
-    </div>
-    <div class="q-block">
-      <div class="q-title"><span>2) Écrire en écriture décimale « ${d.ex4.lettres} » :</span><span class="pts-label">(0,5 pt)</span></div>
-      <div class="inline-item"><input type="text" class="inp-lg" id="ex4-let" placeholder="Ex : 123,456"></div>
-    </div>
-    <div class="q-block">
-      <div class="q-title"><span>3) Compléter :</span><span class="pts-label">(1 pt)</span></div>
-      <div class="inline-grid">
-        <div class="inline-item"><b>a)</b> ${frac(d.ex4.f1Num,100)} = <input type="text" class="inp-sm" id="ex4-f1e"> + <span class="frac-input"><input type="text" id="ex4-f1n"><span class="bar"></span><span>100</span></span></div>
-        <div class="inline-item"><b>b)</b> ${d.ex4.f2Ent} + ${frac(d.ex4.f2Num,10)} = <span class="frac-input"><input type="text" id="ex4-f2n"><span class="bar"></span><span>10</span></span></div>
-      </div>
-    </div>
-    ${exoFooterHtml(4)}
-  </div>`;
-
-  // EX 5
+  html += `<div class="exo-page ${state.currentPage===1?'active':''}" id="page-1">${exoHeaderHtml(EXO_META[0])}<div class="q-block"><div class="q-title"><span>1) Calculer en détaillant.</span><span class="pts-label">(1 pt)</span></div><div class="inline-grid"><div class="inline-item"><b>a)</b> ${frac(d.ex1.a.n, d.ex1.a.d)} de ${d.ex1.a.total} = <input type="text" class="inp-sm" id="ex1-a"></div><div class="inline-item"><b>b)</b> ${frac(d.ex1.b.n, d.ex1.b.d)} de ${d.ex1.b.total} = <input type="text" class="inp-sm" id="ex1-b"></div><div class="inline-item"><b>c)</b> ${frac(d.ex1.c.n, d.ex1.c.d)} de ${d.ex1.c.total} = <input type="text" class="inp-sm" id="ex1-c"></div></div><textarea class="work-area" id="work-ex1-1" placeholder="Écris ici tes calculs détaillés..."></textarea></div><div class="q-block"><div class="q-title"><span>2) Dans une classe de ${d.ex1.pb.total} élèves, ${frac(d.ex1.pb.n, d.ex1.pb.d)} des élèves viennent à vélo. Combien d’élèves viennent à vélo ?</span><span class="pts-label">(1 pt)</span></div><div class="inline-item">Réponse : <input type="text" class="inp-sm" id="ex1-pb"> élèves viennent à vélo.</div><textarea class="work-area" id="work-ex1-2" placeholder="Écris ici ton calcul et ta phrase réponse..."></textarea></div>${exoFooterHtml(1)}</div>`;
+  html += `<div class="exo-page ${state.currentPage===2?'active':''}" id="page-2">${exoHeaderHtml(EXO_META[1])}<div class="q-block"><div class="q-title"><span>Calculer en détaillant.</span><span class="pts-label">(2 pts)</span></div><div class="inline-grid"><div class="inline-item"><b>a)</b> 50 % de ${d.ex2.p50} = <input type="text" class="inp-sm" id="ex2-a"></div><div class="inline-item"><b>b)</b> 25 % de ${d.ex2.p25} = <input type="text" class="inp-sm" id="ex2-b"></div><div class="inline-item"><b>c)</b> 20 % de ${d.ex2.p20} = <input type="text" class="inp-sm" id="ex2-c"></div><div class="inline-item"><b>d)</b> 75 % de ${d.ex2.p75} = <input type="text" class="inp-sm" id="ex2-d"></div></div><textarea class="work-area" id="work-ex2" placeholder="Écris ici tes calculs détaillés..."></textarea></div>${exoFooterHtml(2)}</div>`;
+  html += `<div class="exo-page ${state.currentPage===3?'active':''}" id="page-3">${exoHeaderHtml(EXO_META[2])}<div class="q-block"><div class="q-title"><span>1) Donner l’abscisse des points A et B sous la forme d’une fraction.</span><span class="pts-label">(1 pt)</span></div><div class="numberline-wrap">${svgNumberLine1(d.ex3.sub, d.ex3.aPos, d.ex3.bPos)}</div><div class="inline-grid"><div class="inline-item"><b>A</b> (<span class="frac-input"><input type="text" id="ex3-an" placeholder="num"><span class="bar"></span><input type="text" id="ex3-ad" placeholder="dén"></span>)</div><div class="inline-item"><b>B</b> (<span class="frac-input"><input type="text" id="ex3-bn" placeholder="num"><span class="bar"></span><input type="text" id="ex3-bd" placeholder="dén"></span>)</div></div></div><div class="q-block"><div class="q-title"><span>2) Placer le point M d’abscisse ${fmtFR(d.ex3.mVal,2)} (clique sur la graduation).</span><span class="pts-label">(0,5 pt)</span></div><div class="numberline-wrap" id="nl2-container">${svgNumberLine2(d.ex3.d1, d.ex3.d2)}</div><div id="m-placed-label" style="font-size:0.88rem;color:var(--muted);">Aucun point M placé pour le moment.</div></div><div class="q-block"><div class="q-title"><span>3) Donner l’encadrement au dixième de ${fmtFR(d.ex3.mVal,2)} :</span><span class="pts-label">(0,5 pt)</span></div><div class="inline-item"><input type="text" class="inp-sm" id="ex3-enc1" placeholder="..."> &lt; <b>${fmtFR(d.ex3.mVal,2)}</b> &lt; <input type="text" class="inp-sm" id="ex3-enc2" placeholder="..."></div></div>${exoFooterHtml(3)}</div>`;
+  html += `<div class="exo-page ${state.currentPage===4?'active':''}" id="page-4">${exoHeaderHtml(EXO_META[3])}<div class="q-block"><div class="q-title"><span>1) Compléter. Dans le nombre <b>${d.ex4.num}</b> :</span><span class="pts-label">(0,5 pt)</span></div><div class="inline-item">le chiffre des centièmes est <input type="text" class="inp-sm" id="ex4-c"> ; le nombre de dixièmes est <input type="text" class="inp-md" id="ex4-d"></div></div><div class="q-block"><div class="q-title"><span>2) Écrire en écriture décimale « ${d.ex4.lettres} » :</span><span class="pts-label">(0,5 pt)</span></div><div class="inline-item"><input type="text" class="inp-lg" id="ex4-let" placeholder="Ex : 123,456"></div></div><div class="q-block"><div class="q-title"><span>3) Compléter :</span><span class="pts-label">(1 pt)</span></div><div class="inline-grid"><div class="inline-item"><b>a)</b> ${frac(d.ex4.f1Num,100)} = <input type="text" class="inp-sm" id="ex4-f1e"> + <span class="frac-input"><input type="text" id="ex4-f1n"><span class="bar"></span><span>100</span></span></div><div class="inline-item"><b>b)</b> ${d.ex4.f2Ent} + ${frac(d.ex4.f2Num,10)} = <span class="frac-input"><input type="text" id="ex4-f2n"><span class="bar"></span><span>10</span></span></div></div></div>${exoFooterHtml(4)}</div>`;
   const symSel = (id) => `<select id="${id}"><option value="">?</option><option value="<">&lt;</option><option value=">">&gt;</option><option value="=">=</option></select>`;
-  html += `<div class="exo-page ${state.currentPage===5?'active':''}" id="page-5">
-    ${exoHeaderHtml(EXO_META[4])}
-    <div class="q-block">
-      <div class="q-title"><span>1) Compléter par &lt;, &gt; ou =.</span><span class="pts-label">(1,5 pt)</span></div>
-      <div class="inline-grid">
-        ${d.ex5.pairs.map((p,i) => `<div class="inline-item"><b>${'abcdef'[i]})</b> ${p.lHtml} ${symSel('ex5-'+i)} ${p.rHtml}</div>`).join('')}
-      </div>
-    </div>
-    <div class="q-block">
-      <div class="q-title"><span>2) Comparer ${d.ex5.jLeft.ent} + ${frac(d.ex5.jLeft.num, d.ex5.jLeft.den)} et ${d.ex5.jRight.ent} + ${frac(d.ex5.jRight.num, d.ex5.jRight.den)}. Justifier.</span><span class="pts-label">(0,5 pt)</span></div>
-      <div class="inline-item">${d.ex5.jLeft.ent} + ${frac(d.ex5.jLeft.num, d.ex5.jLeft.den)} ${symSel('ex5-j')} ${d.ex5.jRight.ent} + ${frac(d.ex5.jRight.num, d.ex5.jRight.den)}</div>
-      <textarea class="work-area" id="work-ex5-2" placeholder="Justifie ta réponse..."></textarea>
-    </div>
-    ${exoFooterHtml(5)}
-  </div>`;
-
-  // EX 6
+  html += `<div class="exo-page ${state.currentPage===5?'active':''}" id="page-5">${exoHeaderHtml(EXO_META[4])}<div class="q-block"><div class="q-title"><span>1) Compléter par &lt;, &gt; ou =.</span><span class="pts-label">(1,5 pt)</span></div><div class="inline-grid">${d.ex5.pairs.map((p,i) => `<div class="inline-item"><b>${'abcdef'[i]})</b> ${p.lHtml} ${symSel('ex5-'+i)} ${p.rHtml}</div>`).join('')}</div></div><div class="q-block"><div class="q-title"><span>2) Comparer ${d.ex5.jLeft.ent} + ${frac(d.ex5.jLeft.num, d.ex5.jLeft.den)} et ${d.ex5.jRight.ent} + ${frac(d.ex5.jRight.num, d.ex5.jRight.den)}. Justifier.</span><span class="pts-label">(0,5 pt)</span></div><div class="inline-item">${d.ex5.jLeft.ent} + ${frac(d.ex5.jLeft.num, d.ex5.jLeft.den)} ${symSel('ex5-j')} ${d.ex5.jRight.ent} + ${frac(d.ex5.jRight.num, d.ex5.jRight.den)}</div><textarea class="work-area" id="work-ex5-2" placeholder="Justifie ta réponse..."></textarea></div>${exoFooterHtml(5)}</div>`;
   const descTiles = [...d.ex6.desc].sort(() => Math.random()-0.5);
   const ascTiles = [...d.ex6.asc].sort(() => Math.random()-0.5);
-  html += `<div class="exo-page ${state.currentPage===6?'active':''}" id="page-6">
-    ${exoHeaderHtml(EXO_META[5])}
-    <p style="font-size:0.86rem;color:var(--muted);margin-bottom:10px;">Glisse-dépose chaque étiquette dans les cases (ou clique sur une étiquette puis sur une case).</p>
-    <div class="q-block">
-      <div class="q-title"><span>1) Ranger les nombres suivants dans l’ordre <b>décroissant</b>.</span><span class="pts-label">(1 pt)</span></div>
-      <div class="dnd-pool" id="pool-desc" ondragover="allowDrop(event)" ondrop="dropToPool(event,'pool-desc')">
-        ${descTiles.map(t => `<div class="dnd-tile" draggable="true" id="${t.id}" data-val="${t.val}" data-group="desc" ondragstart="dragStart(event)" onclick="tileClick(event)">${t.html}</div>`).join('')}
-      </div>
-      <div class="dnd-row">
-        ${d.ex6.desc.map((_,i) => `<div class="dnd-slot" data-group="desc" data-idx="${i}" ondragover="allowDrop(event)" ondrop="dropToSlot(event)" onclick="slotClick(event)"></div>${i < d.ex6.desc.length-1 ? '<span class="dnd-op">&gt;</span>' : ''}`).join('')}
-      </div>
-    </div>
-    <div class="q-block">
-      <div class="q-title"><span>2) Ranger les nombres suivants dans l’ordre <b>croissant</b>.</span><span class="pts-label">(1 pt)</span></div>
-      <div class="dnd-pool" id="pool-asc" ondragover="allowDrop(event)" ondrop="dropToPool(event,'pool-asc')">
-        ${ascTiles.map(t => `<div class="dnd-tile" draggable="true" id="${t.id}" data-val="${t.val}" data-group="asc" ondragstart="dragStart(event)" onclick="tileClick(event)">${t.html}</div>`).join('')}
-      </div>
-      <div class="dnd-row">
-        ${d.ex6.asc.map((_,i) => `<div class="dnd-slot" data-group="asc" data-idx="${i}" ondragover="allowDrop(event)" ondrop="dropToSlot(event)" onclick="slotClick(event)"></div>${i < d.ex6.asc.length-1 ? '<span class="dnd-op">&lt;</span>' : ''}`).join('')}
-      </div>
-    </div>
-    ${exoFooterHtml(6)}
-  </div>`;
-
-  // EX 7
-  html += `<div class="exo-page ${state.currentPage===7?'active':''}" id="page-7">
-    ${exoHeaderHtml(EXO_META[6])}
-    <div class="q-block">
-      <div class="q-title"><span>1) Encadrer chaque nombre à l’<b>unité</b>.</span><span class="pts-label">(1 pt)</span></div>
-      <div class="inline-grid">
-        ${d.ex7.u.map((item,i) => `<div class="inline-item"><b>${'abcd'[i]})</b> <input type="text" class="inp-sm" id="ex7-u-${i}-l" placeholder="...."> &lt; ${item.html} &lt; <input type="text" class="inp-sm" id="ex7-u-${i}-r" placeholder="...."></div>`).join('')}
-      </div>
-    </div>
-    <div class="q-block">
-      <div class="q-title"><span>2) Encadrer chaque nombre au <b>dixième</b>.</span><span class="pts-label">(0,5 pt)</span></div>
-      <div class="inline-grid">
-        ${d.ex7.d.map((item,i) => `<div class="inline-item"><b>${'ab'[i]})</b> <input type="text" class="inp-sm" id="ex7-d-${i}-l" placeholder="...."> &lt; ${item.html} &lt; <input type="text" class="inp-sm" id="ex7-d-${i}-r" placeholder="...."></div>`).join('')}
-      </div>
-    </div>
-    ${exoFooterHtml(7)}
-  </div>`;
-
-  // EX 8
-  html += `<div class="exo-page ${state.currentPage===8?'active':''}" id="page-8">
-    ${exoHeaderHtml(EXO_META[7])}
-    <div class="q-block">
-      <div class="q-title"><span>1) Intercaler un nombre <b>décimal</b> entre les deux nombres.</span><span class="pts-label">(1 pt)</span></div>
-      <div class="inline-grid">
-        <div class="inline-item"><b>a)</b> ${d.ex8.a.lHtml} &lt; <input type="text" class="inp-sm" id="ex8-a"> &lt; ${d.ex8.a.rHtml}</div>
-        <div class="inline-item"><b>b)</b> ${d.ex8.b.lHtml} &lt; <input type="text" class="inp-sm" id="ex8-b"> &lt; ${d.ex8.b.rHtml}</div>
-        <div class="inline-item"><b>c)</b> ${d.ex8.c.lHtml} &lt; <input type="text" class="inp-sm" id="ex8-c"> &lt; ${d.ex8.c.rHtml}</div>
-        <div class="inline-item"><b>d)</b> ${d.ex8.d.lHtml} &lt; <input type="text" class="inp-sm" id="ex8-d"> &lt; ${d.ex8.d.rHtml}</div>
-      </div>
-    </div>
-    <div class="q-block">
-      <div class="q-title"><span>2) Vrai ou faux ? Justifier : « On ne peut pas intercaler de nombre entre 3,999 et 4. »</span><span class="pts-label">(0,5 pt)</span></div>
-      <div class="inline-item">
-        <select id="ex8-vf"><option value="">Choisir...</option><option value="vrai">Vrai</option><option value="faux">Faux</option></select>
-      </div>
-      <textarea class="work-area" id="work-ex8-2" placeholder="Justifie ta réponse avec un exemple..."></textarea>
-    </div>
-    ${exoFooterHtml(8)}
-  </div>`;
-
-  // EX 9
-  html += `<div class="exo-page ${state.currentPage===9?'active':''}" id="page-9">
-    ${exoHeaderHtml(EXO_META[8])}
-    <div class="q-block">
-      <p>Je suis un nombre décimal à 5 chiffres, compris entre ${d.ex9.ent} et ${d.ex9.ent+1}.</p>
-      <ul style="margin:8px 0 12px 22px;">
-        <li>Mon encadrement au dixième est : ${d.ex9.ent},${d.ex9.d} &lt; … &lt; ${d.ex9.ent},${d.ex9.d+1}.</li>
-        <li>Mon encadrement au centième est : ${d.ex9.ent},${d.ex9.d}${d.ex9.c} &lt; … &lt; ${d.ex9.ent},${d.ex9.d}${d.ex9.c+1}.</li>
-        <li>Mon écriture décimale contient le chiffre ${d.ex9.ch}.</li>
-      </ul>
-      <div class="q-title"><span>Qui suis-je ? Expliquer.</span><span class="pts-label">(1 pt)</span></div>
-      <div class="inline-item">Réponse : <input type="text" class="inp-md" id="ex9-ans"></div>
-      <textarea class="work-area" id="work-ex9" placeholder="Explique ton raisonnement..."></textarea>
-    </div>
-    ${exoFooterHtml(9)}
-  </div>`;
-
-  // EX 10
-  html += `<div class="exo-page ${state.currentPage===10?'active':''}" id="page-10">
-    ${exoHeaderHtml(EXO_META[9])}
-    <p style="margin-bottom:14px;">Lina a <b>${d.ex10.total} €</b>. Elle dépense ${frac(d.ex10.n, d.ex10.d)} de cette somme pour acheter un livre, puis <b>${d.ex10.pct} %</b> des ${d.ex10.total} € pour acheter des stylos.</p>
-    <div class="q-block">
-      <div class="q-title"><span>1) Quel est le prix du livre ?</span><span class="pts-label">(1 pt)</span></div>
-      <div class="inline-item"><input type="text" class="inp-sm" id="ex10-1"> €</div>
-      <textarea class="work-area" id="work-ex10-1" placeholder="Écris ton calcul..."></textarea>
-    </div>
-    <div class="q-block">
-      <div class="q-title"><span>2) Quel est le prix des stylos ?</span><span class="pts-label">(1 pt)</span></div>
-      <div class="inline-item"><input type="text" class="inp-sm" id="ex10-2"> €</div>
-      <textarea class="work-area" id="work-ex10-2" placeholder="Écris ton calcul..."></textarea>
-    </div>
-    <div class="q-block">
-      <div class="q-title"><span>3) Combien d’argent reste-t-il à Lina ?</span><span class="pts-label">(1 pt)</span></div>
-      <div class="inline-item"><input type="text" class="inp-sm" id="ex10-3"> €</div>
-      <textarea class="work-area" id="work-ex10-3" placeholder="Écris ton calcul..."></textarea>
-    </div>
-    ${exoFooterHtml(10)}
-  </div>`;
-
-  // EX 11
-  html += `<div class="exo-page ${state.currentPage===11?'active':''}" id="page-11">
-    ${exoHeaderHtml(EXO_META[10])}
-    <div class="q-block">
-      <div class="q-title"><span>Encadrer chacun des nombres suivants entre deux nombres entiers <b>consécutifs</b>.</span><span class="pts-label">(1 pt)</span></div>
-      <div class="inline-grid">
-        ${d.ex11.map((item,i) => `<div class="inline-item"><b>${'abcd'[i]})</b> <input type="text" class="inp-sm" id="ex11-${i}-l" placeholder="...."> &lt; ${item.html} &lt; <input type="text" class="inp-sm" id="ex11-${i}-r" placeholder="...."></div>`).join('')}
-      </div>
-    </div>
-    ${exoFooterHtml(11)}
-  </div>`;
-
-  // PAGE BILAN (id=12)
-  html += `<div class="exo-page ${state.currentPage===12?'active':''}" id="page-12">
-    <div class="exo-header">
-      <div class="exo-title">Bilan du contrôle, temps passé et traçabilité</div>
-    </div>
-    <div id="bilan-content"></div>
-    <div class="page-nav">
-      <button class="btn btn-outline" onclick="goPage(11)">← Exercice 11</button>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-        <button class="btn btn-primary" id="btn-send-copy" onclick="envoyerResultats()">📤 Envoyer ma copie</button>
-        <button class="btn btn-success" onclick="exportCSV()">📥 Exporter (CSV / Excel)</button>
-        <button class="btn btn-outline" onclick="exportJSON()" title="Télécharger une copie complète de secours au format JSON">💾 Copie de secours (.json)</button>
-        <button class="btn btn-light" onclick="window.print()" style="border:1px solid var(--border);">🖨️ PDF / Imprimer</button>
-      </div>
-    </div>
-    <div id="send-status" class="send-status-box"></div>
-  </div>`;
-
-  cont.innerHTML = html;
+  html += `<div class="exo-page ${state.currentPage===6?'active':''}" id="page-6">${exoHeaderHtml(EXO_META[5])}<p style="font-size:0.86rem;color:var(--muted);margin-bottom:10px;">Glisse-dépose chaque étiquette dans les cases (ou clique sur une étiquette puis sur une case).</p><div class="q-block"><div class="q-title"><span>1) Ranger les nombres suivants dans l’ordre <b>décroissant</b>.</span><span class="pts-label">(1 pt)</span></div><div class="dnd-pool" id="pool-desc" ondragover="allowDrop(event)" ondrop="dropToPool(event,'pool-desc')">${descTiles.map(t => `<div class="dnd-tile" draggable="true" id="${t.id}" data-val="${t.val}" data-group="desc" ondragstart="dragStart(event)" onclick="tileClick(event)">${t.html}</div>`).join('')}</div><div class="dnd-row">${d.ex6.desc.map((_,i) => `<div class="dnd-slot" data-group="desc" data-idx="${i}" ondragover="allowDrop(event)" ondrop="dropToSlot(event)" onclick="slotClick(event)"></div>${i < d.ex6.desc.length-1 ? '<span class="dnd-op">&gt;</span>' : ''}`).join('')}</div></div><div class="q-block"><div class="q-title"><span>2) Ranger les nombres suivants dans l’ordre <b>croissant</b>.</span><span class="pts-label">(1 pt)</span></div><div class="dnd-pool" id="pool-asc" ondragover="allowDrop(event)" ondrop="dropToPool(event,'pool-asc')">${ascTiles.map(t => `<div class="dnd-tile" draggable="true" id="${t.id}" data-val="${t.val}" data-group="asc" ondragstart="dragStart(event)" onclick="tileClick(event)">${t.html}</div>`).join('')}</div><div class="dnd-row">${d.ex6.asc.map((_,i) => `<div class="dnd-slot" data-group="asc" data-idx="${i}" ondragover="allowDrop(event)" ondrop="dropToSlot(event)" onclick="slotClick(event)"></div>${i < d.ex6.asc.length-1 ? '<span class="dnd-op">&lt;</span>' : ''}`).join('')}</div></div>${exoFooterHtml(6)}</div>`;
+  html += `<div class="exo-page ${state.currentPage===7?'active':''}" id="page-7">${exoHeaderHtml(EXO_META[6])}<div class="q-block"><div class="q-title"><span>1) Encadrer chaque nombre à l’<b>unité</b>.</span><span class="pts-label">(1 pt)</span></div><div class="inline-grid">${d.ex7.u.map((item,i) => `<div class="inline-item"><b>${'abcd'[i]})</b> <input type="text" class="inp-sm" id="ex7-u-${i}-l" placeholder="...."> &lt; ${item.html} &lt; <input type="text" class="inp-sm" id="ex7-u-${i}-r" placeholder="...."></div>`).join('')}</div></div><div class="q-block"><div class="q-title"><span>2) Encadrer chaque nombre au <b>dixième</b>.</span><span class="pts-label">(0,5 pt)</span></div><div class="inline-grid">${d.ex7.d.map((item,i) => `<div class="inline-item"><b>${'ab'[i]})</b> <input type="text" class="inp-sm" id="ex7-d-${i}-l" placeholder="...."> &lt; ${item.html} &lt; <input type="text" class="inp-sm" id="ex7-d-${i}-r" placeholder="...."></div>`).join('')}</div></div>${exoFooterHtml(7)}</div>`;
+  html += `<div class="exo-page ${state.currentPage===8?'active':''}" id="page-8">${exoHeaderHtml(EXO_META[7])}<div class="q-block"><div class="q-title"><span>1) Intercaler un nombre <b>décimal</b> entre les deux nombres.</span><span class="pts-label">(1 pt)</span></div><div class="inline-grid"><div class="inline-item"><b>a)</b> ${d.ex8.a.lHtml} &lt; <input type="text" class="inp-sm" id="ex8-a"> &lt; ${d.ex8.a.rHtml}</div><div class="inline-item"><b>b)</b> ${d.ex8.b.lHtml} &lt; <input type="text" class="inp-sm" id="ex8-b"> &lt; ${d.ex8.b.rHtml}</div><div class="inline-item"><b>c)</b> ${d.ex8.c.lHtml} &lt; <input type="text" class="inp-sm" id="ex8-c"> &lt; ${d.ex8.c.rHtml}</div><div class="inline-item"><b>d)</b> ${d.ex8.d.lHtml} &lt; <input type="text" class="inp-sm" id="ex8-d"> &lt; ${d.ex8.d.rHtml}</div></div></div><div class="q-block"><div class="q-title"><span>2) Vrai ou faux ? Justifier : « On ne peut pas intercaler de nombre entre 3,999 et 4. »</span><span class="pts-label">(0,5 pt)</span></div><div class="inline-item"><select id="ex8-vf"><option value="">Choisir...</option><option value="vrai">Vrai</option><option value="faux">Faux</option></select></div><textarea class="work-area" id="work-ex8-2" placeholder="Justifie ta réponse avec un exemple..."></textarea></div>${exoFooterHtml(8)}</div>`;
+  html += `<div class="exo-page ${state.currentPage===9?'active':''}" id="page-9">${exoHeaderHtml(EXO_META[8])}<div class="q-block"><p>Je suis un nombre décimal à 5 chiffres, compris entre ${d.ex9.ent} et ${d.ex9.ent+1}.</p><ul style="margin:8px 0 12px 22px;"><li>Mon encadrement au dixième est : ${d.ex9.ent},${d.ex9.d} &lt; … &lt; ${d.ex9.ent},${d.ex9.d+1}.</li><li>Mon encadrement au centième est : ${d.ex9.ent},${d.ex9.d}${d.ex9.c} &lt; … &lt; ${d.ex9.ent},${d.ex9.d}${d.ex9.c+1}.</li><li>Mon écriture décimale contient le chiffre ${d.ex9.ch}.</li></ul><div class="q-title"><span>Qui suis-je ? Expliquer.</span><span class="pts-label">(1 pt)</span></div><div class="inline-item">Réponse : <input type="text" class="inp-md" id="ex9-ans"></div><textarea class="work-area" id="work-ex9" placeholder="Explique ton raisonnement..."></textarea></div>${exoFooterHtml(9)}</div>`;
+  html += `<div class="exo-page ${state.currentPage===10?'active':''}" id="page-10">${exoHeaderHtml(EXO_META[9])}<p style="margin-bottom:14px;">Lina a <b>${d.ex10.total} €</b>. Elle dépense ${frac(d.ex10.n, d.ex10.d)} de cette somme pour acheter un livre, puis <b>${d.ex10.pct} %</b> des ${d.ex10.total} € pour acheter des stylos.</p><div class="q-block"><div class="q-title"><span>1) Quel est le prix du livre ?</span><span class="pts-label">(1 pt)</span></div><div class="inline-item"><input type="text" class="inp-sm" id="ex10-1"> €</div><textarea class="work-area" id="work-ex10-1" placeholder="Écris ton calcul..."></textarea></div><div class="q-block"><div class="q-title"><span>2) Quel est le prix des stylos ?</span><span class="pts-label">(1 pt)</span></div><div class="inline-item"><input type="text" class="inp-sm" id="ex10-2"> €</div><textarea class="work-area" id="work-ex10-2" placeholder="Écris ton calcul..."></textarea></div><div class="q-block"><div class="q-title"><span>3) Combien d’argent reste-t-il à Lina ?</span><span class="pts-label">(1 pt)</span></div><div class="inline-item"><input type="text" class="inp-sm" id="ex10-3"> €</div><textarea class="work-area" id="work-ex10-3" placeholder="Écris ton calcul..."></textarea></div>${exoFooterHtml(10)}</div>`;
+  html += `<div class="exo-page ${state.currentPage===11?'active':''}" id="page-11">${exoHeaderHtml(EXO_META[10])}<div class="q-block"><div class="q-title"><span>Encadrer chacun des nombres suivants entre deux nombres entiers <b>consécutifs</b>.</span><span class="pts-label">(1 pt)</span></div><div class="inline-grid">${d.ex11.map((item,i) => `<div class="inline-item"><b>${'abcd'[i]})</b> <input type="text" class="inp-sm" id="ex11-${i}-l" placeholder="...."> &lt; ${item.html} &lt; <input type="text" class="inp-sm" id="ex11-${i}-r" placeholder="...."></div>`).join('')}</div></div>${exoFooterHtml(11)}</div>`;
+  html += `<div class="exo-page ${state.currentPage===12?'active':''}" id="page-12"><div class="exo-header"><div class="exo-title">Bilan du contrôle, temps passé et traçabilité</div></div><div id="bilan-content"></div><div class="page-nav"><button class="btn btn-outline" onclick="goPage(11)">← Exercice 11</button><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;"><button class="btn btn-primary" id="btn-send-copy" onclick="envoyerResultats()">📤 Envoyer ma copie</button><button class="btn btn-success" onclick="exportCSV()">📥 Exporter (CSV / Excel)</button><button class="btn btn-outline" onclick="exportJSON()">💾 Copie de secours (.json)</button><button class="btn btn-light" onclick="window.print()" style="border:1px solid var(--border);">🖨️ PDF / Imprimer</button></div></div><div id="send-status" class="send-status-box"></div></div>`;
+  document.getElementById('exo-container').innerHTML = html;
 }
 
-// ================= DRAG & DROP (EX 6) =================
 function allowDrop(e) { e.preventDefault(); if (e.currentTarget.classList) e.currentTarget.classList.add('over'); }
-function dragStart(e) { e.dataTransfer.setData('text/plain', e.target.id); }
+function dragStart(e) {
+  const grp = e.target.dataset.group;
+  if (state.submitted || (grp === 'desc' && state.lockedExos[6]) || (grp === 'asc' && state.lockedExos[6])) { e.preventDefault(); return; }
+  e.dataTransfer.setData('text/plain', e.target.id);
+}
 function dropToSlot(e) {
-  e.preventDefault();
-  e.currentTarget.classList.remove('over');
-  const id = e.dataTransfer.getData('text/plain');
-  const tile = document.getElementById(id);
+  e.preventDefault(); e.currentTarget.classList.remove('over');
+  const tile = document.getElementById(e.dataTransfer.getData('text/plain'));
   if (!tile || tile.dataset.group !== e.currentTarget.dataset.group) return;
-  if (e.currentTarget.firstChild) {
-    document.getElementById('pool-' + tile.dataset.group).appendChild(e.currentTarget.firstChild);
-  }
+  if (e.currentTarget.firstChild) document.getElementById('pool-' + tile.dataset.group).appendChild(e.currentTarget.firstChild);
   e.currentTarget.appendChild(tile);
 }
 function dropToPool(e, poolId) {
   e.preventDefault();
-  const id = e.dataTransfer.getData('text/plain');
-  const tile = document.getElementById(id);
+  const tile = document.getElementById(e.dataTransfer.getData('text/plain'));
   if (!tile || 'pool-' + tile.dataset.group !== poolId) return;
   document.getElementById(poolId).appendChild(tile);
 }
 function tileClick(e) {
+  if (state.submitted || state.lockedExos[6]) return;
   const tile = e.currentTarget;
-  if (state.dndSelected === tile.id) {
-    tile.classList.remove('selected');
-    state.dndSelected = null;
-    return;
-  }
+  if (state.dndSelected === tile.id) { tile.classList.remove('selected'); state.dndSelected = null; return; }
   document.querySelectorAll('.dnd-tile').forEach(t => t.classList.remove('selected'));
-  tile.classList.add('selected');
-  state.dndSelected = tile.id;
+  tile.classList.add('selected'); state.dndSelected = tile.id;
 }
 function slotClick(e) {
-  if (!state.dndSelected) return;
+  if (state.submitted || state.lockedExos[6] || !state.dndSelected) return;
   const tile = document.getElementById(state.dndSelected);
   if (!tile || tile.dataset.group !== e.currentTarget.dataset.group) return;
-  if (e.currentTarget.firstChild) {
-    document.getElementById('pool-' + tile.dataset.group).appendChild(e.currentTarget.firstChild);
-  }
-  e.currentTarget.appendChild(tile);
-  tile.classList.remove('selected');
-  state.dndSelected = null;
+  if (e.currentTarget.firstChild) document.getElementById('pool-' + tile.dataset.group).appendChild(e.currentTarget.firstChild);
+  e.currentTarget.appendChild(tile); tile.classList.remove('selected'); state.dndSelected = null;
 }
 
-// ================= VÉRIFICATION & CORRECTIONS DÉTAILLÉES =================
-function setFeedback(id, score, maxPts, msg, corrHtml, silent = false) {
-  if (!silent) {
-    state.attempts[id] = (state.attempts[id] || 0) + 1;
+function applyExerciseLockUI(id, reason = 'correction') {
+  const page = document.getElementById(`page-${id}`);
+  if (page) {
+    page.classList.add('is-locked');
+    page.querySelectorAll('input, textarea, select').forEach(el => { el.disabled = true; });
+    page.querySelectorAll('.dnd-tile').forEach(tile => { tile.setAttribute('draggable', 'false'); });
   }
+  const checkBtn = document.getElementById(`btn-check-${id}`);
+  if (checkBtn) checkBtn.disabled = true;
+  const badge = document.getElementById(`locked-badge-${id}`);
+  if (badge) { badge.textContent = state.submitted ? '🔒 Copie envoyée (verrouillé)' : '🔒 Correction consultée (verrouillé)'; badge.classList.add('show'); }
+  const warn = document.getElementById(`corr-warn-${id}`);
+  if (warn) warn.textContent = state.submitted ? '🔒 Copie envoyée : cet exercice est définitivement verrouillé.' : '🔒 Correction détaillée affichée : vous ne pouvez plus répondre ni vérifier cet exercice.';
+}
+
+function lockExercise(id, reason = 'correction') { state.lockedExos[id] = true; applyExerciseLockUI(id, reason); }
+
+function lockAllCopy() {
+  state.submitted = true;
+  EXO_META.forEach(ex => { state.lockedExos[ex.id] = true; applyExerciseLockUI(ex.id, 'submitted'); });
+  const banner = document.getElementById('submitted-banner');
+  if (banner) banner.classList.add('show');
+  ['st-nom', 'st-prenom', 'st-classe', 'st-date'].forEach(id => { const el = document.getElementById(id); if (el) el.disabled = true; });
+  const regenBtn = document.querySelector('button[onclick="regenerateAll()"]');
+  if (regenBtn) regenBtn.disabled = true;
+}
+
+function setFeedback(id, score, maxPts, msg, corrHtml, silent = false) {
+  if (!silent) state.attempts[id] = (state.attempts[id] || 0) + 1;
   state.scores[id] = score;
-  updateGlobalScore();
-  renderTabs();
+  updateGlobalScore(); renderTabs();
   const fb = document.getElementById(`fb-${id}`);
   if (fb) {
     fb.className = 'feedback show ' + (score >= maxPts ? 'ok' : (score > 0 ? 'warn' : 'err'));
-    fb.innerHTML = `<strong>Score : ${fmtFR(score)} / ${fmtFR(maxPts)}</strong> — ${msg}`;
+    const essaiTxt = !silent ? ` (essai ${state.attempts[id]}/2)` : '';
+    fb.innerHTML = `<strong>Score : ${fmtFR(score)} / ${fmtFR(maxPts)}</strong>${essaiTxt} — ${msg}`;
   }
   const corr = document.getElementById(`corr-${id}`);
   if (corr) {
     corr.innerHTML = `<strong>Correction détaillée :</strong><br>${corrHtml}`;
-    if (!silent && state.attempts[id] >= 2) corr.classList.add('show');
+    if (!silent && state.attempts[id] >= 2) { corr.classList.add('show'); state.correctionViewed[id] = true; lockExercise(id, 'correction'); }
   }
+}
+
+function openCorrection(id) {
+  if (state.submitted) { toggleCorrection(id); return; }
+  if (!state.correctionViewed[id]) {
+    if (!confirm("Attention : si vous consultez la correction détaillée, vous ne pourrez plus répondre ni vérifier cet exercice.\n\nVoulez-vous vraiment afficher la correction détaillée ?")) return;
+  }
+  const corr = document.getElementById(`corr-${id}`);
+  if (corr && !corr.innerHTML) checkExo(id, true);
+  if (corr) corr.classList.add('show');
+  state.correctionViewed[id] = true; lockExercise(id, 'correction');
 }
 
 function toggleCorrection(id) {
   const corr = document.getElementById(`corr-${id}`);
-  if (!corr.innerHTML) checkExo(id);
-  corr.classList.toggle('show');
+  if (!corr) return;
+  if (!corr.innerHTML) checkExo(id, true);
+  corr.classList.add('show');
 }
 
 function updateGlobalScore() {
@@ -1457,227 +817,79 @@ function updateGlobalScore() {
 }
 
 function ensureAllExercisesScored() {
-  EXO_META.forEach(ex => {
-    if (state.scores[ex.id] === undefined) {
-      checkExo(ex.id, true);
-    }
-  });
+  EXO_META.forEach(ex => { if (state.scores[ex.id] === undefined) checkExo(ex.id, true); });
 }
+
+function val(id) { const el = document.getElementById(id); return el ? el.value : ''; }
 
 function checkExo(id, silent = false) {
+  if (!silent && (state.lockedExos[id] || state.submitted)) return;
   const d = state.data;
   if (id === 1) {
-    const qa = d.ex1.a.total / d.ex1.a.d, aa = qa * d.ex1.a.n;
-    const qb = d.ex1.b.total / d.ex1.b.d, ab = qb * d.ex1.b.n;
-    const qc = d.ex1.c.total / d.ex1.c.d, ac = qc * d.ex1.c.n;
-    const qp = d.ex1.pb.total / d.ex1.pb.d, ap = qp * d.ex1.pb.n;
+    const qa = d.ex1.a.total / d.ex1.a.d, aa = qa * d.ex1.a.n, qb = d.ex1.b.total / d.ex1.b.d, ab = qb * d.ex1.b.n, qc = d.ex1.c.total / d.ex1.c.d, ac = qc * d.ex1.c.n, qp = d.ex1.pb.total / d.ex1.pb.d, ap = qp * d.ex1.pb.n;
+    let pts = (parseFR(val('ex1-a'))===aa?0.33:0) + (parseFR(val('ex1-b'))===ab?0.33:0) + (parseFR(val('ex1-c'))===ac?0.34:0) + (parseFR(val('ex1-pb'))===ap?1:0);
+    setFeedback(1, Math.round(pts*10)/10, 2, pts>=2?"Parfait !":"Vérifie tes divisions.", `<ul><li>a) ${aa}</li><li>b) ${ab}</li><li>c) ${ac}</li><li>2) ${ap}</li></ul>`, silent);
+  } else if (id === 2) {
+    const aa = d.ex2.p50*0.5, ab = d.ex2.p25*0.25, ac = d.ex2.p20*0.2, ad = d.ex2.p75*0.75;
+    const pts = (parseFR(val('ex2-a'))===aa?0.5:0)+(parseFR(val('ex2-b'))===ab?0.5:0)+(parseFR(val('ex2-c'))===ac?0.5:0)+(parseFR(val('ex2-d'))===ad?0.5:0);
+    setFeedback(2, pts, 2, pts===2?"Excellent !":"Vérifie tes pourcentages.", `<ul><li>a) ${aa}</li><li>b) ${ab}</li><li>c) ${ac}</li><li>d) ${ad}</li></ul>`, silent);
+  } else if (id === 3) {
     let pts = 0;
-    if (parseFR(val('ex1-a')) === aa) pts += 0.33;
-    if (parseFR(val('ex1-b')) === ab) pts += 0.33;
-    if (parseFR(val('ex1-c')) === ac) pts += 0.34;
-    if (parseFR(val('ex1-pb')) === ap) pts += 1;
-    pts = Math.round(pts*10)/10;
-    const corr = `<ul>
-      <li><b>1) a)</b> ${frac(d.ex1.a.n, d.ex1.a.d)} de ${d.ex1.a.total} = (${d.ex1.a.total} ÷ ${d.ex1.a.d}) × ${d.ex1.a.n} = ${qa} × ${d.ex1.a.n} = <b>${aa}</b></li>
-      <li><b>b)</b> ${frac(d.ex1.b.n, d.ex1.b.d)} de ${d.ex1.b.total} = (${d.ex1.b.total} ÷ ${d.ex1.b.d}) × ${d.ex1.b.n} = ${qb} × ${d.ex1.b.n} = <b>${ab}</b></li>
-      <li><b>c)</b> ${frac(d.ex1.c.n, d.ex1.c.d)} de ${d.ex1.c.total} = (${d.ex1.c.total} ÷ ${d.ex1.c.d}) × ${d.ex1.c.n} = ${qc} × ${d.ex1.c.n} = <b>${ac}</b></li>
-      <li><b>2)</b> ${frac(d.ex1.pb.n, d.ex1.pb.d)} de ${d.ex1.pb.total} = (${d.ex1.pb.total} ÷ ${d.ex1.pb.d}) × ${d.ex1.pb.n} = ${qp} × ${d.ex1.pb.n} = <b>${ap}</b>. Donc <b>${ap} élèves</b> viennent à vélo.</li>
-    </ul>`;
-    setFeedback(1, pts, 2, pts === 2 ? "Parfait !" : "Vérifie bien tes divisions avant de multiplier.", corr, silent);
-  }
-  else if (id === 2) {
-    const aa = d.ex2.p50 * 0.5, ab = d.ex2.p25 * 0.25, ac = d.ex2.p20 * 0.2, ad = d.ex2.p75 * 0.75;
+    const an = parseFR(val('ex3-an')), ad = parseFR(val('ex3-ad')), bn = parseFR(val('ex3-bn')), bd = parseFR(val('ex3-bd'));
+    if (!isNaN(an)&&!isNaN(ad)&&ad!==0&&Math.abs(an/ad-d.ex3.aPos/d.ex3.sub)<1e-6) pts+=0.5;
+    if (!isNaN(bn)&&!isNaN(bd)&&bd!==0&&Math.abs(bn/bd-d.ex3.bPos/d.ex3.sub)<1e-6) pts+=0.5;
+    if (state.mPlaced!==null&&Math.abs(state.mPlaced-d.ex3.mVal)<1e-4) pts+=0.5;
+    if (parseFR(val('ex3-enc1'))===d.ex3.d1&&parseFR(val('ex3-enc2'))===d.ex3.d2) pts+=0.5;
+    setFeedback(3, pts, 2, pts===2?"Très bien !":"Vérifie les graduations.", `<ul><li>A(${d.ex3.aPos}/${d.ex3.sub}), B(${d.ex3.bPos}/${d.ex3.sub}), M=${fmtFR(d.ex3.mVal,2)}</li></ul>`, silent);
+  } else if (id === 4) {
+    let pts = (parseFR(val('ex4-c'))===d.ex4.centieme?0.25:0)+(parseFR(val('ex4-d'))===d.ex4.nbDix?0.25:0)+(parseFR(val('ex4-let'))===d.ex4.lettresAns?0.5:0)+((parseFR(val('ex4-f1e'))===d.ex4.f1Ent&&parseFR(val('ex4-f1n'))===d.ex4.f1Rem)?0.5:0)+(parseFR(val('ex4-f2n'))===d.ex4.f2Ans?0.5:0);
+    setFeedback(4, pts, 2, pts===2?"Bravo !":"Vérifie les rangs décimaux.", `<ul><li>${d.ex4.centieme} ; ${d.ex4.nbDix} ; ${fmtFR(d.ex4.lettresAns)}</li></ul>`, silent);
+  } else if (id === 5) {
     let pts = 0;
-    if (parseFR(val('ex2-a')) === aa) pts += 0.5;
-    if (parseFR(val('ex2-b')) === ab) pts += 0.5;
-    if (parseFR(val('ex2-c')) === ac) pts += 0.5;
-    if (parseFR(val('ex2-d')) === ad) pts += 0.5;
-    const corr = `<ul>
-      <li><b>a)</b> 50 % de ${d.ex2.p50} = la moitié de ${d.ex2.p50} = ${d.ex2.p50} ÷ 2 = <b>${aa}</b></li>
-      <li><b>b)</b> 25 % de ${d.ex2.p25} = le quart de ${d.ex2.p25} = ${d.ex2.p25} ÷ 4 = <b>${ab}</b></li>
-      <li><b>c)</b> 20 % de ${d.ex2.p20} = le cinquième de ${d.ex2.p20} = ${d.ex2.p20} ÷ 5 = <b>${ac}</b></li>
-      <li><b>d)</b> 75 % de ${d.ex2.p75} = les trois quarts de ${d.ex2.p75} = (${d.ex2.p75} ÷ 4) × 3 = ${d.ex2.p75/4} × 3 = <b>${ad}</b></li>
-    </ul>`;
-    setFeedback(2, pts, 2, pts === 2 ? "Excellent !" : "Pense aux fractions simples : 50 % = la moitié, 25 % = le quart, 20 % = le cinquième, 75 % = les trois quarts.", corr, silent);
-  }
-  else if (id === 3) {
-    let pts = 0;
-    const an = parseFR(val('ex3-an')), ad = parseFR(val('ex3-ad'));
-    const bn = parseFR(val('ex3-bn')), bd = parseFR(val('ex3-bd'));
-    if (!isNaN(an) && !isNaN(ad) && ad !== 0 && Math.abs(an/ad - d.ex3.aPos/d.ex3.sub) < 1e-6) pts += 0.5;
-    if (!isNaN(bn) && !isNaN(bd) && bd !== 0 && Math.abs(bn/bd - d.ex3.bPos/d.ex3.sub) < 1e-6) pts += 0.5;
-    if (state.mPlaced !== null && Math.abs(state.mPlaced - d.ex3.mVal) < 1e-4) pts += 0.5;
-    if (parseFR(val('ex3-enc1')) === d.ex3.d1 && parseFR(val('ex3-enc2')) === d.ex3.d2) pts += 0.5;
-    const corr = `<ul>
-      <li><b>1)</b> Chaque unité est partagée en ${d.ex3.sub} parts égales. Le point A est sur la ${d.ex3.aPos}<sup>e</sup> graduation donc <b>A(${frac(d.ex3.aPos, d.ex3.sub)})</b>. Le point B est sur la ${d.ex3.bPos}<sup>e</sup> graduation donc <b>B(${frac(d.ex3.bPos, d.ex3.sub)})</b>.</li>
-      <li><b>2)</b> Entre ${fmtFR(d.ex3.d1,1)} et ${fmtFR(d.ex3.d2,1)}, il y a 10 graduations (chaque graduation vaut 0,01). Le point M se place donc à <b>${fmtFR(d.ex3.mVal,2)}</b>.</li>
-      <li><b>3)</b> L’encadrement au dixième de ${fmtFR(d.ex3.mVal,2)} est : <b>${fmtFR(d.ex3.d1,1)} &lt; ${fmtFR(d.ex3.mVal,2)} &lt; ${fmtFR(d.ex3.d2,1)}</b>.</li>
-    </ul>`;
-    setFeedback(3, pts, 2, pts === 2 ? "Très bien !" : "Compte bien le nombre de parts entre deux entiers pour le dénominateur.", corr, silent);
-  }
-  else if (id === 4) {
-    let pts = 0;
-    if (parseFR(val('ex4-c')) === d.ex4.centieme) pts += 0.25;
-    if (parseFR(val('ex4-d')) === d.ex4.nbDix) pts += 0.25;
-    if (parseFR(val('ex4-let')) === d.ex4.lettresAns) pts += 0.5;
-    if (parseFR(val('ex4-f1e')) === d.ex4.f1Ent && parseFR(val('ex4-f1n')) === d.ex4.f1Rem) pts += 0.5;
-    if (parseFR(val('ex4-f2n')) === d.ex4.f2Ans) pts += 0.5;
-    const corr = `<ul>
-      <li><b>1)</b> Dans <b>${d.ex4.num}</b> : le 2<sup>e</sup> chiffre après la virgule est le chiffre des centièmes (<b>${d.ex4.centieme}</b>). Le <b>nombre</b> de dixièmes est le nombre total de paquets de 0,1 contenus dans ${d.ex4.num}, soit <b>${d.ex4.nbDix}</b>.</li>
-      <li><b>2)</b> « ${d.ex4.lettres} » = 600 + ${frac(106,1000)} = <b>${fmtFR(d.ex4.lettresAns)}</b>.</li>
-      <li><b>3) a)</b> ${frac(d.ex4.f1Num,100)} = ${frac(d.ex4.f1Ent*100,100)} + ${frac(d.ex4.f1Rem,100)} = <b>${d.ex4.f1Ent} + ${frac(d.ex4.f1Rem,100)}</b>.</li>
-      <li><b>b)</b> ${d.ex4.f2Ent} + ${frac(d.ex4.f2Num,10)} = ${frac(d.ex4.f2Ent*10,10)} + ${frac(d.ex4.f2Num,10)} = <b>${frac(d.ex4.f2Ans,10)}</b>.</li>
-    </ul>`;
-    setFeedback(4, pts, 2, pts === 2 ? "Bravo !" : "Attention à la différence entre « chiffre des dixièmes » et « nombre de dixièmes ».", corr, silent);
-  }
-  else if (id === 5) {
-    let pts = 0;
-    d.ex5.pairs.forEach((p,i) => {
-      const expected = p.lVal < p.rVal ? '<' : (p.lVal > p.rVal ? '>' : '=');
-      if (val('ex5-'+i) === expected) pts += 0.25;
-    });
-    const jExp = d.ex5.jLeft.val < d.ex5.jRight.val ? '<' : '>';
-    if (val('ex5-j') === jExp) pts += 0.5;
-    const corr = `<ul>
-      ${d.ex5.pairs.map((p,i) => {
-        const s = p.lVal < p.rVal ? '&lt;' : (p.lVal > p.rVal ? '&gt;' : '=');
-        return `<li><b>${'abcdef'[i]})</b> ${p.lHtml} (<b>${fmtFR(p.lVal)}</b>) <b>${s}</b> ${p.rHtml} (<b>${fmtFR(p.rVal)}</b>)</li>`;
-      }).join('')}
-      <li><b>2)</b> ${d.ex5.jLeft.ent} + ${frac(d.ex5.jLeft.num, d.ex5.jLeft.den)} = ${d.ex5.jLeft.ent} + 0,3 = <b>7,3</b> et ${d.ex5.jRight.ent} + ${frac(d.ex5.jRight.num, d.ex5.jRight.den)} = ${d.ex5.jRight.ent} + 2,38 = <b>9,38</b>. Comme 7,3 &lt; 9,38, le signe est <b>&lt;</b>.</li>
-    </ul>`;
-    setFeedback(5, pts, 2, pts === 2 ? "Parfait !" : "Compare d’abord les parties entières, puis les dixièmes, centièmes, millièmes.", corr, silent);
-  }
-  else if (id === 6) {
-    const checkOrder = (group, dir) => {
-      const slots = document.querySelectorAll(`.dnd-slot[data-group="${group}"]`);
+    d.ex5.pairs.forEach((p,i) => { const s = p.lVal<p.rVal?'<':(p.lVal>p.rVal?'>':'='); if (val('ex5-'+i)===s) pts+=0.25; });
+    if (val('ex5-j') === (d.ex5.jLeft.val<d.ex5.jRight.val?'<':'>')) pts+=0.5;
+    setFeedback(5, pts, 2, pts===2?"Parfait !":"Compare partie entière puis décimales.", `<ul><li>7,3 &lt; 9,38</li></ul>`, silent);
+  } else if (id === 6) {
+    const ok = (grp, dir) => {
+      const slots = document.querySelectorAll(`.dnd-slot[data-group="${grp}"]`);
       const vals = [];
-      for (const s of slots) {
-        if (!s.firstChild) return false;
-        vals.push(Number(s.firstChild.dataset.val));
-      }
-      for (let i = 0; i < vals.length - 1; i++) {
-        if (dir === 'desc' && !(vals[i] >= vals[i+1])) return false;
-        if (dir === 'asc' && !(vals[i] <= vals[i+1])) return false;
-      }
+      for (const s of slots) { if (!s.firstChild) return false; vals.push(Number(s.firstChild.dataset.val)); }
+      for (let i=0;i<vals.length-1;i++) if (dir==='desc' ? !(vals[i]>=vals[i+1]) : !(vals[i]<=vals[i+1])) return false;
       return true;
     };
+    const pts = (ok('desc','desc')?1:0)+(ok('asc','asc')?1:0);
+    setFeedback(6, pts, 2, pts===2?"Classements parfaits !":"Vérifie l'ordre des étiquettes.", `<ul><li>Décroissant puis croissant</li></ul>`, silent);
+  } else if (id === 7) {
     let pts = 0;
-    if (checkOrder('desc', 'desc')) pts += 1;
-    if (checkOrder('asc', 'asc')) pts += 1;
-    const descSorted = [...d.ex6.desc].sort((a,b) => b.val - a.val);
-    const ascSorted = [...d.ex6.asc].sort((a,b) => a.val - b.val);
-    const corr = `<ul>
-      <li><b>1) Ordre décroissant</b> (du plus grand au plus petit) :<br>${descSorted.map(x => `${x.html}`).join(' &gt; ')}</li>
-      <li><b>2) Ordre croissant</b> (du plus petit au plus grand) :<br>On convertit d’abord les fractions en écriture décimale :<br>${ascSorted.map(x => `${x.html} (= ${fmtFR(x.val)})`).join(' &lt; ')}</li>
-    </ul>`;
-    setFeedback(6, pts, 2, pts === 2 ? "Classements parfaits !" : "Vérifie que toutes les étiquettes sont placées et convertis les fractions en décimaux.", corr, silent);
-  }
-  else if (id === 7) {
+    d.ex7.u.forEach((it,i) => { const fl = Math.floor(it.val); if (parseFR(val(`ex7-u-${i}-l`))===fl&&parseFR(val(`ex7-u-${i}-r`))===fl+1) pts+=0.25; });
+    d.ex7.d.forEach((it,i) => { const fl = Math.floor(it.val*10)/10, cl = Math.round((fl+0.1)*10)/10; if (Math.abs(parseFR(val(`ex7-d-${i}-l`))-fl)<1e-6&&Math.abs(parseFR(val(`ex7-d-${i}-r`))-cl)<1e-6) pts+=0.25; });
+    setFeedback(7, pts, 1.5, pts===1.5?"Excellent !":"Vérifie les bornes.", `<ul><li>Encadrements à l'unité et au dixième</li></ul>`, silent);
+  } else if (id === 8) {
     let pts = 0;
-    d.ex7.u.forEach((it,i) => {
-      const fl = Math.floor(it.val);
-      if (parseFR(val(`ex7-u-${i}-l`)) === fl && parseFR(val(`ex7-u-${i}-r`)) === fl + 1) pts += 0.25;
-    });
-    d.ex7.d.forEach((it,i) => {
-      const fl = Math.floor(it.val * 10) / 10;
-      const cl = Math.round((fl + 0.1) * 10) / 10;
-      if (Math.abs(parseFR(val(`ex7-d-${i}-l`)) - fl) < 1e-6 && Math.abs(parseFR(val(`ex7-d-${i}-r`)) - cl) < 1e-6) pts += 0.25;
-    });
-    const corr = `<ul>
-      <li><b>1) À l’unité</b> (écart de 1 entre les deux entiers consécutifs) :<br>
-      ${d.ex7.u.map((it,i) => `${'abcd'[i]}) <b>${Math.floor(it.val)}</b> &lt; ${it.html} (= ${fmtFR(it.val)}) &lt; <b>${Math.floor(it.val)+1}</b>`).join('<br>')}</li>
-      <li><b>2) Au dixième</b> (écart de 0,1 entre les deux bornes) :<br>
-      ${d.ex7.d.map((it,i) => {
-        const fl = Math.floor(it.val*10)/10;
-        const cl = Math.round((fl+0.1)*10)/10;
-        return `${'ab'[i]}) <b>${fmtFR(fl,1)}</b> &lt; ${it.html} &lt; <b>${fmtFR(cl,1)}</b>`;
-      }).join('<br>')}</li>
-    </ul>`;
-    setFeedback(7, pts, 1.5, pts === 1.5 ? "Excellent !" : "À l’unité, l’écart entre les deux bornes est 1. Au dixième, l’écart est 0,1.", corr, silent);
-  }
-  else if (id === 8) {
+    ['a','b','c','d'].forEach(k => { const v = parseFR(val('ex8-'+k)); if (!isNaN(v)&&v>d.ex8[k].l&&v<d.ex8[k].r) pts+=0.25; });
+    if (val('ex8-vf')==='faux') pts+=0.5;
+    setFeedback(8, pts, 1.5, pts===1.5?"Bravo !":"Faux : ex. 3,9995.", `<ul><li>Faux</li></ul>`, silent);
+  } else if (id === 9) {
+    const ok = Math.abs(parseFR(val('ex9-ans'))-d.ex9.ans)<1e-6;
+    setFeedback(9, ok?1:0, 1, ok?"Énigme résolue !":"Vérifie les rangs.", `<ul><li>${fmtFR(d.ex9.ans)}</li></ul>`, silent);
+  } else if (id === 10) {
+    const livre = d.ex10.total/d.ex10.d*d.ex10.n, stylos = d.ex10.total*d.ex10.pct/100, reste = d.ex10.total-livre-stylos;
+    const pts = (parseFR(val('ex10-1'))===livre?1:0)+(parseFR(val('ex10-2'))===stylos?1:0)+(parseFR(val('ex10-3'))===reste?1:0);
+    setFeedback(10, pts, 3, pts===3?"Parfait !":"Vérifie chaque étape.", `<ul><li>Livre : ${livre} € ; Stylos : ${stylos} € ; Reste : ${reste} €</li></ul>`, silent);
+  } else if (id === 11) {
     let pts = 0;
-    ['a','b','c','d'].forEach(k => {
-      const v = parseFR(val('ex8-'+k));
-      if (!isNaN(v) && v > d.ex8[k].l && v < d.ex8[k].r) pts += 0.25;
-    });
-    if (val('ex8-vf') === 'faux') pts += 0.5;
-    const corr = `<ul>
-      <li><b>1)</b> Tout nombre strictement compris entre les deux bornes est accepté. Exemples :<br>
-        a) 6,1 &lt; <b>7</b> &lt; 8,2 &nbsp;|&nbsp; b) 5,1 &lt; <b>5,15</b> &lt; 5,2 &nbsp;|&nbsp; c) 0,17 &lt; <b>0,175</b> &lt; 0,18 &nbsp;|&nbsp; d) 3 &lt; <b>3,005</b> &lt; 3,01</li>
-      <li><b>2) Faux</b> : entre deux nombres décimaux, on peut toujours en intercaler une infinité d’autres en ajoutant un chiffre au rang suivant. Par exemple : 3,999 &lt; <b>3,999 5</b> &lt; 4.</li>
-    </ul>`;
-    setFeedback(8, pts, 1.5, pts === 1.5 ? "Bravo !" : "On peut toujours intercaler un nombre en ajoutant des chiffres après la virgule (ex : 3,9995).", corr, silent);
+    d.ex11.forEach((it,i) => { const fl = Math.floor(it.val); if (parseFR(val(`ex11-${i}-l`))===fl&&parseFR(val(`ex11-${i}-r`))===fl+1) pts+=0.25; });
+    setFeedback(11, pts, 1, pts===1?"Parfait !":"Encadre entre deux entiers consécutifs.", `<ul><li>Parties entières</li></ul>`, silent);
   }
-  else if (id === 9) {
-    const ok = Math.abs(parseFR(val('ex9-ans')) - d.ex9.ans) < 1e-6;
-    const corr = `<ul>
-      <li>Compris entre ${d.ex9.ent} et ${d.ex9.ent+1} : la partie entière est <b>${d.ex9.ent}</b> (2 chiffres).</li>
-      <li>Comme le nombre a 5 chiffres au total, il reste <b>3 chiffres</b> après la virgule (dixième, centième, millième).</li>
-      <li>Encadrement au dixième ${d.ex9.ent},${d.ex9.d} &lt; … &lt; ${d.ex9.ent},${d.ex9.d+1} ⇒ chiffre des dixièmes = <b>${d.ex9.d}</b>.</li>
-      <li>Encadrement au centième ${d.ex9.ent},${d.ex9.d}${d.ex9.c} &lt; … &lt; ${d.ex9.ent},${d.ex9.d}${d.ex9.c+1} ⇒ chiffre des centièmes = <b>${d.ex9.c}</b>.</li>
-      <li>Contient le chiffre ${d.ex9.ch} ⇒ chiffre des millièmes = <b>${d.ex9.ch}</b>.</li>
-      <li>Le nombre cherché est donc <b>${fmtFR(d.ex9.ans)}</b>.</li>
-    </ul>`;
-    setFeedback(9, ok ? 1 : 0, 1, ok ? "Énigme résolue !" : "Un nombre à 5 chiffres entre ces bornes a 2 chiffres avant la virgule et 3 après.", corr, silent);
-  }
-  else if (id === 10) {
-    const livre = d.ex10.total / d.ex10.d * d.ex10.n;
-    const stylos = d.ex10.total * d.ex10.pct / 100;
-    const reste = d.ex10.total - livre - stylos;
-    let pts = 0;
-    if (parseFR(val('ex10-1')) === livre) pts += 1;
-    if (parseFR(val('ex10-2')) === stylos) pts += 1;
-    if (parseFR(val('ex10-3')) === reste) pts += 1;
-    const corr = `<ul>
-      <li><b>1) Prix du livre :</b> ${frac(d.ex10.n, d.ex10.d)} de ${d.ex10.total} € = (${d.ex10.total} ÷ ${d.ex10.d}) × ${d.ex10.n} = ${d.ex10.total/d.ex10.d} × ${d.ex10.n} = <b>${livre} €</b>.</li>
-      <li><b>2) Prix des stylos :</b> ${d.ex10.pct} % de ${d.ex10.total} € = (${d.ex10.total} × ${d.ex10.pct}) ÷ 100 = <b>${stylos} €</b>.</li>
-      <li><b>3) Argent restant :</b> ${d.ex10.total} − (${livre} + ${stylos}) = ${d.ex10.total} − ${livre+stylos} = <b>${reste} €</b>.</li>
-    </ul>`;
-    setFeedback(10, pts, 3, pts === 3 ? "Problème parfaitement résolu !" : "Calcule d’abord la fraction pour le livre, puis le pourcentage pour les stylos, puis soustrais le tout à " + d.ex10.total + " €.", corr, silent);
-  }
-  else if (id === 11) {
-    let pts = 0;
-    d.ex11.forEach((it,i) => {
-      const fl = Math.floor(it.val);
-      if (parseFR(val(`ex11-${i}-l`)) === fl && parseFR(val(`ex11-${i}-r`)) === fl + 1) pts += 0.25;
-    });
-    const corr = `<ul>
-      ${d.ex11.map((it,i) => {
-        const fl = Math.floor(it.val);
-        return `<li><b>${'abcd'[i]})</b> ${it.html} = ${fmtFR(it.val)} ⇒ <b>${fl} &lt; ${it.html} &lt; ${fl+1}</b></li>`;
-      }).join('')}
-    </ul>`;
-    setFeedback(11, pts, 1, pts === 1 ? "Parfait !" : "Écris chaque fraction en écriture décimale pour trouver la partie entière.", corr, silent);
-  }
-}
-
-function val(id) {
-  const el = document.getElementById(id);
-  return el ? el.value : '';
 }
 
 function collectJustifications() {
-  const map = {
-    ex1_q1: 'work-ex1-1',
-    ex1_q2: 'work-ex1-2',
-    ex2: 'work-ex2',
-    ex5_q2: 'work-ex5-2',
-    ex8_q2: 'work-ex8-2',
-    ex9: 'work-ex9',
-    ex10_q1: 'work-ex10-1',
-    ex10_q2: 'work-ex10-2',
-    ex10_q3: 'work-ex10-3'
-  };
+  const map = { ex1_q1:'work-ex1-1', ex1_q2:'work-ex1-2', ex2:'work-ex2', ex5_q2:'work-ex5-2', ex8_q2:'work-ex8-2', ex9:'work-ex9', ex10_q1:'work-ex10-1', ex10_q2:'work-ex10-2', ex10_q3:'work-ex10-3' };
   const out = {};
-  for (const [key, id] of Object.entries(map)) {
-    const txt = (val(id) || '').trim();
-    if (txt) out[key] = txt;
-  }
+  for (const [k,id] of Object.entries(map)) { const t = (val(id)||'').trim(); if (t) out[k] = t; }
   return out;
 }
 
-// ================= BILAN =================
 function renderBilan() {
   const total = Object.values(state.scores).reduce((a,b) => a+b, 0);
   const calcList = EXO_META.filter(e => state.calcUsedOn[e.id]).map(e => `Ex ${e.id}`);
@@ -1685,115 +897,55 @@ function renderBilan() {
   const rows = EXO_META.map(ex => {
     const sc = state.scores[ex.id] !== undefined ? `${fmtFR(state.scores[ex.id])} / ${fmtFR(ex.maxPts)}` : 'Non vérifié';
     const used = state.calcUsedOn[ex.id] ? '<span style="color:#b45309;font-weight:bold;">🖩 Consultée</span>' : 'Non utilisée';
-    return `<tr>
-      <td><b>Ex ${ex.id}</b> – ${ex.title}</td>
-      <td>${ex.comps.map(c => PICTOS[c].replace('comp-icon','comp-icon-sm')).join(' ')}</td>
-      <td><b>${sc}</b></td>
-      <td>${used}</td>
-    </tr>`;
+    return `<tr><td><b>Ex ${ex.id}</b> – ${ex.title}</td><td>${ex.comps.map(c => PICTOS[c].replace('comp-icon','comp-icon-sm')).join(' ')}</td><td><b>${sc}</b></td><td>${used}</td></tr>`;
   }).join('');
-
-  document.getElementById('bilan-content').innerHTML = `
-    <div class="bilan-summary">
-      <div class="stat-box"><div>Note globale</div><div class="big">${fmtFR(Math.round(total*100)/100)} / 20</div></div>
-      <div class="stat-box"><div>Temps passé</div><div class="big">${formatDuration(dur.dureeSecondes)}</div><div style="font-size:0.8rem;color:var(--muted);">${state.submitted ? 'Durée enregistrée à l’envoi' : 'Chronomètre en cours'}</div></div>
-      <div class="stat-box"><div>Calculatrice consultée</div><div class="big" style="color:${calcList.length?'#b45309':'#15803d'};">${calcList.length ? calcList.length + ' ex.' : 'Aucun'}</div><div style="font-size:0.8rem;color:var(--muted);">${calcList.length ? calcList.join(', ') : 'Travail 100 % sans calculatrice'}</div></div>
-    </div>
-    <table class="bilan-table">
-      <thead><tr><th>Exercice</th><th>Compétences</th><th>Score</th><th>Calculatrice</th></tr></thead>
-      <tbody>${rows}</tbody>
-    </table>
-  `;
+  document.getElementById('bilan-content').innerHTML = `<div class="bilan-summary"><div class="stat-box"><div>Note globale</div><div class="big">${fmtFR(Math.round(total*100)/100)} / 20</div></div><div class="stat-box"><div>Temps passé</div><div class="big">${formatDuration(dur.dureeSecondes)}</div></div><div class="stat-box"><div>Calculatrice consultée</div><div class="big" style="color:${calcList.length?'#b45309':'#15803d'};">${calcList.length ? calcList.length + ' ex.' : 'Aucun'}</div></div></div><table class="bilan-table"><thead><tr><th>Exercice</th><th>Compétences</th><th>Score</th><th>Calculatrice</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
 
-// ================= PAYLOAD & EXPORTS SECOURS (CSV / JSON) =================
 function buildPayload() {
-  const nom = (val('st-nom') || '').trim();
-  const prenom = (val('st-prenom') || '').trim();
-  const classe = (val('st-classe') || '').trim();
-  const date = (val('st-date') || '').trim();
   const total = Math.round(Object.values(state.scores).reduce((a,b) => a+b, 0) * 100) / 100;
   const calcList = EXO_META.filter(e => state.calcUsedOn[e.id]).map(e => `Ex ${e.id}`).join(' ');
   const dur = getDurationStats();
   const scoresDetail = {};
-  EXO_META.forEach(ex => {
-    scoresDetail[`ex${ex.id}`] = state.scores[ex.id] !== undefined ? state.scores[ex.id] : '';
-  });
+  EXO_META.forEach(ex => { scoresDetail[`ex${ex.id}`] = state.scores[ex.id] !== undefined ? state.scores[ex.id] : ''; });
   return {
-    controle: CONTROLE_ID,
-    nom,
-    prenom,
-    classe,
-    date,
-    dureeLisible: dur.dureeLisible,
-    dureeSecondes: dur.dureeSecondes,
-    noteGlobale: fmtFR(total),
-    calculatrice: calcList || 'Non utilisée',
-    scores: scoresDetail,
-    justifications: collectJustifications()
+    controle: CONTROLE_ID, nom: (val('st-nom')||'').trim(), prenom: (val('st-prenom')||'').trim(),
+    classe: (val('st-classe')||'').trim(), date: (val('st-date')||'').trim(),
+    dureeLisible: dur.dureeLisible, dureeSecondes: dur.dureeSecondes,
+    noteGlobale: fmtFR(total), calculatrice: calcList || 'Non utilisée',
+    scores: scoresDetail, justifications: collectJustifications()
   };
 }
 
 function downloadBlob(content, filename, mimeType) {
   const blob = new Blob([content], { type: mimeType });
   const link = document.createElement('a');
-  link.href = URL.createObjectURL(blob);
-  link.download = filename;
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
+  link.href = URL.createObjectURL(blob); link.download = filename;
+  document.body.appendChild(link); link.click(); document.body.removeChild(link);
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 }
 
 function exportCSV() {
-  ensureAllExercisesScored();
-  renderBilan();
-  const p = buildPayload();
-  const headers = [
-    'Contrôle', 'NOM', 'Prénom', 'Classe', 'Date',
-    'Temps passé', 'Durée (s)', 'Note globale', 'Calculatrice',
-    'Ex 1', 'Ex 2', 'Ex 3', 'Ex 4', 'Ex 5', 'Ex 6', 'Ex 7', 'Ex 8', 'Ex 9', 'Ex 10', 'Ex 11',
-    'Justifications'
-  ];
-  const row = [
-    p.controle, p.nom || 'Eleve', p.prenom, p.classe, p.date,
-    p.dureeLisible, p.dureeSecondes, p.noteGlobale, p.calculatrice,
-    p.scores.ex1, p.scores.ex2, p.scores.ex3, p.scores.ex4, p.scores.ex5,
-    p.scores.ex6, p.scores.ex7, p.scores.ex8, p.scores.ex9, p.scores.ex10, p.scores.ex11,
-    JSON.stringify(p.justifications)
-  ];
-  const csv = '\uFEFF' + headers.join(';') + '\n' + row.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(';') + '\n';
-  const safeName = `${p.classe || ''}_${p.nom || 'eleve'}_${p.prenom || ''}`.replace(/[^a-zA-Z0-9_-]/g, '_').replace(/^_+|_+$/g, '');
-  downloadBlob(csv, `resultats_${CONTROLE_ID}_${safeName || 'eleve'}.csv`, 'text/csv;charset=utf-8;');
+  ensureAllExercisesScored(); renderBilan(); const p = buildPayload();
+  const headers = ['Contrôle','NOM','Prénom','Classe','Date','Temps passé','Durée (s)','Note globale','Calculatrice','Ex 1','Ex 2','Ex 3','Ex 4','Ex 5','Ex 6','Ex 7','Ex 8','Ex 9','Ex 10','Ex 11','Justifications'];
+  const row = [p.controle,p.nom||'Eleve',p.prenom,p.classe,p.date,p.dureeLisible,p.dureeSecondes,p.noteGlobale,p.calculatrice,p.scores.ex1,p.scores.ex2,p.scores.ex3,p.scores.ex4,p.scores.ex5,p.scores.ex6,p.scores.ex7,p.scores.ex8,p.scores.ex9,p.scores.ex10,p.scores.ex11,JSON.stringify(p.justifications)];
+  downloadBlob('\uFEFF' + headers.join(';') + '\n' + row.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(';') + '\n', `resultats_${CONTROLE_ID}.csv`, 'text/csv;charset=utf-8;');
 }
 
 function exportJSON() {
-  ensureAllExercisesScored();
-  renderBilan();
-  const p = buildPayload();
-  const safeName = `${p.classe || ''}_${p.nom || 'eleve'}_${p.prenom || ''}`.replace(/[^a-zA-Z0-9_-]/g, '_').replace(/^_+|_+$/g, '');
-  downloadBlob(JSON.stringify(p, null, 2), `copie_${CONTROLE_ID}_${safeName || 'eleve'}.json`, 'application/json;charset=utf-8;');
+  ensureAllExercisesScored(); renderBilan();
+  downloadBlob(JSON.stringify(buildPayload(), null, 2), `copie_${CONTROLE_ID}.json`, 'application/json;charset=utf-8;');
 }
 
-// ================= NOUVELLES VALEURS =================
 function regenerateAll() {
-  state.scores = {};
-  state.attempts = {};
-  state.calcUsedOn = {};
-  state.mPlaced = null;
-  state.submitted = false;
-  state.startedAt = Date.now();
-  state.activeSeconds = 0;
-  state.submittedDuration = null;
-  state.data = buildData(true);
-  fixDynamicVals(state.data);
-  updateGlobalScore();
-  renderAllPages();
-  renderTabs();
+  if (state.submitted) { alert('Votre copie a déjà été envoyée et verrouillée.'); return; }
+  state.scores = {}; state.attempts = {}; state.calcUsedOn = {}; state.correctionViewed = {}; state.lockedExos = {};
+  state.mPlaced = null; state.submitted = false; state.startedAt = Date.now(); state.activeSeconds = 0; state.submittedDuration = null;
+  state.data = buildData(true); fixDynamicVals(state.data);
+  updateGlobalScore(); renderAllPages(); renderTabs();
   if (state.currentPage === 12) renderBilan();
 }
 
-// ================= CALCULATRICE SIMPLE + TRAÇABILITÉ =================
 let calcExpr = "";
 function markCalcUsed() {
   if (state.currentPage >= 1 && state.currentPage <= 11) {
@@ -1803,26 +955,10 @@ function markCalcUsed() {
     renderTabs();
   }
 }
-function toggleCalc() {
-  const modal = document.getElementById('calc-modal');
-  modal.classList.toggle('open');
-  if (modal.classList.contains('open')) markCalcUsed();
-}
-function calcUpdate() {
-  document.getElementById('calc-display').textContent = calcExpr.replace(/\./g, ',') || '0';
-}
-function calcNum(ch) {
-  markCalcUsed();
-  calcExpr += (ch === ',' ? '.' : ch);
-  calcUpdate();
-}
-function calcOp(op) {
-  markCalcUsed();
-  if (!calcExpr) return;
-  if (/[+\-*/]$/.test(calcExpr)) calcExpr = calcExpr.slice(0,-1);
-  calcExpr += op;
-  calcUpdate();
-}
+function toggleCalc() { const m = document.getElementById('calc-modal'); m.classList.toggle('open'); if (m.classList.contains('open')) markCalcUsed(); }
+function calcUpdate() { document.getElementById('calc-display').textContent = calcExpr.replace(/\./g, ',') || '0'; }
+function calcNum(ch) { markCalcUsed(); calcExpr += (ch === ',' ? '.' : ch); calcUpdate(); }
+function calcOp(op) { markCalcUsed(); if (!calcExpr) return; if (/[+\-*/]$/.test(calcExpr)) calcExpr = calcExpr.slice(0,-1); calcExpr += op; calcUpdate(); }
 function calcClear() { calcExpr = ""; calcUpdate(); }
 function calcBack() { calcExpr = calcExpr.slice(0,-1); calcUpdate(); }
 function calcEval() {
@@ -1830,139 +966,54 @@ function calcEval() {
   try {
     if (!/^[0-9+\-*/.()]+$/.test(calcExpr)) return;
     const res = Function('"use strict";return (' + calcExpr + ')')();
-    if (Number.isFinite(res)) {
-      calcExpr = String(Math.round(res * 1e6) / 1e6);
-      calcUpdate();
-    }
-  } catch (e) {
-    document.getElementById('calc-display').textContent = 'Erreur';
-    calcExpr = "";
-  }
+    if (Number.isFinite(res)) { calcExpr = String(Math.round(res * 1e6) / 1e6); calcUpdate(); }
+  } catch (e) { document.getElementById('calc-display').textContent = 'Erreur'; calcExpr = ""; }
 }
 
 (function initDrag() {
-  const modal = document.getElementById('calc-modal');
-  const handle = document.getElementById('calc-drag');
+  const modal = document.getElementById('calc-modal'), handle = document.getElementById('calc-drag');
   let dragging = false, offX = 0, offY = 0;
-  handle.addEventListener('mousedown', e => {
-    dragging = true;
-    const r = modal.getBoundingClientRect();
-    offX = e.clientX - r.left;
-    offY = e.clientY - r.top;
-  });
-  document.addEventListener('mousemove', e => {
-    if (!dragging) return;
-    modal.style.left = (e.clientX - offX) + 'px';
-    modal.style.top = (e.clientY - offY) + 'px';
-    modal.style.right = 'auto';
-    modal.style.bottom = 'auto';
-  });
+  handle.addEventListener('mousedown', e => { dragging = true; const r = modal.getBoundingClientRect(); offX = e.clientX - r.left; offY = e.clientY - r.top; });
+  document.addEventListener('mousemove', e => { if (!dragging) return; modal.style.left = (e.clientX - offX) + 'px'; modal.style.top = (e.clientY - offY) + 'px'; modal.style.right = 'auto'; modal.style.bottom = 'auto'; });
   document.addEventListener('mouseup', () => dragging = false);
 })();
 
-// ================= ENVOI VÉRIFIÉ VERS GOOGLE APPS SCRIPT =================
 function setSendStatus(type, htmlMsg) {
-  const statusEl = document.getElementById('send-status');
-  if (!statusEl) return;
-  statusEl.className = `send-status-box show ${type}`;
-  statusEl.innerHTML = htmlMsg;
+  const el = document.getElementById('send-status');
+  if (!el) return;
+  el.className = `send-status-box show ${type}`; el.innerHTML = htmlMsg;
 }
 
 async function envoyerResultats(force = false) {
   const btnEl = document.getElementById('btn-send-copy');
-  if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes('COLLE_TON_URL_WEB_APP_ICI')) {
-    setSendStatus('err', '<strong>⚠️ Configuration manquante :</strong> l’URL Apps Script n’est pas configurée dans le fichier HTML.');
-    return;
-  }
-
-  const nom = (val('st-nom') || '').trim();
-  const prenom = (val('st-prenom') || '').trim();
-  if (!nom || !prenom) {
-    setSendStatus('warn', '<strong>⚠️ Informations manquantes :</strong> renseigne au moins ton <b>Nom</b> et ton <b>Prénom</b> en haut de la page avant d’envoyer ta copie.');
-    return;
-  }
-
-  if (state.submitted && !force) {
-    setSendStatus('ok', '<strong>✓ Copie déjà enregistrée</strong> pour cette session.');
-    return;
-  }
-
-  // Calcule automatiquement le score des exercices que l'élève aurait oublié de vérifier
+  const nom = (val('st-nom') || '').trim(), prenom = (val('st-prenom') || '').trim();
+  if (!nom || !prenom) { setSendStatus('warn', '<strong>⚠️ Informations manquantes :</strong> renseigne ton <b>Nom</b> et ton <b>Prénom</b>.'); return; }
+  if (state.submitted && !force) { setSendStatus('ok', '<strong>✓ Copie déjà enregistrée</strong> pour cette session.'); return; }
   ensureAllExercisesScored();
   const durSnapshot = getDurationStats();
   renderBilan();
-
   const payload = buildPayload();
-  payload.dureeLisible = durSnapshot.dureeLisible;
-  payload.dureeSecondes = durSnapshot.dureeSecondes;
-
-  if (btnEl) {
-    btnEl.disabled = true;
-    btnEl.textContent = '⏳ Envoi et vérification...';
-  }
-  setSendStatus('warn', '⏳ Transmission de ta copie vers la feuille du professeur en cours...');
-
+  payload.dureeLisible = durSnapshot.dureeLisible; payload.dureeSecondes = durSnapshot.dureeSecondes;
+  if (btnEl) { btnEl.disabled = true; btnEl.textContent = '⏳ Envoi et vérification...'; }
+  setSendStatus('warn', '⏳ Transmission de ta copie en cours...');
   try {
-    // Requête CORS simple (text/plain) : pas de preflight OPTIONS et vraie lecture de la réponse Apps Script
-    const response = await fetch(APPS_SCRIPT_URL, {
-      method: 'POST',
-      redirect: 'follow',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(payload)
-    });
-
-    if (!response.ok) {
-      throw new Error(`Le serveur a répondu avec le code HTTP ${response.status}.`);
-    }
-
+    const response = await fetch(APPS_SCRIPT_URL, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const rawText = await response.text();
-    let parsed = null;
-    try { parsed = JSON.parse(rawText); } catch (ignore) {}
-
-    if (parsed && parsed.status === 'ok') {
-      state.submitted = true;
-      state.submittedDuration = durSnapshot;
-      renderBilan();
-      if (btnEl) btnEl.textContent = '✓ Copie envoyée';
-      setSendStatus(
-        'ok',
-        `<strong>✓ Copie bien enregistrée !</strong> Onglet : <b>${parsed.sheet || CONTROLE_ID}</b> — Temps enregistré : <b>${durSnapshot.dureeLisible}</b>.`
-      );
+    let parsed = null; try { parsed = JSON.parse(rawText); } catch (ignore) {}
+    if ((parsed && parsed.status === 'ok') || rawText.trim() === 'OK') {
+      state.submittedDuration = durSnapshot; lockAllCopy(); renderBilan();
+      if (btnEl) { btnEl.textContent = '✓ Copie envoyée (verrouillée)'; btnEl.disabled = true; }
+      setSendStatus('ok', `<strong>✓ Copie bien enregistrée !</strong> Temps enregistré : <b>${durSnapshot.dureeLisible}</b>.`);
       return;
     }
-
-    if (rawText.trim() === 'OK') {
-      state.submitted = true;
-      state.submittedDuration = durSnapshot;
-      renderBilan();
-      if (btnEl) btnEl.textContent = '✓ Copie envoyée';
-      setSendStatus(
-        'ok',
-        `<strong>✓ Copie bien enregistrée !</strong> Temps enregistré : <b>${durSnapshot.dureeLisible}</b>.`
-      );
-      return;
-    }
-
-    if (parsed && parsed.status === 'error') {
-      throw new Error(parsed.message || 'Erreur interne Apps Script.');
-    }
-
-    // Cas fréquent : redirection vers une page de connexion Google si "Qui a accès" != "Tout le monde"
-    throw new Error('Réponse inattendue (vérifie que le déploiement Apps Script est bien en « Nouvelle version » et « Qui a accès : Tout le monde »).');
+    throw new Error(parsed && parsed.message ? parsed.message : 'Réponse inattendue.');
   } catch (err) {
-    if (btnEl) {
-      btnEl.disabled = false;
-      btnEl.textContent = '🔄 Réessayer l’envoi';
-    }
-    setSendStatus(
-      'err',
-      `<strong>✗ Échec de l’envoi automatique :</strong> ${err.message}<br>` +
-      `Tu peux réessayer ou cliquer sur <b>📥 Exporter (CSV / Excel)</b> ou <b>💾 Copie de secours (.json)</b> pour sauvegarder ton travail.`
-    );
+    if (btnEl) { btnEl.disabled = false; btnEl.textContent = '🔄 Réessayer l’envoi'; }
+    setSendStatus('err', `<strong>✗ Échec :</strong> ${err.message}`);
   }
 }
 
-// ================= INITIALISATION =================
 setTodayDate();
 state.data = buildData(false);
 renderLegend();
