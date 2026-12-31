@@ -76,8 +76,9 @@
     align-items: center;
     gap: 6px;
   }
-  .btn:hover { filter: brightness(0.95); transform: translateY(-1px); }
-  .btn:active { transform: translateY(0); }
+  .btn:hover:not(:disabled) { filter: brightness(0.95); transform: translateY(-1px); }
+  .btn:active:not(:disabled) { transform: translateY(0); }
+  .btn:disabled { opacity: 0.7; cursor: not-allowed; }
 
   .btn-light { background: #fff; color: var(--primary); }
   .btn-accent { background: #0d9488; color: #fff; }
@@ -486,6 +487,8 @@
   .page-nav {
     display: flex;
     justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
     margin-top: 22px;
     padding-top: 14px;
     border-top: 1px solid #e2e8f0;
@@ -509,7 +512,7 @@
   }
   .bilan-summary {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
     gap: 12px;
     margin-bottom: 18px;
   }
@@ -521,10 +524,21 @@
     text-align: center;
   }
   .stat-box .big {
-    font-size: 1.6rem;
+    font-size: 1.5rem;
     font-weight: bold;
     color: var(--primary);
   }
+  .send-status-box {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    display: none;
+  }
+  .send-status-box.show { display: block; }
+  .send-status-box.ok { background: var(--success-bg); border: 1px solid #86efac; color: var(--success); }
+  .send-status-box.warn { background: var(--warn-bg); border: 1px solid #fcd34d; color: var(--warn); }
+  .send-status-box.err { background: var(--error-bg); border: 1px solid #fca5a5; color: var(--error); }
 
   /* Calculatrice flottante */
   .calc-modal {
@@ -603,7 +617,7 @@
   /* Mode impression / Export PDF */
   @media print {
     body { background: #fff; padding: 0; font-size: 10.5pt; }
-    .topbar, .nav-tabs, .exo-actions, .page-nav, .calc-modal, .no-print { display: none !important; }
+    .topbar, .nav-tabs, .exo-actions, .page-nav, .calc-modal, .no-print, .send-status-box { display: none !important; }
     .container { max-width: 100%; margin: 0; padding: 0; }
     .exo-page {
       display: block !important;
@@ -638,10 +652,10 @@
 <div class="student-bar">
   <div class="student-card">
     <div class="student-fields">
-      <label>Nom :</label> <input type="text" id="st-nom" placeholder="Nom">
-      <label>Prénom :</label> <input type="text" id="st-prenom" placeholder="Prénom">
-      <label>Classe :</label> <input type="text" id="st-classe" placeholder="6e..." style="width:70px;">
-      <label>Date :</label> <input type="text" id="st-date" placeholder="JJ/MM/AAAA" style="width:105px;">
+      <label for="st-nom">Nom :</label> <input type="text" id="st-nom" placeholder="Nom">
+      <label for="st-prenom">Prénom :</label> <input type="text" id="st-prenom" placeholder="Prénom">
+      <label for="st-classe">Classe :</label> <input type="text" id="st-classe" placeholder="6e..." style="width:70px;">
+      <label for="st-date">Date :</label> <input type="text" id="st-date" placeholder="JJ/MM/AAAA" style="width:105px;">
     </div>
     <div class="score-badge">Score : <span id="global-score">0</span> / 20</div>
   </div>
@@ -688,6 +702,11 @@
 </div>
 
 <script>
+// ================= CONFIGURATION ENSEIGNANT =================
+// Modifie simplement ces deux lignes si tu réutilises ce modèle pour un autre contrôle :
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxORCIItm7Q-TWXALHBpKMVSI2pMXD1IX6TJfT9Sq5Vb6M4wC7K-volOdaBXqzaCx6Z/exec';
+const CONTROLE_ID = '6e_Fractions_Decimaux'; // Nom de l'onglet créé automatiquement dans la Google Sheet
+
 // ================= PICTOGRAMMES SVG DES COMPÉTENCES =================
 const PICTOS = {
   calculer: `<svg class="comp-icon" viewBox="0 0 100 100" title="Calculer"><circle cx="50" cy="50" r="48" fill="#f5820d"/><rect x="26" y="18" width="48" height="64" rx="5" fill="#f5820d" stroke="#111" stroke-width="3"/><rect x="31" y="24" width="38" height="14" rx="2" fill="none" stroke="#111" stroke-width="2.5"/><g fill="none" stroke="#111" stroke-width="2.2"><rect x="31" y="43" width="8" height="7" rx="1"/><rect x="42" y="43" width="8" height="7" rx="1"/><rect x="53" y="43" width="8" height="7" rx="1"/><rect x="64" y="43" width="6" height="7" rx="1"/><rect x="31" y="53" width="8" height="7" rx="1"/><rect x="42" y="53" width="8" height="7" rx="1"/><rect x="53" y="53" width="8" height="7" rx="1"/><rect x="64" y="53" width="6" height="7" rx="1"/><rect x="31" y="63" width="8" height="7" rx="1"/><rect x="42" y="63" width="8" height="7" rx="1"/><rect x="53" y="63" width="8" height="7" rx="1"/><rect x="31" y="72" width="19" height="6" rx="1"/><rect x="53" y="72" width="8" height="6" rx="1"/><rect x="64" y="63" width="6" height="15" rx="1"/></g></svg>`,
@@ -707,7 +726,7 @@ const COMP_LABELS = {
   communiquer: "Communiquer"
 };
 
-// ================= UTILITAIRES MATH =================
+// ================= UTILITAIRES MATH & TEMPS =================
 function frac(n, d) {
   return `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`;
 }
@@ -724,6 +743,16 @@ function parseFR(s) {
 function rnd(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 function rndInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
 
+function formatDuration(totalSec) {
+  const s = Math.max(0, Math.round(totalSec));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const sec = s % 60;
+  if (h > 0) return `${h} h ${String(m).padStart(2, '0')} min ${String(sec).padStart(2, '0')} s`;
+  if (m > 0) return `${m} min ${String(sec).padStart(2, '0')} s`;
+  return `${sec} s`;
+}
+
 // ================= DATE DU JOUR AUTOMATIQUE =================
 function setTodayDate() {
   const now = new Date();
@@ -736,16 +765,43 @@ function setTodayDate() {
   }
 }
 
-// ================= ÉTAT GLOBAL =================
+// ================= ÉTAT GLOBAL & CHRONOMÈTRE INVISIBLE =================
 const state = {
-  currentPage: 1, // 1..11 ou 12 pour Bilan
-  scores: {},     // exoNum -> points obtenus
-  attempts: {},   // exoNum -> nb essais
-  calcUsedOn: {}, // exoNum -> boolean
-  data: {},       // valeurs des exercices
-  mPlaced: null,  // abscisse placée pour point M (Ex 3)
-  dndSelected: null
+  currentPage: 1,      // 1..11 ou 12 pour Bilan
+  scores: {},          // exoNum -> points obtenus
+  attempts: {},        // exoNum -> nb essais
+  calcUsedOn: {},      // exoNum -> boolean
+  data: {},            // valeurs des exercices
+  mPlaced: null,       // abscisse placée pour point M (Ex 3)
+  dndSelected: null,
+  submitted: false,
+  startedAt: Date.now(),
+  activeSeconds: 0,
+  submittedDuration: null // figé au moment de l'envoi réussi
 };
+
+// Incrémente le temps actif uniquement quand l'onglet est visible
+setInterval(() => {
+  if (!state.submitted && !document.hidden) {
+    state.activeSeconds += 1;
+  }
+}, 1000);
+
+function getDurationStats() {
+  if (state.submittedDuration) return state.submittedDuration;
+  const totalSec = Math.max(1, Math.round((Date.now() - state.startedAt) / 1000));
+  const activeSec = Math.min(totalSec, Math.max(1, state.activeSeconds));
+  let lisible = formatDuration(totalSec);
+  // Si l'élève a laissé l'onglet en arrière-plan plus de 20 secondes, on indique aussi le temps actif
+  if (totalSec - activeSec > 20) {
+    lisible += ` (actif : ${formatDuration(activeSec)})`;
+  }
+  return {
+    dureeSecondes: totalSec,
+    dureeActiveSecondes: activeSec,
+    dureeLisible: lisible
+  };
+}
 
 const EXO_META = [
   { id: 1, title: "Fraction d’un nombre", maxPts: 2, comps: ["calculer","modeliser"] },
@@ -1094,12 +1150,12 @@ function renderAllPages() {
         <div class="inline-item"><b>b)</b> ${frac(d.ex1.b.n, d.ex1.b.d)} de ${d.ex1.b.total} = <input type="text" class="inp-sm" id="ex1-b"></div>
         <div class="inline-item"><b>c)</b> ${frac(d.ex1.c.n, d.ex1.c.d)} de ${d.ex1.c.total} = <input type="text" class="inp-sm" id="ex1-c"></div>
       </div>
-      <textarea class="work-area" placeholder="Écris ici tes calculs détaillés..."></textarea>
+      <textarea class="work-area" id="work-ex1-1" placeholder="Écris ici tes calculs détaillés..."></textarea>
     </div>
     <div class="q-block">
       <div class="q-title"><span>2) Dans une classe de ${d.ex1.pb.total} élèves, ${frac(d.ex1.pb.n, d.ex1.pb.d)} des élèves viennent à vélo. Combien d’élèves viennent à vélo ?</span><span class="pts-label">(1 pt)</span></div>
       <div class="inline-item">Réponse : <input type="text" class="inp-sm" id="ex1-pb"> élèves viennent à vélo.</div>
-      <textarea class="work-area" placeholder="Écris ici ton calcul et ta phrase réponse..."></textarea>
+      <textarea class="work-area" id="work-ex1-2" placeholder="Écris ici ton calcul et ta phrase réponse..."></textarea>
     </div>
     ${exoFooterHtml(1)}
   </div>`;
@@ -1115,7 +1171,7 @@ function renderAllPages() {
         <div class="inline-item"><b>c)</b> 20 % de ${d.ex2.p20} = <input type="text" class="inp-sm" id="ex2-c"></div>
         <div class="inline-item"><b>d)</b> 75 % de ${d.ex2.p75} = <input type="text" class="inp-sm" id="ex2-d"></div>
       </div>
-      <textarea class="work-area" placeholder="Écris ici tes calculs détaillés..."></textarea>
+      <textarea class="work-area" id="work-ex2" placeholder="Écris ici tes calculs détaillés..."></textarea>
     </div>
     ${exoFooterHtml(2)}
   </div>`;
@@ -1181,7 +1237,7 @@ function renderAllPages() {
     <div class="q-block">
       <div class="q-title"><span>2) Comparer ${d.ex5.jLeft.ent} + ${frac(d.ex5.jLeft.num, d.ex5.jLeft.den)} et ${d.ex5.jRight.ent} + ${frac(d.ex5.jRight.num, d.ex5.jRight.den)}. Justifier.</span><span class="pts-label">(0,5 pt)</span></div>
       <div class="inline-item">${d.ex5.jLeft.ent} + ${frac(d.ex5.jLeft.num, d.ex5.jLeft.den)} ${symSel('ex5-j')} ${d.ex5.jRight.ent} + ${frac(d.ex5.jRight.num, d.ex5.jRight.den)}</div>
-      <textarea class="work-area" placeholder="Justifie ta réponse..."></textarea>
+      <textarea class="work-area" id="work-ex5-2" placeholder="Justifie ta réponse..."></textarea>
     </div>
     ${exoFooterHtml(5)}
   </div>`;
@@ -1248,7 +1304,7 @@ function renderAllPages() {
       <div class="inline-item">
         <select id="ex8-vf"><option value="">Choisir...</option><option value="vrai">Vrai</option><option value="faux">Faux</option></select>
       </div>
-      <textarea class="work-area" placeholder="Justifie ta réponse avec un exemple..."></textarea>
+      <textarea class="work-area" id="work-ex8-2" placeholder="Justifie ta réponse avec un exemple..."></textarea>
     </div>
     ${exoFooterHtml(8)}
   </div>`;
@@ -1265,7 +1321,7 @@ function renderAllPages() {
       </ul>
       <div class="q-title"><span>Qui suis-je ? Expliquer.</span><span class="pts-label">(1 pt)</span></div>
       <div class="inline-item">Réponse : <input type="text" class="inp-md" id="ex9-ans"></div>
-      <textarea class="work-area" placeholder="Explique ton raisonnement..."></textarea>
+      <textarea class="work-area" id="work-ex9" placeholder="Explique ton raisonnement..."></textarea>
     </div>
     ${exoFooterHtml(9)}
   </div>`;
@@ -1277,17 +1333,17 @@ function renderAllPages() {
     <div class="q-block">
       <div class="q-title"><span>1) Quel est le prix du livre ?</span><span class="pts-label">(1 pt)</span></div>
       <div class="inline-item"><input type="text" class="inp-sm" id="ex10-1"> €</div>
-      <textarea class="work-area" placeholder="Écris ton calcul..."></textarea>
+      <textarea class="work-area" id="work-ex10-1" placeholder="Écris ton calcul..."></textarea>
     </div>
     <div class="q-block">
       <div class="q-title"><span>2) Quel est le prix des stylos ?</span><span class="pts-label">(1 pt)</span></div>
       <div class="inline-item"><input type="text" class="inp-sm" id="ex10-2"> €</div>
-      <textarea class="work-area" placeholder="Écris ton calcul..."></textarea>
+      <textarea class="work-area" id="work-ex10-2" placeholder="Écris ton calcul..."></textarea>
     </div>
     <div class="q-block">
       <div class="q-title"><span>3) Combien d’argent reste-t-il à Lina ?</span><span class="pts-label">(1 pt)</span></div>
       <div class="inline-item"><input type="text" class="inp-sm" id="ex10-3"> €</div>
-      <textarea class="work-area" placeholder="Écris ton calcul..."></textarea>
+      <textarea class="work-area" id="work-ex10-3" placeholder="Écris ton calcul..."></textarea>
     </div>
     ${exoFooterHtml(10)}
   </div>`;
@@ -1307,19 +1363,19 @@ function renderAllPages() {
   // PAGE BILAN (id=12)
   html += `<div class="exo-page ${state.currentPage===12?'active':''}" id="page-12">
     <div class="exo-header">
-      <div class="exo-title">Bilan du contrôle et traçabilité de l’outil calculatrice</div>
+      <div class="exo-title">Bilan du contrôle, temps passé et traçabilité</div>
     </div>
     <div id="bilan-content"></div>
     <div class="page-nav">
       <button class="btn btn-outline" onclick="goPage(11)">← Exercice 11</button>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
         <button class="btn btn-primary" id="btn-send-copy" onclick="envoyerResultats()">📤 Envoyer ma copie</button>
-        <button class="btn btn-success" onclick="exportCSV()">📥 Exporter les résultats (CSV / Excel)</button>
-        <button class="btn btn-light" onclick="window.print()" style="border:1px solid var(--border);">🖨️ Exporter en PDF / Imprimer</button>
+        <button class="btn btn-success" onclick="exportCSV()">📥 Exporter (CSV / Excel)</button>
+        <button class="btn btn-outline" onclick="exportJSON()" title="Télécharger une copie complète de secours au format JSON">💾 Copie de secours (.json)</button>
+        <button class="btn btn-light" onclick="window.print()" style="border:1px solid var(--border);">🖨️ PDF / Imprimer</button>
       </div>
     </div>
-    <div id="send-status" style="margin-top:10px;font-size:0.9rem;"></div>
-    </div>
+    <div id="send-status" class="send-status-box"></div>
   </div>`;
 
   cont.innerHTML = html;
@@ -1370,17 +1426,23 @@ function slotClick(e) {
 }
 
 // ================= VÉRIFICATION & CORRECTIONS DÉTAILLÉES =================
-function setFeedback(id, score, maxPts, msg, corrHtml) {
-  state.attempts[id] = (state.attempts[id] || 0) + 1;
+function setFeedback(id, score, maxPts, msg, corrHtml, silent = false) {
+  if (!silent) {
+    state.attempts[id] = (state.attempts[id] || 0) + 1;
+  }
   state.scores[id] = score;
   updateGlobalScore();
   renderTabs();
   const fb = document.getElementById(`fb-${id}`);
-  fb.className = 'feedback show ' + (score >= maxPts ? 'ok' : (score > 0 ? 'warn' : 'err'));
-  fb.innerHTML = `<strong>Score : ${fmtFR(score)} / ${fmtFR(maxPts)}</strong> — ${msg}`;
+  if (fb) {
+    fb.className = 'feedback show ' + (score >= maxPts ? 'ok' : (score > 0 ? 'warn' : 'err'));
+    fb.innerHTML = `<strong>Score : ${fmtFR(score)} / ${fmtFR(maxPts)}</strong> — ${msg}`;
+  }
   const corr = document.getElementById(`corr-${id}`);
-  corr.innerHTML = `<strong>Correction détaillée :</strong><br>${corrHtml}`;
-  if (state.attempts[id] >= 2) corr.classList.add('show');
+  if (corr) {
+    corr.innerHTML = `<strong>Correction détaillée :</strong><br>${corrHtml}`;
+    if (!silent && state.attempts[id] >= 2) corr.classList.add('show');
+  }
 }
 
 function toggleCorrection(id) {
@@ -1394,7 +1456,15 @@ function updateGlobalScore() {
   document.getElementById('global-score').textContent = fmtFR(Math.round(total*100)/100);
 }
 
-function checkExo(id) {
+function ensureAllExercisesScored() {
+  EXO_META.forEach(ex => {
+    if (state.scores[ex.id] === undefined) {
+      checkExo(ex.id, true);
+    }
+  });
+}
+
+function checkExo(id, silent = false) {
   const d = state.data;
   if (id === 1) {
     const qa = d.ex1.a.total / d.ex1.a.d, aa = qa * d.ex1.a.n;
@@ -1413,7 +1483,7 @@ function checkExo(id) {
       <li><b>c)</b> ${frac(d.ex1.c.n, d.ex1.c.d)} de ${d.ex1.c.total} = (${d.ex1.c.total} ÷ ${d.ex1.c.d}) × ${d.ex1.c.n} = ${qc} × ${d.ex1.c.n} = <b>${ac}</b></li>
       <li><b>2)</b> ${frac(d.ex1.pb.n, d.ex1.pb.d)} de ${d.ex1.pb.total} = (${d.ex1.pb.total} ÷ ${d.ex1.pb.d}) × ${d.ex1.pb.n} = ${qp} × ${d.ex1.pb.n} = <b>${ap}</b>. Donc <b>${ap} élèves</b> viennent à vélo.</li>
     </ul>`;
-    setFeedback(1, pts, 2, pts === 2 ? "Parfait !" : "Vérifie bien tes divisions avant de multiplier.", corr);
+    setFeedback(1, pts, 2, pts === 2 ? "Parfait !" : "Vérifie bien tes divisions avant de multiplier.", corr, silent);
   }
   else if (id === 2) {
     const aa = d.ex2.p50 * 0.5, ab = d.ex2.p25 * 0.25, ac = d.ex2.p20 * 0.2, ad = d.ex2.p75 * 0.75;
@@ -1428,7 +1498,7 @@ function checkExo(id) {
       <li><b>c)</b> 20 % de ${d.ex2.p20} = le cinquième de ${d.ex2.p20} = ${d.ex2.p20} ÷ 5 = <b>${ac}</b></li>
       <li><b>d)</b> 75 % de ${d.ex2.p75} = les trois quarts de ${d.ex2.p75} = (${d.ex2.p75} ÷ 4) × 3 = ${d.ex2.p75/4} × 3 = <b>${ad}</b></li>
     </ul>`;
-    setFeedback(2, pts, 2, pts === 2 ? "Excellent !" : "Pense aux fractions simples : 50 % = la moitié, 25 % = le quart, 20 % = le cinquième, 75 % = les trois quarts.", corr);
+    setFeedback(2, pts, 2, pts === 2 ? "Excellent !" : "Pense aux fractions simples : 50 % = la moitié, 25 % = le quart, 20 % = le cinquième, 75 % = les trois quarts.", corr, silent);
   }
   else if (id === 3) {
     let pts = 0;
@@ -1443,7 +1513,7 @@ function checkExo(id) {
       <li><b>2)</b> Entre ${fmtFR(d.ex3.d1,1)} et ${fmtFR(d.ex3.d2,1)}, il y a 10 graduations (chaque graduation vaut 0,01). Le point M se place donc à <b>${fmtFR(d.ex3.mVal,2)}</b>.</li>
       <li><b>3)</b> L’encadrement au dixième de ${fmtFR(d.ex3.mVal,2)} est : <b>${fmtFR(d.ex3.d1,1)} &lt; ${fmtFR(d.ex3.mVal,2)} &lt; ${fmtFR(d.ex3.d2,1)}</b>.</li>
     </ul>`;
-    setFeedback(3, pts, 2, pts === 2 ? "Très bien !" : "Compte bien le nombre de parts entre deux entiers pour le dénominateur.", corr);
+    setFeedback(3, pts, 2, pts === 2 ? "Très bien !" : "Compte bien le nombre de parts entre deux entiers pour le dénominateur.", corr, silent);
   }
   else if (id === 4) {
     let pts = 0;
@@ -1458,7 +1528,7 @@ function checkExo(id) {
       <li><b>3) a)</b> ${frac(d.ex4.f1Num,100)} = ${frac(d.ex4.f1Ent*100,100)} + ${frac(d.ex4.f1Rem,100)} = <b>${d.ex4.f1Ent} + ${frac(d.ex4.f1Rem,100)}</b>.</li>
       <li><b>b)</b> ${d.ex4.f2Ent} + ${frac(d.ex4.f2Num,10)} = ${frac(d.ex4.f2Ent*10,10)} + ${frac(d.ex4.f2Num,10)} = <b>${frac(d.ex4.f2Ans,10)}</b>.</li>
     </ul>`;
-    setFeedback(4, pts, 2, pts === 2 ? "Bravo !" : "Attention à la différence entre « chiffre des dixièmes » et « nombre de dixièmes ».", corr);
+    setFeedback(4, pts, 2, pts === 2 ? "Bravo !" : "Attention à la différence entre « chiffre des dixièmes » et « nombre de dixièmes ».", corr, silent);
   }
   else if (id === 5) {
     let pts = 0;
@@ -1475,7 +1545,7 @@ function checkExo(id) {
       }).join('')}
       <li><b>2)</b> ${d.ex5.jLeft.ent} + ${frac(d.ex5.jLeft.num, d.ex5.jLeft.den)} = ${d.ex5.jLeft.ent} + 0,3 = <b>7,3</b> et ${d.ex5.jRight.ent} + ${frac(d.ex5.jRight.num, d.ex5.jRight.den)} = ${d.ex5.jRight.ent} + 2,38 = <b>9,38</b>. Comme 7,3 &lt; 9,38, le signe est <b>&lt;</b>.</li>
     </ul>`;
-    setFeedback(5, pts, 2, pts === 2 ? "Parfait !" : "Compare d’abord les parties entières, puis les dixièmes, centièmes, millièmes.", corr);
+    setFeedback(5, pts, 2, pts === 2 ? "Parfait !" : "Compare d’abord les parties entières, puis les dixièmes, centièmes, millièmes.", corr, silent);
   }
   else if (id === 6) {
     const checkOrder = (group, dir) => {
@@ -1500,7 +1570,7 @@ function checkExo(id) {
       <li><b>1) Ordre décroissant</b> (du plus grand au plus petit) :<br>${descSorted.map(x => `${x.html}`).join(' &gt; ')}</li>
       <li><b>2) Ordre croissant</b> (du plus petit au plus grand) :<br>On convertit d’abord les fractions en écriture décimale :<br>${ascSorted.map(x => `${x.html} (= ${fmtFR(x.val)})`).join(' &lt; ')}</li>
     </ul>`;
-    setFeedback(6, pts, 2, pts === 2 ? "Classements parfaits !" : "Vérifie que toutes les étiquettes sont placées et convertis les fractions en décimaux.", corr);
+    setFeedback(6, pts, 2, pts === 2 ? "Classements parfaits !" : "Vérifie que toutes les étiquettes sont placées et convertis les fractions en décimaux.", corr, silent);
   }
   else if (id === 7) {
     let pts = 0;
@@ -1523,7 +1593,7 @@ function checkExo(id) {
         return `${'ab'[i]}) <b>${fmtFR(fl,1)}</b> &lt; ${it.html} &lt; <b>${fmtFR(cl,1)}</b>`;
       }).join('<br>')}</li>
     </ul>`;
-    setFeedback(7, pts, 1.5, pts === 1.5 ? "Excellent !" : "À l’unité, l’écart entre les deux bornes est 1. Au dixième, l’écart est 0,1.", corr);
+    setFeedback(7, pts, 1.5, pts === 1.5 ? "Excellent !" : "À l’unité, l’écart entre les deux bornes est 1. Au dixième, l’écart est 0,1.", corr, silent);
   }
   else if (id === 8) {
     let pts = 0;
@@ -1537,7 +1607,7 @@ function checkExo(id) {
         a) 6,1 &lt; <b>7</b> &lt; 8,2 &nbsp;|&nbsp; b) 5,1 &lt; <b>5,15</b> &lt; 5,2 &nbsp;|&nbsp; c) 0,17 &lt; <b>0,175</b> &lt; 0,18 &nbsp;|&nbsp; d) 3 &lt; <b>3,005</b> &lt; 3,01</li>
       <li><b>2) Faux</b> : entre deux nombres décimaux, on peut toujours en intercaler une infinité d’autres en ajoutant un chiffre au rang suivant. Par exemple : 3,999 &lt; <b>3,999 5</b> &lt; 4.</li>
     </ul>`;
-    setFeedback(8, pts, 1.5, pts === 1.5 ? "Bravo !" : "On peut toujours intercaler un nombre en ajoutant des chiffres après la virgule (ex : 3,9995).", corr);
+    setFeedback(8, pts, 1.5, pts === 1.5 ? "Bravo !" : "On peut toujours intercaler un nombre en ajoutant des chiffres après la virgule (ex : 3,9995).", corr, silent);
   }
   else if (id === 9) {
     const ok = Math.abs(parseFR(val('ex9-ans')) - d.ex9.ans) < 1e-6;
@@ -1549,7 +1619,7 @@ function checkExo(id) {
       <li>Contient le chiffre ${d.ex9.ch} ⇒ chiffre des millièmes = <b>${d.ex9.ch}</b>.</li>
       <li>Le nombre cherché est donc <b>${fmtFR(d.ex9.ans)}</b>.</li>
     </ul>`;
-    setFeedback(9, ok ? 1 : 0, 1, ok ? "Énigme résolue !" : "Un nombre à 5 chiffres entre ces bornes a 2 chiffres avant la virgule et 3 après.", corr);
+    setFeedback(9, ok ? 1 : 0, 1, ok ? "Énigme résolue !" : "Un nombre à 5 chiffres entre ces bornes a 2 chiffres avant la virgule et 3 après.", corr, silent);
   }
   else if (id === 10) {
     const livre = d.ex10.total / d.ex10.d * d.ex10.n;
@@ -1564,7 +1634,7 @@ function checkExo(id) {
       <li><b>2) Prix des stylos :</b> ${d.ex10.pct} % de ${d.ex10.total} € = (${d.ex10.total} × ${d.ex10.pct}) ÷ 100 = <b>${stylos} €</b>.</li>
       <li><b>3) Argent restant :</b> ${d.ex10.total} − (${livre} + ${stylos}) = ${d.ex10.total} − ${livre+stylos} = <b>${reste} €</b>.</li>
     </ul>`;
-    setFeedback(10, pts, 3, pts === 3 ? "Problème parfaitement résolu !" : "Calcule d’abord la fraction pour le livre, puis le pourcentage pour les stylos, puis soustrais le tout à " + d.ex10.total + " €.", corr);
+    setFeedback(10, pts, 3, pts === 3 ? "Problème parfaitement résolu !" : "Calcule d’abord la fraction pour le livre, puis le pourcentage pour les stylos, puis soustrais le tout à " + d.ex10.total + " €.", corr, silent);
   }
   else if (id === 11) {
     let pts = 0;
@@ -1578,7 +1648,7 @@ function checkExo(id) {
         return `<li><b>${'abcd'[i]})</b> ${it.html} = ${fmtFR(it.val)} ⇒ <b>${fl} &lt; ${it.html} &lt; ${fl+1}</b></li>`;
       }).join('')}
     </ul>`;
-    setFeedback(11, pts, 1, pts === 1 ? "Parfait !" : "Écris chaque fraction en écriture décimale pour trouver la partie entière.", corr);
+    setFeedback(11, pts, 1, pts === 1 ? "Parfait !" : "Écris chaque fraction en écriture décimale pour trouver la partie entière.", corr, silent);
   }
 }
 
@@ -1587,10 +1657,31 @@ function val(id) {
   return el ? el.value : '';
 }
 
+function collectJustifications() {
+  const map = {
+    ex1_q1: 'work-ex1-1',
+    ex1_q2: 'work-ex1-2',
+    ex2: 'work-ex2',
+    ex5_q2: 'work-ex5-2',
+    ex8_q2: 'work-ex8-2',
+    ex9: 'work-ex9',
+    ex10_q1: 'work-ex10-1',
+    ex10_q2: 'work-ex10-2',
+    ex10_q3: 'work-ex10-3'
+  };
+  const out = {};
+  for (const [key, id] of Object.entries(map)) {
+    const txt = (val(id) || '').trim();
+    if (txt) out[key] = txt;
+  }
+  return out;
+}
+
 // ================= BILAN =================
 function renderBilan() {
   const total = Object.values(state.scores).reduce((a,b) => a+b, 0);
   const calcList = EXO_META.filter(e => state.calcUsedOn[e.id]).map(e => `Ex ${e.id}`);
+  const dur = getDurationStats();
   const rows = EXO_META.map(ex => {
     const sc = state.scores[ex.id] !== undefined ? `${fmtFR(state.scores[ex.id])} / ${fmtFR(ex.maxPts)}` : 'Non vérifié';
     const used = state.calcUsedOn[ex.id] ? '<span style="color:#b45309;font-weight:bold;">🖩 Consultée</span>' : 'Non utilisée';
@@ -1605,6 +1696,7 @@ function renderBilan() {
   document.getElementById('bilan-content').innerHTML = `
     <div class="bilan-summary">
       <div class="stat-box"><div>Note globale</div><div class="big">${fmtFR(Math.round(total*100)/100)} / 20</div></div>
+      <div class="stat-box"><div>Temps passé</div><div class="big">${formatDuration(dur.dureeSecondes)}</div><div style="font-size:0.8rem;color:var(--muted);">${state.submitted ? 'Durée enregistrée à l’envoi' : 'Chronomètre en cours'}</div></div>
       <div class="stat-box"><div>Calculatrice consultée</div><div class="big" style="color:${calcList.length?'#b45309':'#15803d'};">${calcList.length ? calcList.length + ' ex.' : 'Aucun'}</div><div style="font-size:0.8rem;color:var(--muted);">${calcList.length ? calcList.join(', ') : 'Travail 100 % sans calculatrice'}</div></div>
     </div>
     <table class="bilan-table">
@@ -1614,36 +1706,85 @@ function renderBilan() {
   `;
 }
 
-// ================= EXPORT CSV POUR EXCEL / PRONOTE =================
-function exportCSV() {
-  const nom = (val('st-nom') || 'Eleve').trim();
+// ================= PAYLOAD & EXPORTS SECOURS (CSV / JSON) =================
+function buildPayload() {
+  const nom = (val('st-nom') || '').trim();
   const prenom = (val('st-prenom') || '').trim();
   const classe = (val('st-classe') || '').trim();
   const date = (val('st-date') || '').trim();
-  const total = Object.values(state.scores).reduce((a,b) => a+b, 0);
-  const note = fmtFR(Math.round(total*100)/100);
+  const total = Math.round(Object.values(state.scores).reduce((a,b) => a+b, 0) * 100) / 100;
   const calcList = EXO_META.filter(e => state.calcUsedOn[e.id]).map(e => `Ex ${e.id}`).join(' ');
+  const dur = getDurationStats();
+  const scoresDetail = {};
+  EXO_META.forEach(ex => {
+    scoresDetail[`ex${ex.id}`] = state.scores[ex.id] !== undefined ? state.scores[ex.id] : '';
+  });
+  return {
+    controle: CONTROLE_ID,
+    nom,
+    prenom,
+    classe,
+    date,
+    dureeLisible: dur.dureeLisible,
+    dureeSecondes: dur.dureeSecondes,
+    noteGlobale: fmtFR(total),
+    calculatrice: calcList || 'Non utilisée',
+    scores: scoresDetail,
+    justifications: collectJustifications()
+  };
+}
 
-  // Séparateur point-virgule pour ouverture directe dans Excel (version FR)
-  const headers = ['NOM', 'Prénom', 'Date', 'Note globale', 'Classe', 'Calculatrice'];
-  const row = [nom, prenom, date, note, classe, calcList || 'Non utilisée'];
-  const csv = '\uFEFF' + headers.join(';') + '\n' + row.map(v => `"${String(v).replace(/"/g, '""')}"`).join(';') + '\n';
-
-  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+function downloadBlob(content, filename, mimeType) {
+  const blob = new Blob([content], { type: mimeType });
   const link = document.createElement('a');
   link.href = URL.createObjectURL(blob);
-  const safeName = `${nom}_${prenom}`.replace(/[^a-zA-Z0-9_-]/g, '_');
-  link.download = `resultats_controle_${safeName || 'eleve'}.csv`;
+  link.download = filename;
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+}
+
+function exportCSV() {
+  ensureAllExercisesScored();
+  renderBilan();
+  const p = buildPayload();
+  const headers = [
+    'Contrôle', 'NOM', 'Prénom', 'Classe', 'Date',
+    'Temps passé', 'Durée (s)', 'Note globale', 'Calculatrice',
+    'Ex 1', 'Ex 2', 'Ex 3', 'Ex 4', 'Ex 5', 'Ex 6', 'Ex 7', 'Ex 8', 'Ex 9', 'Ex 10', 'Ex 11',
+    'Justifications'
+  ];
+  const row = [
+    p.controle, p.nom || 'Eleve', p.prenom, p.classe, p.date,
+    p.dureeLisible, p.dureeSecondes, p.noteGlobale, p.calculatrice,
+    p.scores.ex1, p.scores.ex2, p.scores.ex3, p.scores.ex4, p.scores.ex5,
+    p.scores.ex6, p.scores.ex7, p.scores.ex8, p.scores.ex9, p.scores.ex10, p.scores.ex11,
+    JSON.stringify(p.justifications)
+  ];
+  const csv = '\uFEFF' + headers.join(';') + '\n' + row.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(';') + '\n';
+  const safeName = `${p.classe || ''}_${p.nom || 'eleve'}_${p.prenom || ''}`.replace(/[^a-zA-Z0-9_-]/g, '_').replace(/^_+|_+$/g, '');
+  downloadBlob(csv, `resultats_${CONTROLE_ID}_${safeName || 'eleve'}.csv`, 'text/csv;charset=utf-8;');
+}
+
+function exportJSON() {
+  ensureAllExercisesScored();
+  renderBilan();
+  const p = buildPayload();
+  const safeName = `${p.classe || ''}_${p.nom || 'eleve'}_${p.prenom || ''}`.replace(/[^a-zA-Z0-9_-]/g, '_').replace(/^_+|_+$/g, '');
+  downloadBlob(JSON.stringify(p, null, 2), `copie_${CONTROLE_ID}_${safeName || 'eleve'}.json`, 'application/json;charset=utf-8;');
 }
 
 // ================= NOUVELLES VALEURS =================
 function regenerateAll() {
   state.scores = {};
   state.attempts = {};
+  state.calcUsedOn = {};
   state.mPlaced = null;
+  state.submitted = false;
+  state.startedAt = Date.now();
+  state.activeSeconds = 0;
+  state.submittedDuration = null;
   state.data = buildData(true);
   fixDynamicVals(state.data);
   updateGlobalScore();
@@ -1719,69 +1860,105 @@ function calcEval() {
   document.addEventListener('mouseup', () => dragging = false);
 })();
 
-
-// ================= ENVOI AUTOMATIQUE VERS GOOGLE APPS SCRIPT =================
-const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxORCIItm7Q-TWXALHBpKMVSI2pMXD1IX6TJfT9Sq5Vb6M4wC7K-volOdaBXqzaCx6Z/exec';
-state.submitted = false;
-
-function buildPayload() {
-  const nom = (val('st-nom') || '').trim();
-  const prenom = (val('st-prenom') || '').trim();
-  const classe = (val('st-classe') || '').trim();
-  const date = (val('st-date') || '').trim();
-  const total = Math.round(Object.values(state.scores).reduce((a,b) => a+b, 0) * 100) / 100;
-  const calcList = EXO_META.filter(e => state.calcUsedOn[e.id]).map(e => `Ex ${e.id}`).join(' ');
-  const scoresDetail = {};
-  EXO_META.forEach(ex => {
-    scoresDetail[`ex${ex.id}`] = state.scores[ex.id] !== undefined ? state.scores[ex.id] : null;
-  });
-  return {
-    nom,
-    prenom,
-    classe,
-    date,
-    noteGlobale: fmtFR(total),
-    calculatrice: calcList || 'Non utilisée',
-    scores: scoresDetail
-  };
+// ================= ENVOI VÉRIFIÉ VERS GOOGLE APPS SCRIPT =================
+function setSendStatus(type, htmlMsg) {
+  const statusEl = document.getElementById('send-status');
+  if (!statusEl) return;
+  statusEl.className = `send-status-box show ${type}`;
+  statusEl.innerHTML = htmlMsg;
 }
 
 async function envoyerResultats(force = false) {
-  const statusEl = document.getElementById('send-status');
   const btnEl = document.getElementById('btn-send-copy');
   if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes('COLLE_TON_URL_WEB_APP_ICI')) {
-    if (statusEl) statusEl.innerHTML = '<span style="color:#b91c1c;font-weight:bold;">⚠️ URL Apps Script non configurée dans le fichier HTML.</span>';
+    setSendStatus('err', '<strong>⚠️ Configuration manquante :</strong> l’URL Apps Script n’est pas configurée dans le fichier HTML.');
     return;
   }
+
   const nom = (val('st-nom') || '').trim();
   const prenom = (val('st-prenom') || '').trim();
   if (!nom || !prenom) {
-    if (statusEl) statusEl.innerHTML = '<span style="color:#b45309;font-weight:bold;">⚠️ Renseigne au moins le Nom et le Prénom avant l’envoi.</span>';
+    setSendStatus('warn', '<strong>⚠️ Informations manquantes :</strong> renseigne au moins ton <b>Nom</b> et ton <b>Prénom</b> en haut de la page avant d’envoyer ta copie.');
     return;
   }
+
   if (state.submitted && !force) {
-    if (statusEl) statusEl.innerHTML = '<span style="color:#15803d;font-weight:bold;">✓ Copie déjà envoyée pour cette session.</span>';
+    setSendStatus('ok', '<strong>✓ Copie déjà enregistrée</strong> pour cette session.');
     return;
   }
+
+  // Calcule automatiquement le score des exercices que l'élève aurait oublié de vérifier
+  ensureAllExercisesScored();
+  const durSnapshot = getDurationStats();
+  renderBilan();
+
   const payload = buildPayload();
-  if (btnEl) { btnEl.disabled = true; btnEl.textContent = '⏳ Envoi en cours...'; }
+  payload.dureeLisible = durSnapshot.dureeLisible;
+  payload.dureeSecondes = durSnapshot.dureeSecondes;
+
+  if (btnEl) {
+    btnEl.disabled = true;
+    btnEl.textContent = '⏳ Envoi et vérification...';
+  }
+  setSendStatus('warn', '⏳ Transmission de ta copie vers la feuille du professeur en cours...');
+
   try {
-    await fetch(APPS_SCRIPT_URL, {
+    // Requête CORS simple (text/plain) : pas de preflight OPTIONS et vraie lecture de la réponse Apps Script
+    const response = await fetch(APPS_SCRIPT_URL, {
       method: 'POST',
-      mode: 'no-cors',
+      redirect: 'follow',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(payload)
     });
-    state.submitted = true;
-    if (btnEl) { btnEl.textContent = '✓ Copie envoyée'; }
-    if (statusEl) {
-      statusEl.innerHTML = '<span style="color:#15803d;font-weight:bold;">✓ Réponses transmises à la Google Sheet (vérifie la ligne côté professeur).</span>';
+
+    if (!response.ok) {
+      throw new Error(`Le serveur a répondu avec le code HTTP ${response.status}.`);
     }
+
+    const rawText = await response.text();
+    let parsed = null;
+    try { parsed = JSON.parse(rawText); } catch (ignore) {}
+
+    if (parsed && parsed.status === 'ok') {
+      state.submitted = true;
+      state.submittedDuration = durSnapshot;
+      renderBilan();
+      if (btnEl) btnEl.textContent = '✓ Copie envoyée';
+      setSendStatus(
+        'ok',
+        `<strong>✓ Copie bien enregistrée !</strong> Onglet : <b>${parsed.sheet || CONTROLE_ID}</b> — Temps enregistré : <b>${durSnapshot.dureeLisible}</b>.`
+      );
+      return;
+    }
+
+    if (rawText.trim() === 'OK') {
+      state.submitted = true;
+      state.submittedDuration = durSnapshot;
+      renderBilan();
+      if (btnEl) btnEl.textContent = '✓ Copie envoyée';
+      setSendStatus(
+        'ok',
+        `<strong>✓ Copie bien enregistrée !</strong> Temps enregistré : <b>${durSnapshot.dureeLisible}</b>.`
+      );
+      return;
+    }
+
+    if (parsed && parsed.status === 'error') {
+      throw new Error(parsed.message || 'Erreur interne Apps Script.');
+    }
+
+    // Cas fréquent : redirection vers une page de connexion Google si "Qui a accès" != "Tout le monde"
+    throw new Error('Réponse inattendue (vérifie que le déploiement Apps Script est bien en « Nouvelle version » et « Qui a accès : Tout le monde »).');
   } catch (err) {
-    if (btnEl) { btnEl.disabled = false; btnEl.textContent = '📤 Envoyer ma copie'; }
-    if (statusEl) {
-      statusEl.innerHTML = '<span style="color:#b91c1c;font-weight:bold;">✗ Échec de l’envoi : utilise l’export CSV / PDF en secours.</span>';
+    if (btnEl) {
+      btnEl.disabled = false;
+      btnEl.textContent = '🔄 Réessayer l’envoi';
     }
+    setSendStatus(
+      'err',
+      `<strong>✗ Échec de l’envoi automatique :</strong> ${err.message}<br>` +
+      `Tu peux réessayer ou cliquer sur <b>📥 Exporter (CSV / Excel)</b> ou <b>💾 Copie de secours (.json)</b> pour sauvegarder ton travail.`
+    );
   }
 }
 
