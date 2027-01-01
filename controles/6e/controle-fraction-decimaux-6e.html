@@ -50,12 +50,7 @@
   .topbar-title h1 { font-size: 1.15rem; font-weight: bold; }
   .topbar-title p { font-size: 0.8rem; opacity: 0.85; }
 
-  .topbar-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
-  }
+  .topbar-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
   .btn {
     border: none;
@@ -79,6 +74,7 @@
   .btn-primary { background: var(--primary-light); color: #fff; }
   .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
   .btn-success { background: var(--success); color: #fff; }
+  .btn-sm { padding: 5px 10px; font-size: 0.8rem; }
 
   .student-bar { max-width: 1000px; margin: 14px auto 0; padding: 0 16px; }
   .student-card {
@@ -95,38 +91,11 @@
   }
   .student-fields { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
   .student-fields label { font-weight: 600; color: var(--muted); font-size: 0.82rem; }
-  .student-fields input {
-    border: 1px solid var(--border);
-    border-radius: 5px;
-    padding: 4px 8px;
-    font-size: 0.88rem;
-    width: 120px;
-  }
-  .score-badge {
-    background: #eff6ff;
-    border: 1px solid #bfdbfe;
-    color: var(--primary);
-    font-weight: bold;
-    padding: 5px 12px;
-    border-radius: 999px;
-    font-size: 0.95rem;
-  }
+  .student-fields input { border: 1px solid var(--border); border-radius: 5px; padding: 4px 8px; font-size: 0.88rem; width: 120px; }
+  .score-badge { background: #eff6ff; border: 1px solid #bfdbfe; color: var(--primary); font-weight: bold; padding: 5px 12px; border-radius: 999px; font-size: 0.95rem; }
 
   .nav-tabs { max-width: 1000px; margin: 12px auto 0; padding: 0 16px; display: flex; flex-wrap: wrap; gap: 6px; }
-  .tab-btn {
-    background: #fff;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 7px 11px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    cursor: pointer;
-    color: var(--text);
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    transition: all 0.15s;
-  }
+  .tab-btn { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 7px 11px; font-size: 0.85rem; font-weight: 600; cursor: pointer; color: var(--text); display: inline-flex; align-items: center; gap: 5px; transition: all 0.15s; }
   .tab-btn:hover { background: #e2e8f0; }
   .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
   .tab-btn.done { border-color: var(--success); background: #f0fdf4; color: var(--success); }
@@ -134,96 +103,28 @@
   .calc-dot { font-size: 0.78rem; }
 
   .container { max-width: 1000px; margin: 14px auto; padding: 0 16px; }
-
-  .exo-page {
-    display: none;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 24px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-  }
+  .exo-page { display: none; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
   .exo-page.active { display: block; }
 
-  .exo-header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    border-bottom: 2px solid #e2e8f0;
-    padding-bottom: 12px;
-    margin-bottom: 18px;
-  }
-  .exo-title {
-    font-size: 1.2rem;
-    font-weight: bold;
-    color: var(--primary);
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
+  .exo-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 2px solid #e2e8f0; padding-bottom: 12px; margin-bottom: 18px; }
+  .exo-title { font-size: 1.2rem; font-weight: bold; color: var(--primary); text-decoration: underline; text-underline-offset: 4px; }
   .exo-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   .comp-tags { display: inline-flex; align-items: center; gap: 6px; }
   .comp-icon { width: 28px; height: 28px; vertical-align: middle; }
   .comp-icon-sm { width: 20px; height: 20px; vertical-align: middle; }
 
-  .calc-used-badge {
-    display: none;
-    background: var(--warn-bg);
-    color: var(--warn);
-    border: 1px solid #fcd34d;
-    border-radius: 999px;
-    padding: 3px 10px;
-    font-size: 0.78rem;
-    font-weight: 700;
-    align-items: center;
-    gap: 4px;
-  }
+  .calc-used-badge { display: none; background: var(--warn-bg); color: var(--warn); border: 1px solid #fcd34d; border-radius: 999px; padding: 3px 10px; font-size: 0.78rem; font-weight: 700; align-items: center; gap: 4px; }
   .calc-used-badge.show { display: inline-flex; }
 
-  .legend-bar {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 14px;
-    margin: 12px auto 0;
-    max-width: 1000px;
-    padding: 0 16px;
-    font-size: 0.8rem;
-    color: var(--muted);
-  }
-  .legend-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    background: #fff;
-    border: 1px solid var(--border);
-    padding: 3px 9px;
-    border-radius: 999px;
-  }
+  .legend-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin: 12px auto 0; max-width: 1000px; padding: 0 16px; font-size: 0.8rem; color: var(--muted); }
+  .legend-item { display: inline-flex; align-items: center; gap: 5px; background: #fff; border: 1px solid var(--border); padding: 3px 9px; border-radius: 999px; }
 
   .q-block { margin-bottom: 20px; }
-  .q-title {
-    font-weight: bold;
-    margin-bottom: 8px;
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 10px;
-  }
+  .q-title { font-weight: bold; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
   .pts-label { font-style: italic; font-weight: normal; font-size: 0.85rem; color: var(--muted); white-space: nowrap; }
 
   .inline-grid { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 8px; align-items: center; }
-  .inline-item {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
-    padding: 10px 14px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
+  .inline-item { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 14px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
   .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 3px; font-size: 0.95em; line-height: 1.05; }
   .frac .num { border-bottom: 1.5px solid currentColor; padding: 0 4px 1px; text-align: center; min-width: 18px; }
@@ -232,20 +133,8 @@
   .frac-input input { width: 48px; text-align: center; padding: 2px 4px; font-size: 0.9rem; border: 1px solid var(--border); border-radius: 4px; }
   .frac-input .bar { width: 100%; height: 2px; background: var(--text); margin: 2px 0; }
 
-  input[type="text"], input[type="number"], textarea, select {
-    font-family: inherit;
-    font-size: 0.95rem;
-    border: 1.5px solid var(--border);
-    border-radius: 6px;
-    padding: 5px 8px;
-    color: var(--text);
-    background: #fff;
-  }
-  input[type="text"]:focus, textarea:focus, select:focus {
-    outline: none;
-    border-color: var(--primary-light);
-    box-shadow: 0 0 0 2px rgba(59,130,246,0.2);
-  }
+  input[type="text"], input[type="number"], textarea, select { font-family: inherit; font-size: 0.95rem; border: 1.5px solid var(--border); border-radius: 6px; padding: 5px 8px; color: var(--text); background: #fff; }
+  input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-color: var(--primary-light); box-shadow: 0 0 0 2px rgba(59,130,246,0.2); }
   .inp-sm { width: 68px; text-align: center; }
   .inp-md { width: 110px; text-align: center; }
   .inp-lg { width: 180px; }
@@ -368,22 +257,18 @@
     <button onclick="calcBack()">⌫</button>
     <button class="op" onclick="calcOp('/')">÷</button>
     <button class="op" onclick="calcOp('*')">×</button>
-
     <button onclick="calcNum('7')">7</button>
     <button onclick="calcNum('8')">8</button>
     <button onclick="calcNum('9')">9</button>
     <button class="op" onclick="calcOp('-')">−</button>
-
     <button onclick="calcNum('4')">4</button>
     <button onclick="calcNum('5')">5</button>
     <button onclick="calcNum('6')">6</button>
     <button class="op" onclick="calcOp('+')">+</button>
-
     <button onclick="calcNum('1')">1</button>
     <button onclick="calcNum('2')">2</button>
     <button onclick="calcNum('3')">3</button>
     <button onclick="calcNum(',')">,</button>
-
     <button onclick="calcNum('0')" style="grid-column: span 2;">0</button>
     <button class="eq" onclick="calcEval()">=</button>
   </div>
@@ -403,69 +288,38 @@ const PICTOS = {
   representer: `<svg class="comp-icon" viewBox="0 0 100 100" title="Représenter"><circle cx="50" cy="50" r="48" fill="#bef264"/><g stroke="#1f2937" stroke-width="2.2" fill="none"><line x1="22" y1="76" x2="22" y2="24"/><line x1="16" y1="68" x2="82" y2="68"/><line x1="22" y1="48" x2="80" y2="48"/><path d="M22 68 Q38 18 52 48 T80 28"/></g><path d="M31 48 Q41 25 52 48 Z" fill="rgba(31,41,55,0.22)"/><path d="M52 48 Q64 68 74 48 Z" fill="rgba(31,41,55,0.22)"/><text x="12" y="29" font-size="11" fill="#1f2937" font-weight="bold">y</text><text x="77" y="80" font-size="11" fill="#1f2937" font-weight="bold">x</text></svg>`
 };
 
-const COMP_LABELS = {
-  chercher: "Chercher",
-  modeliser: "Modéliser",
-  representer: "Représenter",
-  raisonner: "Raisonner",
-  calculer: "Calculer",
-  communiquer: "Communiquer"
-};
+const COMP_LABELS = { chercher:"Chercher", modeliser:"Modéliser", representer:"Représenter", raisonner:"Raisonner", calculer:"Calculer", communiquer:"Communiquer" };
 
-function frac(n, d) {
-  return `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`;
-}
-function fmtFR(x, dec) {
-  let s = (dec !== undefined) ? Number(x).toFixed(dec) : String(Number(x));
-  return s.replace('.', ',');
-}
-function parseFR(s) {
-  if (s === null || s === undefined) return NaN;
-  const cleaned = String(s).trim().replace(/\s+/g, '').replace(',', '.');
-  if (cleaned === '') return NaN;
-  return Number(cleaned);
-}
+function frac(n, d) { return `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`; }
+function fmtFR(x, dec) { let s = (dec !== undefined) ? Number(x).toFixed(dec) : String(Number(x)); return s.replace('.', ','); }
+function parseFR(s) { if (s === null || s === undefined) return NaN; const cleaned = String(s).trim().replace(/\s+/g, '').replace(',', '.'); return cleaned === '' ? NaN : Number(cleaned); }
 function rnd(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 function rndInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
 
 function formatDuration(totalSec) {
   const s = Math.max(0, Math.round(totalSec));
-  const h = Math.floor(s / 3600);
-  const m = Math.floor((s % 3600) / 60);
-  const sec = s % 60;
-  if (h > 0) return `${h} h ${String(m).padStart(2, '0')} min ${String(sec).padStart(2, '0')} s`;
-  if (m > 0) return `${m} min ${String(sec).padStart(2, '0')} s`;
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+  if (h > 0) return `${h} h ${String(m).padStart(2,'0')} min ${String(sec).padStart(2,'0')} s`;
+  if (m > 0) return `${m} min ${String(sec).padStart(2,'0')} s`;
   return `${sec} s`;
 }
 
 function setTodayDate() {
   const now = new Date();
-  const dd = String(now.getDate()).padStart(2, '0');
-  const mm = String(now.getMonth() + 1).padStart(2, '0');
-  const yyyy = now.getFullYear();
   const dateInput = document.getElementById('st-date');
-  if (dateInput && !dateInput.value) dateInput.value = `${dd}/${mm}/${yyyy}`;
+  if (dateInput && !dateInput.value) {
+    dateInput.value = `${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')}/${now.getFullYear()}`;
+  }
 }
 
 const state = {
-  currentPage: 1,
-  scores: {},
-  attempts: {},
-  calcUsedOn: {},
-  data: {},
-  mPlaced: null,
-  dndSelected: null,
-  submitted: false,
-  correctionViewed: {},
-  lockedExos: {},
-  startedAt: Date.now(),
-  activeSeconds: 0,
-  submittedDuration: null
+  currentPage: 1, scores: {}, attempts: {}, calcUsedOn: {}, data: {},
+  mPlaced: null, dndSelected: null, submitted: false,
+  correctionViewed: {}, lockedExos: {},
+  startedAt: Date.now(), activeSeconds: 0, submittedDuration: null
 };
 
-setInterval(() => {
-  if (!state.submitted && !document.hidden) state.activeSeconds += 1;
-}, 1000);
+setInterval(() => { if (!state.submitted && !document.hidden) state.activeSeconds += 1; }, 1000);
 
 function getDurationStats() {
   if (state.submittedDuration) return state.submittedDuration;
@@ -493,112 +347,63 @@ const EXO_META = [
 function buildData(random = false) {
   if (!random) {
     return {
-      ex1: { a: { n: 3, d: 4, total: 32 }, b: { n: 2, d: 5, total: 45 }, c: { n: 5, d: 6, total: 42 }, pb: { n: 3, d: 7, total: 28 } },
-      ex2: { p50: 86, p25: 48, p20: 35, p75: 60 },
-      ex3: { sub: 4, aPos: 5, bPos: 11, d1: 2.4, d2: 2.5, mVal: 2.47 },
-      ex4: { num: "253,847", centieme: 4, nbDix: 2538, lettres: "six-cents unités et cent-six millièmes", lettresAns: 600.106, f1Num: 253, f1Ent: 2, f1Rem: 53, f2Ent: 4, f2Num: 7, f2Ans: 47 },
+      ex1: { a:{n:3,d:4,total:32}, b:{n:2,d:5,total:45}, c:{n:5,d:6,total:42}, pb:{n:3,d:7,total:28} },
+      ex2: { p50:86, p25:48, p20:35, p75:60 },
+      ex3: { sub:4, aPos:5, bPos:11, d1:2.4, d2:2.5, mVal:2.47 },
+      ex4: { num:"253,847", centieme:4, nbDix:2538, lettres:"six-cents unités et cent-six millièmes", lettresAns:600.106, f1Num:253, f1Ent:2, f1Rem:53, f2Ent:4, f2Num:7, f2Ans:47 },
       ex5: {
-        pairs: [
-          { lHtml: "3,4", lVal: 3.4, rHtml: "7,1", rVal: 7.1 },
-          { lHtml: "12,01", lVal: 12.01, rHtml: "12,013", rVal: 12.013 },
-          { lHtml: "5,04", lVal: 5.04, rHtml: "5,040", rVal: 5.04 },
-          { lHtml: "0,003", lVal: 0.003, rHtml: "0,0029", rVal: 0.0029 },
-          { lHtml: "2,54", lVal: 2.54, rHtml: frac(25,10), rVal: 2.5 },
-          { lHtml: "5,6", lVal: 5.6, rHtml: frac(56,10), rVal: 5.6 }
+        pairs:[
+          {lHtml:"3,4",lVal:3.4,rHtml:"7,1",rVal:7.1},
+          {lHtml:"12,01",lVal:12.01,rHtml:"12,013",rVal:12.013},
+          {lHtml:"5,04",lVal:5.04,rHtml:"5,040",rVal:5.04},
+          {lHtml:"0,003",lVal:0.003,rHtml:"0,0029",rVal:0.0029},
+          {lHtml:"2,54",lVal:2.54,rHtml:frac(25,10),rVal:2.5},
+          {lHtml:"5,6",lVal:5.6,rHtml:frac(56,10),rVal:5.6}
         ],
-        jLeft: { ent: 7, num: 3, den: 10, val: 7.3 },
-        jRight: { ent: 7, num: 238, den: 100, val: 9.38 }
+        jLeft:{ent:7,num:3,den:10,val:7.3}, jRight:{ent:7,num:238,den:100,val:9.38}
       },
       ex6: {
-        desc: [
-          { id: "d1", html: "22,34", val: 22.34 }, { id: "d2", html: "101,4", val: 101.4 },
-          { id: "d3", html: "23,45", val: 23.45 }, { id: "d4", html: "101,09", val: 101.09 },
-          { id: "d5", html: "102,1", val: 102.1 }, { id: "d6", html: "22,037", val: 22.037 }
-        ],
-        asc: [
-          { id: "a1", html: "8,03", val: 8.03 }, { id: "a2", html: frac(803,10), val: 80.3 },
-          { id: "a3", html: "3,8", val: 3.8 }, { id: "a4", html: frac(83,10), val: 8.3 },
-          { id: "a5", html: frac(308,1000), val: 0.308 }, { id: "a6", html: frac(83,100), val: 0.83 },
-          { id: "a7", html: "0,803", val: 0.803 }
-        ]
+        desc:[{id:"d1",html:"22,34",val:22.34},{id:"d2",html:"101,4",val:101.4},{id:"d3",html:"23,45",val:23.45},{id:"d4",html:"101,09",val:101.09},{id:"d5",html:"102,1",val:102.1},{id:"d6",html:"22,037",val:22.037}],
+        asc:[{id:"a1",html:"8,03",val:8.03},{id:"a2",html:frac(803,10),val:80.3},{id:"a3",html:"3,8",val:3.8},{id:"a4",html:frac(83,10),val:8.3},{id:"a5",html:frac(308,1000),val:0.308},{id:"a6",html:frac(83,100),val:0.83},{id:"a7",html:"0,803",val:0.803}]
       },
-      ex7: {
-        u: [{ html: "13,12", val: 13.12 }, { html: "0,3", val: 0.3 }, { html: "2,999 9", val: 2.9999 }, { html: frac(143,10), val: 14.3 }],
-        d: [{ html: "7,64", val: 7.64 }, { html: "12,045", val: 12.045 }]
-      },
-      ex8: {
-        a: { l: 6.1, r: 8.2, lHtml: "6,1", rHtml: "8,2" },
-        b: { l: 5.1, r: 5.2, lHtml: "5,1", rHtml: "5,2" },
-        c: { l: 0.17, r: 0.18, lHtml: "0,17", rHtml: "0,18" },
-        d: { l: 3, r: 3.01, lHtml: "3", rHtml: `3 + ${frac(1,100)}` }
-      },
-      ex9: { ent: 24, d: 3, c: 5, ch: 8, ans: 24.358 },
-      ex10: { total: 60, n: 2, d: 5, pct: 25 },
-      ex11: [
-        { html: frac(567,10), val: 56.7 }, { html: "8,9", val: 8.9 },
-        { html: frac("32 009","1 000"), val: 32.009 }, { html: `7 + ${frac(789,100)}`, val: 14.89 }
-      ]
+      ex7: { u:[{html:"13,12",val:13.12},{html:"0,3",val:0.3},{html:"2,999 9",val:2.9999},{html:frac(143,10),val:14.3}], d:[{html:"7,64",val:7.64},{html:"12,045",val:12.045}] },
+      ex8: { a:{l:6.1,r:8.2,lHtml:"6,1",rHtml:"8,2"}, b:{l:5.1,r:5.2,lHtml:"5,1",rHtml:"5,2"}, c:{l:0.17,r:0.18,lHtml:"0,17",rHtml:"0,18"}, d:{l:3,r:3.01,lHtml:"3",rHtml:`3 + ${frac(1,100)}`} },
+      ex9: { ent:24, d:3, c:5, ch:8, ans:24.358 },
+      ex10: { total:60, n:2, d:5, pct:25 },
+      ex11: [{html:frac(567,10),val:56.7},{html:"8,9",val:8.9},{html:frac("32 009","1 000"),val:32.009},{html:`7 + ${frac(789,100)}`,val:14.89}]
     };
   }
-
-  const k1 = rndInt(5, 11), k2 = rndInt(5, 11), k3 = rndInt(5, 10), k4 = rndInt(4, 9);
-  const aPos = rndInt(2, 6), bPos = rndInt(8, 11);
-  const d1 = Math.round((rndInt(1, 7) + rndInt(1, 8) / 10) * 10) / 10;
-  const d2 = Math.round((d1 + 0.1) * 10) / 10;
-  const mVal = Math.round((d1 + rndInt(2, 8) / 100) * 100) / 100;
-  const cent = rndInt(1, 9);
-  const e4a = rndInt(1, 5), e4b = rndInt(2, 9), e4c = rndInt(1, 9);
-  const e4NumStr = `${e4a}${e4b}${e4c},${rndInt(1,9)}${cent}${rndInt(1,9)}`;
-  const e4NbDix = Number(`${e4a}${e4b}${e4c}${e4NumStr.split(',')[1][0]}`);
-  const f1Ent = rndInt(2, 6), f1Rem = rndInt(11, 89);
-  const f2Ent = rndInt(2, 8), f2Num = rndInt(1, 9);
-  const linaBase = rnd([40, 60, 80, 100, 120]);
-  const e10Pct = rnd([25, 20, 50]);
-  const ent9 = rndInt(12, 48), d9 = rndInt(1, 8), c9 = rndInt(1, 8), ch9 = rndInt(1, 9);
-  const baseDesc = rndInt(20, 60);
-  const descArr = [baseDesc + 0.34, baseDesc + 79.4, baseDesc + 1.45, baseDesc + 79.09, baseDesc + 80.1, baseDesc + 0.037]
-    .map((v, i) => ({ id: "d"+i, html: fmtFR(v), val: v }));
-  const baseAsc = rndInt(2, 6);
-  const ascArr = [
-    { id: "a1", html: fmtFR(baseAsc + 0.03), val: baseAsc + 0.03 },
-    { id: "a2", html: frac(baseAsc*100 + 3, 10), val: (baseAsc*100 + 3)/10 },
-    { id: "a3", html: fmtFR(3.8), val: 3.8 },
-    { id: "a4", html: frac(baseAsc*10 + 3, 10), val: (baseAsc*10 + 3)/10 },
-    { id: "a5", html: frac(308, 1000), val: 0.308 },
-    { id: "a6", html: frac(baseAsc*10 + 3, 100), val: (baseAsc*10 + 3)/100 },
-    { id: "a7", html: fmtFR(0.803), val: 0.803 }
+  const k1=rndInt(5,11), k2=rndInt(5,11), k3=rndInt(5,10), k4=rndInt(4,9);
+  const aPos=rndInt(2,6), bPos=rndInt(8,11);
+  const d1=Math.round((rndInt(1,7)+rndInt(1,8)/10)*10)/10, d2=Math.round((d1+0.1)*10)/10;
+  const mVal=Math.round((d1+rndInt(2,8)/100)*100)/100;
+  const cent=rndInt(1,9), e4a=rndInt(1,5), e4b=rndInt(2,9), e4c=rndInt(1,9);
+  const e4NumStr=`${e4a}${e4b}${e4c},${rndInt(1,9)}${cent}${rndInt(1,9)}`;
+  const e4NbDix=Number(`${e4a}${e4b}${e4c}${e4NumStr.split(',')[1][0]}`);
+  const f1Ent=rndInt(2,6), f1Rem=rndInt(11,89), f2Ent=rndInt(2,8), f2Num=rndInt(1,9);
+  const linaBase=rnd([40,60,80,100,120]), e10Pct=rnd([25,20,50]);
+  const ent9=rndInt(12,48), d9=rndInt(1,8), c9=rndInt(1,8), ch9=rndInt(1,9);
+  const baseDesc=rndInt(20,60);
+  const descArr=[baseDesc+0.34,baseDesc+79.4,baseDesc+1.45,baseDesc+79.09,baseDesc+80.1,baseDesc+0.037].map((v,i)=>({id:"d"+i,html:fmtFR(v),val:v}));
+  const baseAsc=rndInt(2,6);
+  const ascArr=[
+    {id:"a1",html:fmtFR(baseAsc+0.03),val:baseAsc+0.03},{id:"a2",html:frac(baseAsc*100+3,10),val:(baseAsc*100+3)/10},
+    {id:"a3",html:fmtFR(3.8),val:3.8},{id:"a4",html:frac(baseAsc*10+3,10),val:(baseAsc*10+3)/10},
+    {id:"a5",html:frac(308,1000),val:0.308},{id:"a6",html:frac(baseAsc*10+3,100),val:(baseAsc*10+3)/100},{id:"a7",html:fmtFR(0.803),val:0.803}
   ];
-  const ex11a = rndInt(234, 789), ex11b = rndInt(3, 18) + rndInt(1, 9)/10, ex11c = rndInt(12001, 45099), ex11d = rndInt(2, 8), ex11dNum = rndInt(215, 789);
-
+  const ex11a=rndInt(234,789), ex11b=rndInt(3,18)+rndInt(1,9)/10, ex11c=rndInt(12001,45099), ex11d=rndInt(2,8), ex11dNum=rndInt(215,789);
   return {
-    ex1: { a: { n: 3, d: 4, total: 4 * k1 }, b: { n: 2, d: 5, total: 5 * k2 }, c: { n: 5, d: 6, total: 6 * k3 }, pb: { n: 3, d: 7, total: 7 * k4 } },
-    ex2: { p50: 2 * rndInt(18, 49), p25: 4 * rndInt(8, 22), p20: 5 * rndInt(5, 15), p75: 4 * rndInt(9, 20) },
-    ex3: { sub: 4, aPos, bPos, d1, d2, mVal },
-    ex4: { num: e4NumStr, centieme: cent, nbDix: e4NbDix, lettres: "six-cents unités et cent-six millièmes", lettresAns: 600.106, f1Num: f1Ent * 100 + f1Rem, f1Ent, f1Rem, f2Ent, f2Num, f2Ans: f2Ent * 10 + f2Num },
-    ex5: {
-      pairs: [
-        { lHtml: fmtFR(rndInt(2,5)+0.4), lVal: 3.4, rHtml: fmtFR(rndInt(6,9)+0.1), rVal: 7.1 },
-        { lHtml: "12,01", lVal: 12.01, rHtml: "12,013", rVal: 12.013 },
-        { lHtml: "5,04", lVal: 5.04, rHtml: "5,040", rVal: 5.04 },
-        { lHtml: "0,003", lVal: 0.003, rHtml: "0,0029", rVal: 0.0029 },
-        { lHtml: "2,54", lVal: 2.54, rHtml: frac(25,10), rVal: 2.5 },
-        { lHtml: "5,6", lVal: 5.6, rHtml: frac(56,10), rVal: 5.6 }
-      ],
-      jLeft: { ent: 7, num: 3, den: 10, val: 7.3 },
-      jRight: { ent: 7, num: 238, den: 100, val: 9.38 }
-    },
-    ex6: { desc: descArr, asc: ascArr },
-    ex7: {
-      u: [{ html: fmtFR(rndInt(10, 29) + rndInt(11, 89)/100), val: 0 }, { html: fmtFR(rndInt(1, 9)/10), val: 0 }, { html: fmtFR(rndInt(2, 9) + 0.9999), val: 0 }, { html: frac(rndInt(112, 198), 10), val: 0 }],
-      d: [{ html: fmtFR(rndInt(4, 9) + rndInt(11, 89)/100), val: 0 }, { html: fmtFR(rndInt(11, 18) + rndInt(11, 89)/1000), val: 0 }]
-    },
-    ex8: { a: { l: 6.1, r: 8.2, lHtml: "6,1", rHtml: "8,2" }, b: { l: 5.1, r: 5.2, lHtml: "5,1", rHtml: "5,2" }, c: { l: 0.17, r: 0.18, lHtml: "0,17", rHtml: "0,18" }, d: { l: 3, r: 3.01, lHtml: "3", rHtml: `3 + ${frac(1,100)}` } },
-    ex9: { ent: ent9, d: d9, c: c9, ch: ch9, ans: Number(`${ent9}.${d9}${c9}${ch9}`) },
-    ex10: { total: linaBase, n: 2, d: 5, pct: e10Pct },
-    ex11: [
-      { html: frac(ex11a, 10), val: ex11a / 10 }, { html: fmtFR(ex11b), val: ex11b },
-      { html: frac(ex11c, 1000), val: ex11c / 1000 }, { html: `${ex11d} + ${frac(ex11dNum, 100)}`, val: ex11d + ex11dNum / 100 }
-    ]
+    ex1:{a:{n:3,d:4,total:4*k1},b:{n:2,d:5,total:5*k2},c:{n:5,d:6,total:6*k3},pb:{n:3,d:7,total:7*k4}},
+    ex2:{p50:2*rndInt(18,49),p25:4*rndInt(8,22),p20:5*rndInt(5,15),p75:4*rndInt(9,20)},
+    ex3:{sub:4,aPos,bPos,d1,d2,mVal},
+    ex4:{num:e4NumStr,centieme:cent,nbDix:e4NbDix,lettres:"six-cents unités et cent-six millièmes",lettresAns:600.106,f1Num:f1Ent*100+f1Rem,f1Ent,f1Rem,f2Ent,f2Num,f2Ans:f2Ent*10+f2Num},
+    ex5:{pairs:[{lHtml:fmtFR(rndInt(2,5)+0.4),lVal:3.4,rHtml:fmtFR(rndInt(6,9)+0.1),rVal:7.1},{lHtml:"12,01",lVal:12.01,rHtml:"12,013",rVal:12.013},{lHtml:"5,04",lVal:5.04,rHtml:"5,040",rVal:5.04},{lHtml:"0,003",lVal:0.003,rHtml:"0,0029",rVal:0.0029},{lHtml:"2,54",lVal:2.54,rHtml:frac(25,10),rVal:2.5},{lHtml:"5,6",lVal:5.6,rHtml:frac(56,10),rVal:5.6}],jLeft:{ent:7,num:3,den:10,val:7.3},jRight:{ent:7,num:238,den:100,val:9.38}},
+    ex6:{desc:descArr,asc:ascArr},
+    ex7:{u:[{html:fmtFR(rndInt(10,29)+rndInt(11,89)/100),val:0},{html:fmtFR(rndInt(1,9)/10),val:0},{html:fmtFR(rndInt(2,9)+0.9999),val:0},{html:frac(rndInt(112,198),10),val:0}],d:[{html:fmtFR(rndInt(4,9)+rndInt(11,89)/100),val:0},{html:fmtFR(rndInt(11,18)+rndInt(11,89)/1000),val:0}]},
+    ex8:{a:{l:6.1,r:8.2,lHtml:"6,1",rHtml:"8,2"},b:{l:5.1,r:5.2,lHtml:"5,1",rHtml:"5,2"},c:{l:0.17,r:0.18,lHtml:"0,17",rHtml:"0,18"},d:{l:3,r:3.01,lHtml:"3",rHtml:`3 + ${frac(1,100)}`}},
+    ex9:{ent:ent9,d:d9,c:c9,ch:ch9,ans:Number(`${ent9}.${d9}${c9}${ch9}`)},
+    ex10:{total:linaBase,n:2,d:5,pct:e10Pct},
+    ex11:[{html:frac(ex11a,10),val:ex11a/10},{html:fmtFR(ex11b),val:ex11b},{html:frac(ex11c,1000),val:ex11c/1000},{html:`${ex11d} + ${frac(ex11dNum,100)}`,val:ex11d+ex11dNum/100}]
   };
 }
 
@@ -615,8 +420,7 @@ function fixDynamicVals(d) {
 }
 
 function renderLegend() {
-  document.getElementById('legend-bar').innerHTML = Object.keys(COMP_LABELS)
-    .map(k => `<span class="legend-item">${PICTOS[k].replace('comp-icon','comp-icon-sm')} ${COMP_LABELS[k]}</span>`).join('');
+  document.getElementById('legend-bar').innerHTML = Object.keys(COMP_LABELS).map(k => `<span class="legend-item">${PICTOS[k].replace('comp-icon','comp-icon-sm')} ${COMP_LABELS[k]}</span>`).join('');
 }
 
 function renderTabs() {
@@ -636,9 +440,7 @@ function goPage(p) {
   document.querySelectorAll('.exo-page').forEach(el => el.classList.remove('active'));
   const target = document.getElementById(`page-${p}`);
   if (target) target.classList.add('active');
-  if (p >= 1 && p <= 11 && (state.lockedExos[p] || state.submitted)) {
-    applyExerciseLockUI(p, state.submitted ? 'submitted' : 'correction');
-  }
+  if (p >= 1 && p <= 11 && (state.lockedExos[p] || state.submitted)) applyExerciseLockUI(p, state.submitted ? 'submitted' : 'correction');
   renderTabs();
   if (p === 12) renderBilan();
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -702,15 +504,15 @@ function renderAllPages() {
   html += `<div class="exo-page ${state.currentPage===3?'active':''}" id="page-3">${exoHeaderHtml(EXO_META[2])}<div class="q-block"><div class="q-title"><span>1) Donner l’abscisse des points A et B sous la forme d’une fraction.</span><span class="pts-label">(1 pt)</span></div><div class="numberline-wrap">${svgNumberLine1(d.ex3.sub, d.ex3.aPos, d.ex3.bPos)}</div><div class="inline-grid"><div class="inline-item"><b>A</b> (<span class="frac-input"><input type="text" id="ex3-an" placeholder="num"><span class="bar"></span><input type="text" id="ex3-ad" placeholder="dén"></span>)</div><div class="inline-item"><b>B</b> (<span class="frac-input"><input type="text" id="ex3-bn" placeholder="num"><span class="bar"></span><input type="text" id="ex3-bd" placeholder="dén"></span>)</div></div></div><div class="q-block"><div class="q-title"><span>2) Placer le point M d’abscisse ${fmtFR(d.ex3.mVal,2)} (clique sur la graduation).</span><span class="pts-label">(0,5 pt)</span></div><div class="numberline-wrap" id="nl2-container">${svgNumberLine2(d.ex3.d1, d.ex3.d2)}</div><div id="m-placed-label" style="font-size:0.88rem;color:var(--muted);">Aucun point M placé pour le moment.</div></div><div class="q-block"><div class="q-title"><span>3) Donner l’encadrement au dixième de ${fmtFR(d.ex3.mVal,2)} :</span><span class="pts-label">(0,5 pt)</span></div><div class="inline-item"><input type="text" class="inp-sm" id="ex3-enc1" placeholder="..."> &lt; <b>${fmtFR(d.ex3.mVal,2)}</b> &lt; <input type="text" class="inp-sm" id="ex3-enc2" placeholder="..."></div></div>${exoFooterHtml(3)}</div>`;
   html += `<div class="exo-page ${state.currentPage===4?'active':''}" id="page-4">${exoHeaderHtml(EXO_META[3])}<div class="q-block"><div class="q-title"><span>1) Compléter. Dans le nombre <b>${d.ex4.num}</b> :</span><span class="pts-label">(0,5 pt)</span></div><div class="inline-item">le chiffre des centièmes est <input type="text" class="inp-sm" id="ex4-c"> ; le nombre de dixièmes est <input type="text" class="inp-md" id="ex4-d"></div></div><div class="q-block"><div class="q-title"><span>2) Écrire en écriture décimale « ${d.ex4.lettres} » :</span><span class="pts-label">(0,5 pt)</span></div><div class="inline-item"><input type="text" class="inp-lg" id="ex4-let" placeholder="Ex : 123,456"></div></div><div class="q-block"><div class="q-title"><span>3) Compléter :</span><span class="pts-label">(1 pt)</span></div><div class="inline-grid"><div class="inline-item"><b>a)</b> ${frac(d.ex4.f1Num,100)} = <input type="text" class="inp-sm" id="ex4-f1e"> + <span class="frac-input"><input type="text" id="ex4-f1n"><span class="bar"></span><span>100</span></span></div><div class="inline-item"><b>b)</b> ${d.ex4.f2Ent} + ${frac(d.ex4.f2Num,10)} = <span class="frac-input"><input type="text" id="ex4-f2n"><span class="bar"></span><span>10</span></span></div></div></div>${exoFooterHtml(4)}</div>`;
   const symSel = (id) => `<select id="${id}"><option value="">?</option><option value="<">&lt;</option><option value=">">&gt;</option><option value="=">=</option></select>`;
-  html += `<div class="exo-page ${state.currentPage===5?'active':''}" id="page-5">${exoHeaderHtml(EXO_META[4])}<div class="q-block"><div class="q-title"><span>1) Compléter par &lt;, &gt; ou =.</span><span class="pts-label">(1,5 pt)</span></div><div class="inline-grid">${d.ex5.pairs.map((p,i) => `<div class="inline-item"><b>${'abcdef'[i]})</b> ${p.lHtml} ${symSel('ex5-'+i)} ${p.rHtml}</div>`).join('')}</div></div><div class="q-block"><div class="q-title"><span>2) Comparer ${d.ex5.jLeft.ent} + ${frac(d.ex5.jLeft.num, d.ex5.jLeft.den)} et ${d.ex5.jRight.ent} + ${frac(d.ex5.jRight.num, d.ex5.jRight.den)}. Justifier.</span><span class="pts-label">(0,5 pt)</span></div><div class="inline-item">${d.ex5.jLeft.ent} + ${frac(d.ex5.jLeft.num, d.ex5.jLeft.den)} ${symSel('ex5-j')} ${d.ex5.jRight.ent} + ${frac(d.ex5.jRight.num, d.ex5.jRight.den)}</div><textarea class="work-area" id="work-ex5-2" placeholder="Justifie ta réponse..."></textarea></div>${exoFooterHtml(5)}</div>`;
+  html += `<div class="exo-page ${state.currentPage===5?'active':''}" id="page-5">${exoHeaderHtml(EXO_META[4])}<div class="q-block"><div class="q-title"><span>1) Compléter par &lt;, &gt; ou =.</span><span class="pts-label">(1,5 pt)</span></div><div class="inline-grid">${d.ex5.pairs.map((p,i)=>`<div class="inline-item"><b>${'abcdef'[i]})</b> ${p.lHtml} ${symSel('ex5-'+i)} ${p.rHtml}</div>`).join('')}</div></div><div class="q-block"><div class="q-title"><span>2) Comparer ${d.ex5.jLeft.ent} + ${frac(d.ex5.jLeft.num, d.ex5.jLeft.den)} et ${d.ex5.jRight.ent} + ${frac(d.ex5.jRight.num, d.ex5.jRight.den)}. Justifier.</span><span class="pts-label">(0,5 pt)</span></div><div class="inline-item">${d.ex5.jLeft.ent} + ${frac(d.ex5.jLeft.num, d.ex5.jLeft.den)} ${symSel('ex5-j')} ${d.ex5.jRight.ent} + ${frac(d.ex5.jRight.num, d.ex5.jRight.den)}</div><textarea class="work-area" id="work-ex5-2" placeholder="Justifie ta réponse..."></textarea></div>${exoFooterHtml(5)}</div>`;
   const descTiles = [...d.ex6.desc].sort(() => Math.random()-0.5);
   const ascTiles = [...d.ex6.asc].sort(() => Math.random()-0.5);
-  html += `<div class="exo-page ${state.currentPage===6?'active':''}" id="page-6">${exoHeaderHtml(EXO_META[5])}<p style="font-size:0.86rem;color:var(--muted);margin-bottom:10px;">Glisse-dépose chaque étiquette dans les cases (ou clique sur une étiquette puis sur une case).</p><div class="q-block"><div class="q-title"><span>1) Ranger les nombres suivants dans l’ordre <b>décroissant</b>.</span><span class="pts-label">(1 pt)</span></div><div class="dnd-pool" id="pool-desc" ondragover="allowDrop(event)" ondrop="dropToPool(event,'pool-desc')">${descTiles.map(t => `<div class="dnd-tile" draggable="true" id="${t.id}" data-val="${t.val}" data-group="desc" ondragstart="dragStart(event)" onclick="tileClick(event)">${t.html}</div>`).join('')}</div><div class="dnd-row">${d.ex6.desc.map((_,i) => `<div class="dnd-slot" data-group="desc" data-idx="${i}" ondragover="allowDrop(event)" ondrop="dropToSlot(event)" onclick="slotClick(event)"></div>${i < d.ex6.desc.length-1 ? '<span class="dnd-op">&gt;</span>' : ''}`).join('')}</div></div><div class="q-block"><div class="q-title"><span>2) Ranger les nombres suivants dans l’ordre <b>croissant</b>.</span><span class="pts-label">(1 pt)</span></div><div class="dnd-pool" id="pool-asc" ondragover="allowDrop(event)" ondrop="dropToPool(event,'pool-asc')">${ascTiles.map(t => `<div class="dnd-tile" draggable="true" id="${t.id}" data-val="${t.val}" data-group="asc" ondragstart="dragStart(event)" onclick="tileClick(event)">${t.html}</div>`).join('')}</div><div class="dnd-row">${d.ex6.asc.map((_,i) => `<div class="dnd-slot" data-group="asc" data-idx="${i}" ondragover="allowDrop(event)" ondrop="dropToSlot(event)" onclick="slotClick(event)"></div>${i < d.ex6.asc.length-1 ? '<span class="dnd-op">&lt;</span>' : ''}`).join('')}</div></div>${exoFooterHtml(6)}</div>`;
-  html += `<div class="exo-page ${state.currentPage===7?'active':''}" id="page-7">${exoHeaderHtml(EXO_META[6])}<div class="q-block"><div class="q-title"><span>1) Encadrer chaque nombre à l’<b>unité</b>.</span><span class="pts-label">(1 pt)</span></div><div class="inline-grid">${d.ex7.u.map((item,i) => `<div class="inline-item"><b>${'abcd'[i]})</b> <input type="text" class="inp-sm" id="ex7-u-${i}-l" placeholder="...."> &lt; ${item.html} &lt; <input type="text" class="inp-sm" id="ex7-u-${i}-r" placeholder="...."></div>`).join('')}</div></div><div class="q-block"><div class="q-title"><span>2) Encadrer chaque nombre au <b>dixième</b>.</span><span class="pts-label">(0,5 pt)</span></div><div class="inline-grid">${d.ex7.d.map((item,i) => `<div class="inline-item"><b>${'ab'[i]})</b> <input type="text" class="inp-sm" id="ex7-d-${i}-l" placeholder="...."> &lt; ${item.html} &lt; <input type="text" class="inp-sm" id="ex7-d-${i}-r" placeholder="...."></div>`).join('')}</div></div>${exoFooterHtml(7)}</div>`;
+  html += `<div class="exo-page ${state.currentPage===6?'active':''}" id="page-6">${exoHeaderHtml(EXO_META[5])}<p style="font-size:0.86rem;color:var(--muted);margin-bottom:10px;">Glisse-dépose chaque étiquette dans les cases (ou clique sur une étiquette puis sur une case).</p><div class="q-block"><div class="q-title"><span>1) Ranger les nombres suivants dans l’ordre <b>décroissant</b>.</span><span class="pts-label">(1 pt)</span></div><div class="dnd-pool" id="pool-desc" ondragover="allowDrop(event)" ondrop="dropToPool(event,'pool-desc')">${descTiles.map(t=>`<div class="dnd-tile" draggable="true" id="${t.id}" data-val="${t.val}" data-group="desc" ondragstart="dragStart(event)" onclick="tileClick(event)">${t.html}</div>`).join('')}</div><div class="dnd-row">${d.ex6.desc.map((_,i)=>`<div class="dnd-slot" data-group="desc" data-idx="${i}" ondragover="allowDrop(event)" ondrop="dropToSlot(event)" onclick="slotClick(event)"></div>${i<d.ex6.desc.length-1?'<span class="dnd-op">&gt;</span>':''}`).join('')}</div></div><div class="q-block"><div class="q-title"><span>2) Ranger les nombres suivants dans l’ordre <b>croissant</b>.</span><span class="pts-label">(1 pt)</span></div><div class="dnd-pool" id="pool-asc" ondragover="allowDrop(event)" ondrop="dropToPool(event,'pool-asc')">${ascTiles.map(t=>`<div class="dnd-tile" draggable="true" id="${t.id}" data-val="${t.val}" data-group="asc" ondragstart="dragStart(event)" onclick="tileClick(event)">${t.html}</div>`).join('')}</div><div class="dnd-row">${d.ex6.asc.map((_,i)=>`<div class="dnd-slot" data-group="asc" data-idx="${i}" ondragover="allowDrop(event)" ondrop="dropToSlot(event)" onclick="slotClick(event)"></div>${i<d.ex6.asc.length-1?'<span class="dnd-op">&lt;</span>':''}`).join('')}</div></div>${exoFooterHtml(6)}</div>`;
+  html += `<div class="exo-page ${state.currentPage===7?'active':''}" id="page-7">${exoHeaderHtml(EXO_META[6])}<div class="q-block"><div class="q-title"><span>1) Encadrer chaque nombre à l’<b>unité</b>.</span><span class="pts-label">(1 pt)</span></div><div class="inline-grid">${d.ex7.u.map((item,i)=>`<div class="inline-item"><b>${'abcd'[i]})</b> <input type="text" class="inp-sm" id="ex7-u-${i}-l" placeholder="...."> &lt; ${item.html} &lt; <input type="text" class="inp-sm" id="ex7-u-${i}-r" placeholder="...."></div>`).join('')}</div></div><div class="q-block"><div class="q-title"><span>2) Encadrer chaque nombre au <b>dixième</b>.</span><span class="pts-label">(0,5 pt)</span></div><div class="inline-grid">${d.ex7.d.map((item,i)=>`<div class="inline-item"><b>${'ab'[i]})</b> <input type="text" class="inp-sm" id="ex7-d-${i}-l" placeholder="...."> &lt; ${item.html} &lt; <input type="text" class="inp-sm" id="ex7-d-${i}-r" placeholder="...."></div>`).join('')}</div></div>${exoFooterHtml(7)}</div>`;
   html += `<div class="exo-page ${state.currentPage===8?'active':''}" id="page-8">${exoHeaderHtml(EXO_META[7])}<div class="q-block"><div class="q-title"><span>1) Intercaler un nombre <b>décimal</b> entre les deux nombres.</span><span class="pts-label">(1 pt)</span></div><div class="inline-grid"><div class="inline-item"><b>a)</b> ${d.ex8.a.lHtml} &lt; <input type="text" class="inp-sm" id="ex8-a"> &lt; ${d.ex8.a.rHtml}</div><div class="inline-item"><b>b)</b> ${d.ex8.b.lHtml} &lt; <input type="text" class="inp-sm" id="ex8-b"> &lt; ${d.ex8.b.rHtml}</div><div class="inline-item"><b>c)</b> ${d.ex8.c.lHtml} &lt; <input type="text" class="inp-sm" id="ex8-c"> &lt; ${d.ex8.c.rHtml}</div><div class="inline-item"><b>d)</b> ${d.ex8.d.lHtml} &lt; <input type="text" class="inp-sm" id="ex8-d"> &lt; ${d.ex8.d.rHtml}</div></div></div><div class="q-block"><div class="q-title"><span>2) Vrai ou faux ? Justifier : « On ne peut pas intercaler de nombre entre 3,999 et 4. »</span><span class="pts-label">(0,5 pt)</span></div><div class="inline-item"><select id="ex8-vf"><option value="">Choisir...</option><option value="vrai">Vrai</option><option value="faux">Faux</option></select></div><textarea class="work-area" id="work-ex8-2" placeholder="Justifie ta réponse avec un exemple..."></textarea></div>${exoFooterHtml(8)}</div>`;
   html += `<div class="exo-page ${state.currentPage===9?'active':''}" id="page-9">${exoHeaderHtml(EXO_META[8])}<div class="q-block"><p>Je suis un nombre décimal à 5 chiffres, compris entre ${d.ex9.ent} et ${d.ex9.ent+1}.</p><ul style="margin:8px 0 12px 22px;"><li>Mon encadrement au dixième est : ${d.ex9.ent},${d.ex9.d} &lt; … &lt; ${d.ex9.ent},${d.ex9.d+1}.</li><li>Mon encadrement au centième est : ${d.ex9.ent},${d.ex9.d}${d.ex9.c} &lt; … &lt; ${d.ex9.ent},${d.ex9.d}${d.ex9.c+1}.</li><li>Mon écriture décimale contient le chiffre ${d.ex9.ch}.</li></ul><div class="q-title"><span>Qui suis-je ? Expliquer.</span><span class="pts-label">(1 pt)</span></div><div class="inline-item">Réponse : <input type="text" class="inp-md" id="ex9-ans"></div><textarea class="work-area" id="work-ex9" placeholder="Explique ton raisonnement..."></textarea></div>${exoFooterHtml(9)}</div>`;
   html += `<div class="exo-page ${state.currentPage===10?'active':''}" id="page-10">${exoHeaderHtml(EXO_META[9])}<p style="margin-bottom:14px;">Lina a <b>${d.ex10.total} €</b>. Elle dépense ${frac(d.ex10.n, d.ex10.d)} de cette somme pour acheter un livre, puis <b>${d.ex10.pct} %</b> des ${d.ex10.total} € pour acheter des stylos.</p><div class="q-block"><div class="q-title"><span>1) Quel est le prix du livre ?</span><span class="pts-label">(1 pt)</span></div><div class="inline-item"><input type="text" class="inp-sm" id="ex10-1"> €</div><textarea class="work-area" id="work-ex10-1" placeholder="Écris ton calcul..."></textarea></div><div class="q-block"><div class="q-title"><span>2) Quel est le prix des stylos ?</span><span class="pts-label">(1 pt)</span></div><div class="inline-item"><input type="text" class="inp-sm" id="ex10-2"> €</div><textarea class="work-area" id="work-ex10-2" placeholder="Écris ton calcul..."></textarea></div><div class="q-block"><div class="q-title"><span>3) Combien d’argent reste-t-il à Lina ?</span><span class="pts-label">(1 pt)</span></div><div class="inline-item"><input type="text" class="inp-sm" id="ex10-3"> €</div><textarea class="work-area" id="work-ex10-3" placeholder="Écris ton calcul..."></textarea></div>${exoFooterHtml(10)}</div>`;
-  html += `<div class="exo-page ${state.currentPage===11?'active':''}" id="page-11">${exoHeaderHtml(EXO_META[10])}<div class="q-block"><div class="q-title"><span>Encadrer chacun des nombres suivants entre deux nombres entiers <b>consécutifs</b>.</span><span class="pts-label">(1 pt)</span></div><div class="inline-grid">${d.ex11.map((item,i) => `<div class="inline-item"><b>${'abcd'[i]})</b> <input type="text" class="inp-sm" id="ex11-${i}-l" placeholder="...."> &lt; ${item.html} &lt; <input type="text" class="inp-sm" id="ex11-${i}-r" placeholder="...."></div>`).join('')}</div></div>${exoFooterHtml(11)}</div>`;
+  html += `<div class="exo-page ${state.currentPage===11?'active':''}" id="page-11">${exoHeaderHtml(EXO_META[10])}<div class="q-block"><div class="q-title"><span>Encadrer chacun des nombres suivants entre deux nombres entiers <b>consécutifs</b>.</span><span class="pts-label">(1 pt)</span></div><div class="inline-grid">${d.ex11.map((item,i)=>`<div class="inline-item"><b>${'abcd'[i]})</b> <input type="text" class="inp-sm" id="ex11-${i}-l" placeholder="...."> &lt; ${item.html} &lt; <input type="text" class="inp-sm" id="ex11-${i}-r" placeholder="...."></div>`).join('')}</div></div>${exoFooterHtml(11)}</div>`;
   html += `<div class="exo-page ${state.currentPage===12?'active':''}" id="page-12"><div class="exo-header"><div class="exo-title">Bilan du contrôle, temps passé et traçabilité</div></div><div id="bilan-content"></div><div class="page-nav"><button class="btn btn-outline" onclick="goPage(11)">← Exercice 11</button><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;"><button class="btn btn-primary" id="btn-send-copy" onclick="envoyerResultats()">📤 Envoyer ma copie</button><button class="btn btn-success" onclick="exportCSV()">📥 Exporter (CSV / Excel)</button><button class="btn btn-outline" onclick="exportJSON()">💾 Copie de secours (.json)</button><button class="btn btn-light" onclick="window.print()" style="border:1px solid var(--border);">🖨️ PDF / Imprimer</button></div></div><div id="send-status" class="send-status-box"></div></div>`;
   document.getElementById('exo-container').innerHTML = html;
 }
@@ -816,70 +618,158 @@ function updateGlobalScore() {
   document.getElementById('global-score').textContent = fmtFR(Math.round(total*100)/100);
 }
 
-function ensureAllExercisesScored() {
-  EXO_META.forEach(ex => { if (state.scores[ex.id] === undefined) checkExo(ex.id, true); });
-}
-
+function ensureAllExercisesScored() { EXO_META.forEach(ex => { if (state.scores[ex.id] === undefined) checkExo(ex.id, true); }); }
 function val(id) { const el = document.getElementById(id); return el ? el.value : ''; }
 
 function checkExo(id, silent = false) {
   if (!silent && (state.lockedExos[id] || state.submitted)) return;
   const d = state.data;
   if (id === 1) {
-    const qa = d.ex1.a.total / d.ex1.a.d, aa = qa * d.ex1.a.n, qb = d.ex1.b.total / d.ex1.b.d, ab = qb * d.ex1.b.n, qc = d.ex1.c.total / d.ex1.c.d, ac = qc * d.ex1.c.n, qp = d.ex1.pb.total / d.ex1.pb.d, ap = qp * d.ex1.pb.n;
-    let pts = (parseFR(val('ex1-a'))===aa?0.33:0) + (parseFR(val('ex1-b'))===ab?0.33:0) + (parseFR(val('ex1-c'))===ac?0.34:0) + (parseFR(val('ex1-pb'))===ap?1:0);
-    setFeedback(1, Math.round(pts*10)/10, 2, pts>=2?"Parfait !":"Vérifie tes divisions.", `<ul><li>a) ${aa}</li><li>b) ${ab}</li><li>c) ${ac}</li><li>2) ${ap}</li></ul>`, silent);
-  } else if (id === 2) {
-    const aa = d.ex2.p50*0.5, ab = d.ex2.p25*0.25, ac = d.ex2.p20*0.2, ad = d.ex2.p75*0.75;
-    const pts = (parseFR(val('ex2-a'))===aa?0.5:0)+(parseFR(val('ex2-b'))===ab?0.5:0)+(parseFR(val('ex2-c'))===ac?0.5:0)+(parseFR(val('ex2-d'))===ad?0.5:0);
-    setFeedback(2, pts, 2, pts===2?"Excellent !":"Vérifie tes pourcentages.", `<ul><li>a) ${aa}</li><li>b) ${ab}</li><li>c) ${ac}</li><li>d) ${ad}</li></ul>`, silent);
-  } else if (id === 3) {
+    const qa = d.ex1.a.total / d.ex1.a.d, aa = qa * d.ex1.a.n;
+    const qb = d.ex1.b.total / d.ex1.b.d, ab = qb * d.ex1.b.n;
+    const qc = d.ex1.c.total / d.ex1.c.d, ac = qc * d.ex1.c.n;
+    const qp = d.ex1.pb.total / d.ex1.pb.d, ap = qp * d.ex1.pb.n;
+    let pts = 0;
+    if (parseFR(val('ex1-a')) === aa) pts += 0.33;
+    if (parseFR(val('ex1-b')) === ab) pts += 0.33;
+    if (parseFR(val('ex1-c')) === ac) pts += 0.34;
+    if (parseFR(val('ex1-pb')) === ap) pts += 1;
+    pts = Math.round(pts*10)/10;
+    const corr = `<ul>
+      <li><b>1) a)</b> ${frac(d.ex1.a.n, d.ex1.a.d)} de ${d.ex1.a.total} = (${d.ex1.a.total} ÷ ${d.ex1.a.d}) × ${d.ex1.a.n} = ${qa} × ${d.ex1.a.n} = <b>${aa}</b></li>
+      <li><b>b)</b> ${frac(d.ex1.b.n, d.ex1.b.d)} de ${d.ex1.b.total} = (${d.ex1.b.total} ÷ ${d.ex1.b.d}) × ${d.ex1.b.n} = ${qb} × ${d.ex1.b.n} = <b>${ab}</b></li>
+      <li><b>c)</b> ${frac(d.ex1.c.n, d.ex1.c.d)} de ${d.ex1.c.total} = (${d.ex1.c.total} ÷ ${d.ex1.c.d}) × ${d.ex1.c.n} = ${qc} × ${d.ex1.c.n} = <b>${ac}</b></li>
+      <li><b>2)</b> ${frac(d.ex1.pb.n, d.ex1.pb.d)} de ${d.ex1.pb.total} = (${d.ex1.pb.total} ÷ ${d.ex1.pb.d}) × ${d.ex1.pb.n} = ${qp} × ${d.ex1.pb.n} = <b>${ap}</b>. Donc <b>${ap} élèves</b> viennent à vélo.</li>
+    </ul>`;
+    setFeedback(1, pts, 2, pts === 2 ? "Parfait !" : "Vérifie bien tes divisions avant de multiplier.", corr, silent);
+  }
+  else if (id === 2) {
+    const aa = d.ex2.p50 * 0.5, ab = d.ex2.p25 * 0.25, ac = d.ex2.p20 * 0.2, ad = d.ex2.p75 * 0.75;
+    let pts = 0;
+    if (parseFR(val('ex2-a')) === aa) pts += 0.5;
+    if (parseFR(val('ex2-b')) === ab) pts += 0.5;
+    if (parseFR(val('ex2-c')) === ac) pts += 0.5;
+    if (parseFR(val('ex2-d')) === ad) pts += 0.5;
+    const corr = `<ul>
+      <li><b>a)</b> 50 % de ${d.ex2.p50} = la moitié = ${d.ex2.p50} ÷ 2 = <b>${aa}</b></li>
+      <li><b>b)</b> 25 % de ${d.ex2.p25} = le quart = ${d.ex2.p25} ÷ 4 = <b>${ab}</b></li>
+      <li><b>c)</b> 20 % de ${d.ex2.p20} = le cinquième = ${d.ex2.p20} ÷ 5 = <b>${ac}</b></li>
+      <li><b>d)</b> 75 % de ${d.ex2.p75} = les trois quarts = (${d.ex2.p75} ÷ 4) × 3 = ${d.ex2.p75/4} × 3 = <b>${ad}</b></li>
+    </ul>`;
+    setFeedback(2, pts, 2, pts === 2 ? "Excellent !" : "Pense aux fractions simples : 50 % = 1/2, 25 % = 1/4, 20 % = 1/5, 75 % = 3/4.", corr, silent);
+  }
+  else if (id === 3) {
     let pts = 0;
     const an = parseFR(val('ex3-an')), ad = parseFR(val('ex3-ad')), bn = parseFR(val('ex3-bn')), bd = parseFR(val('ex3-bd'));
-    if (!isNaN(an)&&!isNaN(ad)&&ad!==0&&Math.abs(an/ad-d.ex3.aPos/d.ex3.sub)<1e-6) pts+=0.5;
-    if (!isNaN(bn)&&!isNaN(bd)&&bd!==0&&Math.abs(bn/bd-d.ex3.bPos/d.ex3.sub)<1e-6) pts+=0.5;
-    if (state.mPlaced!==null&&Math.abs(state.mPlaced-d.ex3.mVal)<1e-4) pts+=0.5;
-    if (parseFR(val('ex3-enc1'))===d.ex3.d1&&parseFR(val('ex3-enc2'))===d.ex3.d2) pts+=0.5;
-    setFeedback(3, pts, 2, pts===2?"Très bien !":"Vérifie les graduations.", `<ul><li>A(${d.ex3.aPos}/${d.ex3.sub}), B(${d.ex3.bPos}/${d.ex3.sub}), M=${fmtFR(d.ex3.mVal,2)}</li></ul>`, silent);
-  } else if (id === 4) {
-    let pts = (parseFR(val('ex4-c'))===d.ex4.centieme?0.25:0)+(parseFR(val('ex4-d'))===d.ex4.nbDix?0.25:0)+(parseFR(val('ex4-let'))===d.ex4.lettresAns?0.5:0)+((parseFR(val('ex4-f1e'))===d.ex4.f1Ent&&parseFR(val('ex4-f1n'))===d.ex4.f1Rem)?0.5:0)+(parseFR(val('ex4-f2n'))===d.ex4.f2Ans?0.5:0);
-    setFeedback(4, pts, 2, pts===2?"Bravo !":"Vérifie les rangs décimaux.", `<ul><li>${d.ex4.centieme} ; ${d.ex4.nbDix} ; ${fmtFR(d.ex4.lettresAns)}</li></ul>`, silent);
-  } else if (id === 5) {
+    if (!isNaN(an) && !isNaN(ad) && ad !== 0 && Math.abs(an/ad - d.ex3.aPos/d.ex3.sub) < 1e-6) pts += 0.5;
+    if (!isNaN(bn) && !isNaN(bd) && bd !== 0 && Math.abs(bn/bd - d.ex3.bPos/d.ex3.sub) < 1e-6) pts += 0.5;
+    if (state.mPlaced !== null && Math.abs(state.mPlaced - d.ex3.mVal) < 1e-4) pts += 0.5;
+    if (parseFR(val('ex3-enc1')) === d.ex3.d1 && parseFR(val('ex3-enc2')) === d.ex3.d2) pts += 0.5;
+    const corr = `<ul>
+      <li><b>1)</b> 1 unité = ${d.ex3.sub} graduations ⇒ <b>A(${frac(d.ex3.aPos, d.ex3.sub)})</b> et <b>B(${frac(d.ex3.bPos, d.ex3.sub)})</b>.</li>
+      <li><b>2)</b> Entre ${fmtFR(d.ex3.d1,1)} et ${fmtFR(d.ex3.d2,1)}, 1 graduation = 0,01 ⇒ M se place à <b>${fmtFR(d.ex3.mVal,2)}</b>.</li>
+      <li><b>3)</b> Encadrement au dixième : <b>${fmtFR(d.ex3.d1,1)} &lt; ${fmtFR(d.ex3.mVal,2)} &lt; ${fmtFR(d.ex3.d2,1)}</b>.</li>
+    </ul>`;
+    setFeedback(3, pts, 2, pts === 2 ? "Très bien !" : "Compte bien le nombre de parts entre deux entiers.", corr, silent);
+  }
+  else if (id === 4) {
     let pts = 0;
-    d.ex5.pairs.forEach((p,i) => { const s = p.lVal<p.rVal?'<':(p.lVal>p.rVal?'>':'='); if (val('ex5-'+i)===s) pts+=0.25; });
-    if (val('ex5-j') === (d.ex5.jLeft.val<d.ex5.jRight.val?'<':'>')) pts+=0.5;
-    setFeedback(5, pts, 2, pts===2?"Parfait !":"Compare partie entière puis décimales.", `<ul><li>7,3 &lt; 9,38</li></ul>`, silent);
-  } else if (id === 6) {
-    const ok = (grp, dir) => {
-      const slots = document.querySelectorAll(`.dnd-slot[data-group="${grp}"]`);
+    if (parseFR(val('ex4-c')) === d.ex4.centieme) pts += 0.25;
+    if (parseFR(val('ex4-d')) === d.ex4.nbDix) pts += 0.25;
+    if (parseFR(val('ex4-let')) === d.ex4.lettresAns) pts += 0.5;
+    if (parseFR(val('ex4-f1e')) === d.ex4.f1Ent && parseFR(val('ex4-f1n')) === d.ex4.f1Rem) pts += 0.5;
+    if (parseFR(val('ex4-f2n')) === d.ex4.f2Ans) pts += 0.5;
+    const corr = `<ul>
+      <li><b>1)</b> Dans <b>${d.ex4.num}</b> : chiffre des centièmes = <b>${d.ex4.centieme}</b> ; nombre de dixièmes = <b>${d.ex4.nbDix}</b>.</li>
+      <li><b>2)</b> 600 + ${frac(106,1000)} = <b>${fmtFR(d.ex4.lettresAns)}</b>.</li>
+      <li><b>3) a)</b> ${frac(d.ex4.f1Num,100)} = ${d.ex4.f1Ent} + ${frac(d.ex4.f1Rem,100)}.</li>
+      <li><b>b)</b> ${d.ex4.f2Ent} + ${frac(d.ex4.f2Num,10)} = ${frac(d.ex4.f2Ent*10,10)} + ${frac(d.ex4.f2Num,10)} = <b>${frac(d.ex4.f2Ans,10)}</b>.</li>
+    </ul>`;
+    setFeedback(4, pts, 2, pts === 2 ? "Bravo !" : "Distingue bien chiffre des dixièmes et nombre de dixièmes.", corr, silent);
+  }
+  else if (id === 5) {
+    let pts = 0;
+    d.ex5.pairs.forEach((p,i) => {
+      const expected = p.lVal < p.rVal ? '<' : (p.lVal > p.rVal ? '>' : '=');
+      if (val('ex5-'+i) === expected) pts += 0.25;
+    });
+    const jExp = d.ex5.jLeft.val < d.ex5.jRight.val ? '<' : '>';
+    if (val('ex5-j') === jExp) pts += 0.5;
+    const corr = `<ul>
+      ${d.ex5.pairs.map((p,i)=>{const s=p.lVal<p.rVal?'&lt;':(p.lVal>p.rVal?'&gt;':'=');return `<li><b>${'abcdef'[i]})</b> ${p.lHtml} (${fmtFR(p.lVal)}) <b>${s}</b> ${p.rHtml} (${fmtFR(p.rVal)})</li>`;}).join('')}
+      <li><b>2)</b> ${d.ex5.jLeft.ent} + 0,3 = <b>7,3</b> et ${d.ex5.jRight.ent} + 2,38 = <b>9,38</b> ⇒ <b>7,3 &lt; 9,38</b>.</li>
+    </ul>`;
+    setFeedback(5, pts, 2, pts === 2 ? "Parfait !" : "Compare partie entière puis dixièmes, centièmes, millièmes.", corr, silent);
+  }
+  else if (id === 6) {
+    const checkOrder = (group, dir) => {
+      const slots = document.querySelectorAll(`.dnd-slot[data-group="${group}"]`);
       const vals = [];
       for (const s of slots) { if (!s.firstChild) return false; vals.push(Number(s.firstChild.dataset.val)); }
-      for (let i=0;i<vals.length-1;i++) if (dir==='desc' ? !(vals[i]>=vals[i+1]) : !(vals[i]<=vals[i+1])) return false;
+      for (let i = 0; i < vals.length - 1; i++) {
+        if (dir === 'desc' && !(vals[i] >= vals[i+1])) return false;
+        if (dir === 'asc' && !(vals[i] <= vals[i+1])) return false;
+      }
       return true;
     };
-    const pts = (ok('desc','desc')?1:0)+(ok('asc','asc')?1:0);
-    setFeedback(6, pts, 2, pts===2?"Classements parfaits !":"Vérifie l'ordre des étiquettes.", `<ul><li>Décroissant puis croissant</li></ul>`, silent);
-  } else if (id === 7) {
     let pts = 0;
-    d.ex7.u.forEach((it,i) => { const fl = Math.floor(it.val); if (parseFR(val(`ex7-u-${i}-l`))===fl&&parseFR(val(`ex7-u-${i}-r`))===fl+1) pts+=0.25; });
-    d.ex7.d.forEach((it,i) => { const fl = Math.floor(it.val*10)/10, cl = Math.round((fl+0.1)*10)/10; if (Math.abs(parseFR(val(`ex7-d-${i}-l`))-fl)<1e-6&&Math.abs(parseFR(val(`ex7-d-${i}-r`))-cl)<1e-6) pts+=0.25; });
-    setFeedback(7, pts, 1.5, pts===1.5?"Excellent !":"Vérifie les bornes.", `<ul><li>Encadrements à l'unité et au dixième</li></ul>`, silent);
-  } else if (id === 8) {
+    if (checkOrder('desc', 'desc')) pts += 1;
+    if (checkOrder('asc', 'asc')) pts += 1;
+    const descSorted = [...d.ex6.desc].sort((a,b) => b.val - a.val);
+    const ascSorted = [...d.ex6.asc].sort((a,b) => a.val - b.val);
+    const corr = `<ul>
+      <li><b>1) Décroissant</b> : ${descSorted.map(x=>x.html).join(' &gt; ')}</li>
+      <li><b>2) Croissant</b> (conversions : ${d.ex6.asc.map(x=>`${x.html} = <b>${fmtFR(x.val)}</b>`).join(' ; ')}) :<br>${ascSorted.map(x=>`${x.html} (${fmtFR(x.val)})`).join(' &lt; ')}</li>
+    </ul>`;
+    setFeedback(6, pts, 2, pts === 2 ? "Classements parfaits !" : "Convertis d’abord les fractions en décimaux.", corr, silent);
+  }
+  else if (id === 7) {
     let pts = 0;
-    ['a','b','c','d'].forEach(k => { const v = parseFR(val('ex8-'+k)); if (!isNaN(v)&&v>d.ex8[k].l&&v<d.ex8[k].r) pts+=0.25; });
-    if (val('ex8-vf')==='faux') pts+=0.5;
-    setFeedback(8, pts, 1.5, pts===1.5?"Bravo !":"Faux : ex. 3,9995.", `<ul><li>Faux</li></ul>`, silent);
-  } else if (id === 9) {
-    const ok = Math.abs(parseFR(val('ex9-ans'))-d.ex9.ans)<1e-6;
-    setFeedback(9, ok?1:0, 1, ok?"Énigme résolue !":"Vérifie les rangs.", `<ul><li>${fmtFR(d.ex9.ans)}</li></ul>`, silent);
-  } else if (id === 10) {
-    const livre = d.ex10.total/d.ex10.d*d.ex10.n, stylos = d.ex10.total*d.ex10.pct/100, reste = d.ex10.total-livre-stylos;
-    const pts = (parseFR(val('ex10-1'))===livre?1:0)+(parseFR(val('ex10-2'))===stylos?1:0)+(parseFR(val('ex10-3'))===reste?1:0);
-    setFeedback(10, pts, 3, pts===3?"Parfait !":"Vérifie chaque étape.", `<ul><li>Livre : ${livre} € ; Stylos : ${stylos} € ; Reste : ${reste} €</li></ul>`, silent);
-  } else if (id === 11) {
+    d.ex7.u.forEach((it,i)=>{const fl=Math.floor(it.val);if(parseFR(val(`ex7-u-${i}-l`))===fl&&parseFR(val(`ex7-u-${i}-r`))===fl+1)pts+=0.25;});
+    d.ex7.d.forEach((it,i)=>{const fl=Math.floor(it.val*10)/10,cl=Math.round((fl+0.1)*10)/10;if(Math.abs(parseFR(val(`ex7-d-${i}-l`))-fl)<1e-6&&Math.abs(parseFR(val(`ex7-d-${i}-r`))-cl)<1e-6)pts+=0.25;});
+    const corr = `<ul>
+      <li><b>1) À l’unité</b> (écart 1) : ${d.ex7.u.map((it,i)=>`${'abcd'[i]}) <b>${Math.floor(it.val)}</b> &lt; ${it.html} (${fmtFR(it.val)}) &lt; <b>${Math.floor(it.val)+1}</b>`).join(' ; ')}</li>
+      <li><b>2) Au dixième</b> (écart 0,1) : ${d.ex7.d.map((it,i)=>{const fl=Math.floor(it.val*10)/10,cl=Math.round((fl+0.1)*10)/10;return `${'ab'[i]}) <b>${fmtFR(fl,1)}</b> &lt; ${it.html} &lt; <b>${fmtFR(cl,1)}</b>`;}).join(' ; ')}</li>
+    </ul>`;
+    setFeedback(7, pts, 1.5, pts === 1.5 ? "Excellent !" : "À l’unité : écart 1 ; au dixième : écart 0,1.", corr, silent);
+  }
+  else if (id === 8) {
     let pts = 0;
-    d.ex11.forEach((it,i) => { const fl = Math.floor(it.val); if (parseFR(val(`ex11-${i}-l`))===fl&&parseFR(val(`ex11-${i}-r`))===fl+1) pts+=0.25; });
-    setFeedback(11, pts, 1, pts===1?"Parfait !":"Encadre entre deux entiers consécutifs.", `<ul><li>Parties entières</li></ul>`, silent);
+    ['a','b','c','d'].forEach(k=>{const v=parseFR(val('ex8-'+k));if(!isNaN(v)&&v>d.ex8[k].l&&v<d.ex8[k].r)pts+=0.25;});
+    if (val('ex8-vf') === 'faux') pts += 0.5;
+    const corr = `<ul>
+      <li><b>1)</b> Exemples : a) 6,1 &lt; <b>7</b> &lt; 8,2 ; b) 5,1 &lt; <b>5,15</b> &lt; 5,2 ; c) 0,17 &lt; <b>0,175</b> &lt; 0,18 ; d) 3 &lt; <b>3,005</b> &lt; 3,01.</li>
+      <li><b>2) Faux</b> : ex. 3,999 &lt; <b>3,999 5</b> &lt; 4.</li>
+    </ul>`;
+    setFeedback(8, pts, 1.5, pts === 1.5 ? "Bravo !" : "On peut toujours intercaler un décimal.", corr, silent);
+  }
+  else if (id === 9) {
+    const ok = Math.abs(parseFR(val('ex9-ans')) - d.ex9.ans) < 1e-6;
+    const corr = `<ul>
+      <li>Partie entière : <b>${d.ex9.ent}</b> ; dixièmes : <b>${d.ex9.d}</b> ; centièmes : <b>${d.ex9.c}</b> ; millièmes : <b>${d.ex9.ch}</b> ⇒ <b>${fmtFR(d.ex9.ans)}</b>.</li>
+    </ul>`;
+    setFeedback(9, ok ? 1 : 0, 1, ok ? "Énigme résolue !" : "Recompose le nombre rang par rang.", corr, silent);
+  }
+  else if (id === 10) {
+    const livre = d.ex10.total / d.ex10.d * d.ex10.n, stylos = d.ex10.total * d.ex10.pct / 100, reste = d.ex10.total - livre - stylos;
+    let pts = 0;
+    if (parseFR(val('ex10-1')) === livre) pts += 1;
+    if (parseFR(val('ex10-2')) === stylos) pts += 1;
+    if (parseFR(val('ex10-3')) === reste) pts += 1;
+    const corr = `<ul>
+      <li><b>1) Livre :</b> (${d.ex10.total} ÷ ${d.ex10.d}) × ${d.ex10.n} = <b>${livre} €</b>.</li>
+      <li><b>2) Stylos :</b> (${d.ex10.total} × ${d.ex10.pct}) ÷ 100 = <b>${stylos} €</b>.</li>
+      <li><b>3) Reste :</b> ${d.ex10.total} − (${livre} + ${stylos}) = <b>${reste} €</b>.</li>
+    </ul>`;
+    setFeedback(10, pts, 3, pts === 3 ? "Parfait !" : "Calcule livre, stylos, puis soustrais.", corr, silent);
+  }
+  else if (id === 11) {
+    let pts = 0;
+    d.ex11.forEach((it,i)=>{const fl=Math.floor(it.val);if(parseFR(val(`ex11-${i}-l`))===fl&&parseFR(val(`ex11-${i}-r`))===fl+1)pts+=0.25;});
+    const corr = `<ul>
+      ${d.ex11.map((it,i)=>{const fl=Math.floor(it.val);return `<li><b>${'abcd'[i]})</b> ${it.html} = ${fmtFR(it.val)} ⇒ <b>${fl} &lt; ${it.html} &lt; ${fl+1}</b></li>`;}).join('')}
+    </ul>`;
+    setFeedback(11, pts, 1, pts === 1 ? "Parfait !" : "Convertis en décimal pour trouver la partie entière.", corr, silent);
   }
 }
 
@@ -897,7 +787,7 @@ function renderBilan() {
   const rows = EXO_META.map(ex => {
     const sc = state.scores[ex.id] !== undefined ? `${fmtFR(state.scores[ex.id])} / ${fmtFR(ex.maxPts)}` : 'Non vérifié';
     const used = state.calcUsedOn[ex.id] ? '<span style="color:#b45309;font-weight:bold;">🖩 Consultée</span>' : 'Non utilisée';
-    return `<tr><td><b>Ex ${ex.id}</b> – ${ex.title}</td><td>${ex.comps.map(c => PICTOS[c].replace('comp-icon','comp-icon-sm')).join(' ')}</td><td><b>${sc}</b></td><td>${used}</td></tr>`;
+    return `<tr><td><b>Ex ${ex.id}</b> – ${ex.title}</td><td>${ex.comps.map(c=>PICTOS[c].replace('comp-icon','comp-icon-sm')).join(' ')}</td><td><b>${sc}</b></td><td>${used}</td></tr>`;
   }).join('');
   document.getElementById('bilan-content').innerHTML = `<div class="bilan-summary"><div class="stat-box"><div>Note globale</div><div class="big">${fmtFR(Math.round(total*100)/100)} / 20</div></div><div class="stat-box"><div>Temps passé</div><div class="big">${formatDuration(dur.dureeSecondes)}</div></div><div class="stat-box"><div>Calculatrice consultée</div><div class="big" style="color:${calcList.length?'#b45309':'#15803d'};">${calcList.length ? calcList.length + ' ex.' : 'Aucun'}</div></div></div><table class="bilan-table"><thead><tr><th>Exercice</th><th>Compétences</th><th>Score</th><th>Calculatrice</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
